@@ -9,6 +9,8 @@ namespace Meatgrinder.Pickups
         WeaponInventoryEntry[] inventory;
         float remaining;
         bool collected;
+        public static event System.Action<DeathLoot> Dropped;
+        public static event System.Action<GameObject> Collected;
 
         public static DeathLoot Drop(Vector3 position, Vector3 velocity, WeaponInventoryEntry[] contents, float lifetime, GameObject prefab = null)
         {
@@ -26,6 +28,7 @@ namespace Meatgrinder.Pickups
             var loot = bag.GetComponent<DeathLoot>() ?? bag.AddComponent<DeathLoot>();
             loot.inventory = contents;
             loot.remaining = lifetime;
+            Dropped?.Invoke(loot);
             return loot;
         }
 
@@ -42,6 +45,7 @@ namespace Meatgrinder.Pickups
             var weapons = health.GetComponent<WeaponController>();
             if (weapons == null || !weapons.ReceiveInventory(inventory)) return;
             collected = true;
+            Collected?.Invoke(health.gameObject);
             Destroy(gameObject);
         }
     }

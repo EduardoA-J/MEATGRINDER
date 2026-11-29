@@ -16,6 +16,7 @@ namespace Meatgrinder.Players
 
         public int TargetConfirms { get; private set; }
         public int WorldMarks { get; private set; }
+        public bool RenderWorldMarks { get; set; } = true;
         public event System.Action<bool> Presented;
         public event System.Action<float> Recoiled;
         public event System.Action<Vector3, bool> PresentedAt;
@@ -33,6 +34,7 @@ namespace Meatgrinder.Players
 
             Presented?.Invoke(damagedTarget);
             PresentedAt?.Invoke(point, damagedTarget);
+            if (!RenderWorldMarks) return;
             EnsurePool();
             ShowMark(
                 poolCursor,

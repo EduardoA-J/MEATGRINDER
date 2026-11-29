@@ -2,6 +2,13 @@ using UnityEngine;
 
 namespace Meatgrinder.Movement
 {
+    public struct MovementSnapshot
+    {
+        public MovementState State;
+        public bool CollisionGrounded, JumpWasHeld, Crouching;
+        public float JumpBuffer;
+    }
+
     public struct MovementState
     {
         public Vector3 Velocity;

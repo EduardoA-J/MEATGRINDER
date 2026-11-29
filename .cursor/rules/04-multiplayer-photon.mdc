@@ -20,7 +20,7 @@ Spawn, movimiento, equipo, arma, salud, armadura, muerte, proyectiles, impactos,
 
 ## Predicción
 
-Respuesta local inmediata y reconciliación. Lag compensation hitscan: D-03 abierta. Un impacto predicho no se cuenta dos veces.
+Respuesta local inmediata y reconciliación. D-03 resuelta por delegación del usuario el 29 nov: rewind de cápsulas en el host según RTT medido, con límite inicial configurable de 200 ms en VersusRules. Restaurar las poses antes de resolver daño; no aceptar posiciones históricas del cliente ni cruzar respawn. Puertas/proyectiles permanecen en el presente. La nueva implementación requiere validación bajo latencia. Un impacto predicho no se cuenta dos veces.
 
 ## Flujo de producto
 

@@ -33,6 +33,7 @@ namespace Meatgrinder.Presentation
         public float CrosshairScale { get => crosshairScale; set { crosshairScale = Mathf.Max(.2f, value); if (crosshair != null) crosshair.localScale = Vector3.one * crosshairScale; } }
         public string HealthReadout => vitals?.HealthReadout ?? "";
         public string AmmoReadout => ammoText != null ? ammoText.text : "";
+        public PresentationTheme Theme => theme;
         void Awake()
         {
             if (weapons == null) weapons = GetComponent<WeaponController>();

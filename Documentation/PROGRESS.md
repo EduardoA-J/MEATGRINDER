@@ -1,7 +1,20 @@
 # Progreso
 
-Actualización vigente: 26 de noviembre de 2026.
+Actualización vigente: 29 de noviembre de 2026.
 Alcance: juego completo (`GDD_SCOPE_ADDENDUM.md`). Estados: `MASTER_CHECKLIST.md`.
+
+## Cierre de integración online y Marines — 29 de noviembre
+
+Plan ejecutable: [MULTIPLAYER_COMPLETION_PLAN.md](MULTIPLAYER_COMPLETION_PLAN.md). Base: `88947de`. Se mantienen Host Mode, Unity 6000.5.6f1 y el SDK instalado; no se edita Photon ni se añaden paquetes.
+
+- Lobby: cuotas exactas 2+2 o 4+4, lista por equipo, RPC de preparación y arranque bloqueado hasta plantilla completa/preparada. Se entra sin equipo; liberar plaza permite reorganizar una sala llena. El host valida modelo de Marine y unicidad dentro del equipo. Se elige entre cuatro MarineDefinition con vista previa 3D; DemonLight/DemonHeavy siguen siendo las clases jugables de demonio. La creación/unión usa región explícita seleccionable, igual para todo el grupo. El host vuelve al lobby desde resultados y abre plazas para la revancha.
+- Presentación: SessionMusic y SessionLoadingScreen reciben el destino online mediante un puente de presentación en LocalGameSession. Se mantienen fondos originales, recorte proporcional y mínimo de tres segundos; la ronda espera confirmación de carga de todos los integrantes conectados. El progreso de Fusion se representa como pendiente/completado, sin inventar porcentajes intermedios. La pista numerada termina en afterFirstSong como en práctica.
+- HUD online: uGUI/GameUi/VitalsPanel, arma/munición/recarga, poderes, protección, vacío, muerte, recogidas, marcador con Tab y feed de bajas. Las estadísticas sobreviven a cambios de mapa y se congelan en resultados. Opciones reutiliza la página existente; FOV y accesibilidad se aplican a la vista online. La pausa online bloquea la entrada propia, sin parar a los demás.
+- Movimiento: PlayerMovement expone la misma simulación para FixedUpdate local y FixedUpdateNetwork. El cliente propietario usa un cuerpo de predicción sin lógica de combate; posición, velocidad, suelo, postura y buffer de salto se restauran desde estado de Fusion para resimular. Haste se replica como escala de movimiento. La reconciliación necesita medición real antes de validarse.
+- Combate/mundo: DamageResolver conserva resolución única en host. Hitscan rebobina cápsulas por RTT hasta el límite de D-03 y restaura poses antes del daño. Se replican confirmaciones para audio/VFX, proyectiles y botín visible sin colliders de recogida en clientes. Los cuerpos autoritativos usan LocalPlayer.prefab limpio y presentación silenciada; el dueño reutiliza el rig de armas para su vista, sin clonar otro sistema de combate. Las puertas réplica no solicitan avances de mapa. El cierre de conexión limpia la escena antes de permitir conectar otra vez; no hay reconexión al puesto anterior ni migración de host.
+- Marines: cuatro FBX de `models` enlazados mediante derivados en `03_Prefabs/Players/Marines` y `Resources/Marines`. Cada uno tiene SkinnedMeshRenderer, esqueleto Generic de 17 huesos, pesos y controlador con Idle/Run/Jump/Crouch/Melee/Death. El modelo 02 se reduce de 1.975.614 a 97.145 vértices en el derivado. Los originales y sus ajustes de lectura se conservan. La [hoja de autoría](marine-rig-contact-sheet.png) muestra reposo/carrera/salto. Persisten deformaciones visibles en articulaciones/ropa: requieren pintura de pesos y pulido de animaciones antes de considerarse arte final. [Reporte de mallas](MARINE_RIG_REPORT.txt).
+
+Se compilaron los ensamblados y se generaron assets con Unity 6000.5.6f1; compilación posterior al último cambio de gameplay: `grinder/Logs/multiplayer-20261129-compile-verified.log`, salida 0 y sin errores C#. La autoría se registra en `multiplayer-20261129-final.log`. La build Win64 Development actual se generó en `grinder/Builds/MultiplayerProduct/MEATGRINDER.exe`, con **0 errores y 282.475.473 bytes** reportados; [resultado de build](build-results/multiplayer-windows.txt), log local `grinder/Logs/multiplayer-windows-build.log`. La carpeta anterior LocalProduct se conserva. No se ejecutó el nuevo binario, nuevas suites ni playtests por la instrucción vigente del usuario. Los PASS del 26 de noviembre pertenecen a la base anterior y no validan la predicción, readiness ni rigs nuevos. [Guía de acceso, selección y modelos](MULTIPLAYER_PLAY_GUIDE.md). El usuario autoriza el commit y push de esta entrega. Pendientes de cierre: validación real 2v2/4v4, latencia/reconciliación, pulido de rigs, reconexión/migración/bots de abandono y servicios ranked. No declarar multijugador completo/VALIDATED.
 
 ## Versus con Photon Fusion — 26 de noviembre
 
@@ -17,7 +30,7 @@ Se generó una nueva build Win64 con el App ID local. La prueba con dos procesos
 
 La pantalla de creación y unión usa uGUI y reutiliza `GameUi` y el fondo del menú principal. El lobby y sus mensajes de carga, pausa y resultados comparten el mismo panel.
 
-Boot incluye Multijugador con salas por código, lobby, Campaign con intercambio de roles tras recorrer M01–M04, Continuous con rotación automática y Private Match con mapa y fuego amigo configurables. El host confirma movimiento, combate, bajas, progresión de puertas, pickups y resultados. La práctica local conserva su flujo. Se compilaron los ensamblados afectados con las referencias de Unity 6000.5.6f1. Falta conectar dos procesos con un App ID local y validar la jugabilidad de red. Ranked requiere identidad y un backend de resultados confiable.
+Boot incluye Multijugador con salas por código, lobby, Campaign con intercambio de roles tras recorrer M01–M04, Continuous con rotación automática y Private Match con mapa y fuego amigo configurables. El host confirma movimiento, combate, bajas, progresión de puertas, pickups y resultados. La práctica local conserva su flujo. Las sondas de la base de esta sección se describen arriba y en NETWORK_VALIDATION; no sustituyen validación de cambios posteriores. Ranked requiere identidad y un backend de resultados confiable.
 
 ## Interfaz compartida, escala y fondos originales — 26 de noviembre
 

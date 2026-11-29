@@ -3,6 +3,8 @@
 Fecha: 9 de noviembre de 2026.
 Complementa: `GDD_SCOPE_ADDENDUM.md`, `MASTER_CHECKLIST.md`, `IMPLEMENTATION_STATUS_AUDIT.md`.
 
+Adenda operativa de 29 de noviembre: [MULTIPLAYER_COMPLETION_PLAN.md](MULTIPLAYER_COMPLETION_PLAN.md) organiza el cierre del lobby 2v2/4v4, presentación, predicción, combate, modelos y validación. Los estados y límites de la pasada figuran en PROGRESS; no sustituirlos por los PASS de la build anterior.
+
 ## 1. Alcance completo
 
 Todo lo documentado en GDD/TDD y documentos oficiales es `REQUIRED`: movimiento, combate, melee, arsenal (incluidas armas ampliadas), pickups y power-ups, monstruos jugables, mapas M01–M04, Boot/menús/sesiones, Host Mode con gameplay real, modos versus, ranked, HUD, audio, VFX, gore, marcador, estilo, bots de desconexión y el resto de propuestas del checklist.

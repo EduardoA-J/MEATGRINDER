@@ -1,5 +1,7 @@
 # Contexto del proyecto MEATGRINDER
 
+Adenda operativa de 29 de noviembre: el flujo online de la base `88947de` incluye salas por código, equipos y modos Versus. La pasada actual amplía lobby 2v2/4v4, presentación, predicción y cuatro Marines riggeados. Ver MULTIPLAYER_COMPLETION_PLAN.md y PROGRESS.md para estado y límites. No tratar el multijugador como una mera sonda de cubos ni declarar validados los cambios nuevos: se compilaron y generaron assets; siguen pendientes pruebas reales y pulido de rigs.
+
 Contexto actualizado el 24 de noviembre de 2026.
 Fuente de diseño: [`MEATGRINDER_GDD_TDD.docx`](../MEATGRINDER_GDD_TDD.docx) (v1.0, 27 de octubre de 2026).
 Adenda de alcance: [`GDD_SCOPE_ADDENDUM.md`](GDD_SCOPE_ADDENDUM.md).

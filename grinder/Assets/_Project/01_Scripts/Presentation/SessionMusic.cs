@@ -35,8 +35,8 @@ namespace Meatgrinder.Presentation
         void Refresh()
         {
             // Keep the outgoing track during async loading. Only a new destination changes music.
-            if (session.Phase == LocalSessionPhase.Loading) return;
-            var map = session.Phase == LocalSessionPhase.Menu ? null : session.CurrentMap;
+            if (session.Online ? session.OnlineLoading : session.Phase == LocalSessionPhase.Loading) return;
+            var map = session.Online ? session.OnlineMap : session.Phase == LocalSessionPhase.Menu ? null : session.CurrentMap;
             if (initialized && map == playingMap) return;
             initialized = true;
             playingMap = map;

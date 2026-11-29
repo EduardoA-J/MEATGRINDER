@@ -34,6 +34,7 @@ namespace Meatgrinder.Weapons
         public int Reserve => ready && slots.Length > 0 ? slots[activeIndex].Reserve : 0;
         public WeaponDefinition ActiveDefinition => ready && slots.Length > 0 ? loadout[activeIndex] : null;
         public int SlotCount => ready ? slots.Length : 0;
+        public WeaponDefinition DefinitionAt(int index) => loadout != null && index >= 0 && index < loadout.Length ? loadout[index] : null;
 
         void Awake()
         {

@@ -30,7 +30,7 @@ namespace Meatgrinder.Core
         void OnTriggerStay(Collider other) => TryAdvance(other);
         void TryAdvance(Collider other)
         {
-            if (!advancesMap || !IsOpen || transitioned) return;
+            if (Replicated || !advancesMap || !IsOpen || transitioned) return;
             var health = other.GetComponentInParent<HealthComponent>();
             if (health == null || !health.IsAlive) return;
             var authority = health.GetComponent<LocalCombatAuthority>();

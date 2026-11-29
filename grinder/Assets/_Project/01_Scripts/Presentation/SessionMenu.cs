@@ -25,6 +25,23 @@ namespace Meatgrinder.Presentation
         [SerializeField] private AudioClip navigationSound;
         [SerializeField] private Texture2D menuBackground;
         public Texture2D MenuBackground => menuBackground;
+        public bool OnlineOptionsOpen { get; private set; }
+        public void OpenOnlineOptions()
+        {
+            if (!session.Online) return;
+            OnlineOptionsOpen = true;
+            background.gameObject.SetActive(false);
+            scrim.enabled = true;
+            UpdateOptionLabels();
+            Show(options);
+        }
+        public void CloseOnlineOptions()
+        {
+            if (!OnlineOptionsOpen) return;
+            OnlineOptionsOpen = false;
+            Hide();
+            menuEvents.gameObject.SetActive(true);
+        }
         ScreenBackground background;
         UnityEngine.UI.Image scrim;
         static readonly Vector2 PagePosition = new Vector2(68, -310);
@@ -167,7 +184,7 @@ namespace Meatgrinder.Presentation
         {
             if (!configuring) { session.StartMap(map); return; }
             selectedMap = map;
-            setupText.text = map.MapId + "  /  " + map.DisplayName + "\nMODO DISPONIBLE: PRÁCTICA LOCAL\nInicio solo con melee · Recursos y puertas con llaves\n<size=19>Versus Campaign, Continuous y Ranked: no disponibles.</size>";
+            setupText.text = map.MapId + "  /  " + map.DisplayName + "\nMODO: PRÁCTICA LOCAL\nInicio solo con melee · Recursos y puertas con llaves\n<size=19>Para Versus, abre MULTIJUGADOR desde el menú principal.</size>";
             Show(setup);
         }
         void OpenOptions()
@@ -175,7 +192,11 @@ namespace Meatgrinder.Presentation
             optionsReturn = activePage;
             UpdateOptionLabels(); Show(options);
         }
-        void Back() => Show(activePage == options && optionsReturn != null ? optionsReturn : session.Phase == LocalSessionPhase.Paused ? pause : main);
+        void Back()
+        {
+            if (OnlineOptionsOpen) { CloseOnlineOptions(); return; }
+            Show(activePage == options && optionsReturn != null ? optionsReturn : session.Phase == LocalSessionPhase.Paused ? pause : main);
+        }
         void PlayNavigation(float volume)
         {
             if (navigationSound != null) source.PlayOneShot(navigationSound, volume);
@@ -190,6 +211,8 @@ namespace Meatgrinder.Presentation
         {
             if (session.Online)
             {
+                if (OnlineOptionsOpen && !session.OnlineLoading) return;
+                CloseOnlineOptions();
                 Hide();
                 menuEvents.gameObject.SetActive(true);
                 displayedPhase = null;

@@ -28,6 +28,7 @@ namespace Meatgrinder.Networking
         VersusRules rules;
         Scene arena;
         GameObject template;
+        Transform bodyFactory;
         LocalSpawnPoints[] spawns;
         PickupController[] pickups = Array.Empty<PickupController>();
         KeyGate[] gates = Array.Empty<KeyGate>();
@@ -39,24 +40,35 @@ namespace Meatgrinder.Networking
         NetworkButtons buffered;
         VersusMode mode;
         string room = "", status = "";
+        string selectedRegion = "cae";
+        readonly string[] regionChoices = { "cae", "us", "sa", "eu", "asia" };
+        UnityEngine.UI.Button regionButton;
         int firstMap, teamSize, roundScoreA, roundScoreB, roundsPlayed;
         int nextCombatantId = 10000;
         bool busy, friendlyFire, paused, leaving;
+        Task sceneCleanup = Task.CompletedTask;
         bool routeCompleted, killLimitReached;
         Canvas roomCanvas;
         Canvas vitalsCanvas;
         VitalsPanel combatVitals;
         RectTransform roomSetup, roomSummary, mapOptions;
         RectTransform monsterOptions, teamOptions;
+        RectTransform marineOptions;
+        readonly UnityEngine.UI.Button[] marineButtons = new UnityEngine.UI.Button[4];
+        readonly UnityEngine.UI.Image[] marineMarkers = new UnityEngine.UI.Image[4];
+        CharacterPreview characterPreview;
         readonly UnityEngine.UI.Button[] teamButtons = new UnityEngine.UI.Button[2];
         readonly UnityEngine.UI.Image[] teamMarkers = new UnityEngine.UI.Image[2];
         UnityEngine.UI.Image lightMarker, heavyMarker;
         UnityEngine.UI.InputField roomCode;
         UnityEngine.UI.Text roomTitle, roomDetails, roomStatus, mapName;
         UnityEngine.UI.Button primaryAction, leaveAction, fireOption;
+        UnityEngine.UI.Button readyAction;
+        UnityEngine.UI.Button optionsAction;
+        UnityEngine.UI.Text rosterText;
         UnityEngine.UI.Image[] modeMarkers, mapMarkers, sizeMarkers;
         UnityEngine.UI.Image fireMarker;
-        bool PanelVisible => match == null || match.Phase != VersusPhase.Playing || paused;
+        bool PanelVisible => match == null || match.Phase != VersusPhase.Playing || paused || local.OnlineLoading;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Install()
@@ -72,16 +84,21 @@ namespace Meatgrinder.Networking
             online.local = local;
             online.rules = Resources.Load<VersusRules>("VersusRules");
             if (online.rules == null) online.rules = ScriptableObject.CreateInstance<VersusRules>();
-            online.teamSize = online.rules.PlayersPerTeam;
+            online.teamSize = online.rules.PlayersPerTeam == 4 ? 4 : 2;
+            online.selectedRegion = string.IsNullOrWhiteSpace(online.rules.DefaultRegion) ? "cae" : online.rules.DefaultRegion.Trim().ToLowerInvariant();
             local.SetOnline(true);
             online.BuildRoomMenu();
+            DeathLoot.Dropped += online.ReplicateLoot;
+            DeathLoot.Collected += online.ConfirmLoot;
             online.vitalsCanvas = GameUi.Canvas(online.transform, "VersusVitals", 20);
             online.combatVitals = new VitalsPanel(online.vitalsCanvas.transform, new Vector2(30, 30));
+            online.BuildCombatPresentation();
             online.vitalsCanvas.enabled = false;
         }
 
         async Task Connect(bool host)
         {
+            await sceneCleanup;
             if (runner != null || busy) return;
             if (!PhotonAppSettings.TryGetGlobal(out var settings) || string.IsNullOrWhiteSpace(settings.AppSettings?.AppIdFusion))
             {
@@ -104,6 +121,11 @@ namespace Meatgrinder.Networking
             var sceneManager = root.AddComponent<NetworkSceneManagerDefault>();
             try
             {
+                var appSettings = settings.AppSettings.GetCopy();
+                appSettings.FixedRegion = selectedRegion;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+                if (!string.IsNullOrEmpty(probeRegion)) appSettings.FixedRegion = probeRegion;
+#endif
                 var result = await runner.StartGame(new StartGameArgs
                 {
                     GameMode = host ? GameMode.Host : GameMode.Client,
@@ -111,9 +133,9 @@ namespace Meatgrinder.Networking
                     SceneManager = sceneManager,
                     ObjectProvider = root.AddComponent<NetworkObjectProviderDefault>(),
                     PlayerCount = teamSize * 2,
+                    CustomPhotonAppSettings = appSettings,
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
                     DisableNATPunchthrough = probeRelay,
-                    CustomPhotonAppSettings = GetProbeSettings(settings.AppSettings),
 #endif
                     IsVisible = mode != VersusMode.Private,
                     EnableClientSessionCreation = false,
@@ -131,7 +153,11 @@ namespace Meatgrinder.Networking
                         state.Phase = VersusPhase.Lobby;
                         state.TeamCapacity = teamSize;
                     }).GetComponent<VersusState>();
-                    foreach (var entry in seats) match.TeamByPlayer.Set(entry.Key, (VersusTeam)(entry.Value % 2));
+                    foreach (var entry in seats)
+                    {
+                        match.TeamByPlayer.Set(entry.Key, VersusTeam.Unassigned);
+                        match.MarineChoices.Set(entry.Key, entry.Value / 2);
+                    }
                 }
                 status = "";
             }
@@ -152,7 +178,8 @@ namespace Meatgrinder.Networking
             try { if (runner != null) await runner.Shutdown(); }
             finally
             {
-                if (arena.IsValid() && arena.isLoaded) await SceneManager.UnloadSceneAsync(arena);
+                await sceneCleanup;
+                if (arena.IsValid() && arena.isLoaded) await CleanupArena();
                 roomCanvas.gameObject.SetActive(false);
                 Destroy(roomCanvas.gameObject);
                 Destroy(vitalsCanvas.gameObject);
@@ -170,7 +197,11 @@ namespace Meatgrinder.Networking
             if (match == null) return;
             var keyboard = Keyboard.current;
             if (match.Phase == VersusPhase.Playing && keyboard?.escapeKey.wasPressedThisFrame == true)
-                paused = !paused;
+            {
+                var menu = GetComponent<SessionMenu>();
+                if (menu.OnlineOptionsOpen) menu.CloseOnlineOptions();
+                else paused = !paused;
+            }
             Cursor.lockState = PanelVisible ? CursorLockMode.None : CursorLockMode.Locked;
             Cursor.visible = PanelVisible;
 
@@ -210,6 +241,7 @@ namespace Meatgrinder.Networking
 
         void LateUpdate()
         {
+            UpdateOnlinePresentation();
             RefreshRoomMenu();
             if (vitalsCanvas != null)
             {
@@ -222,7 +254,8 @@ namespace Meatgrinder.Networking
             var body = player.Body;
             Vector3 position = body != null ? body.transform.position : player.Position;
             view.transform.SetPositionAndRotation(position + Vector3.up * Mathf.Max(.4f, player.EyeHeight),
-                Quaternion.Euler(aim.y, aim.x, 0));
+                ViewRotation(player));
+            view.fieldOfView = local.FieldOfView;
         }
 
         void Latch(VersusButton button, bool pressed)
@@ -258,8 +291,13 @@ namespace Meatgrinder.Networking
         {
             if (runner == null || !runner.IsServer || busy) return;
             busy = true;
+            match.TeamsLocked = true;
+            match.SceneVersion++;
+            match.LoadedScenes.Clear();
             match.Phase = VersusPhase.Loading;
             match.Map = index;
+            float loadingStarted = Time.realtimeSinceStartup;
+            local.ShowOnlineMap(local.Maps[index], true, 0);
             match.Deadline = TickTimer.None;
             roundScoreA = roundScoreB = 0;
             routeCompleted = killLimitReached = false;
@@ -267,6 +305,8 @@ namespace Meatgrinder.Networking
             try
             {
                 foreach (var player in seats.Keys.ToArray()) Despawn(player);
+                foreach (var state in FindObjectsByType<VersusState>())
+                    if (state.Runner == runner && (state.IsProjectile || state.IsLoot)) runner.Despawn(state.Object);
                 if (arena.IsValid() && arena.isLoaded)
                     await WaitForScene(runner.UnloadScene(SceneRef.FromIndex(arena.buildIndex)), deadline);
                 var map = local.Maps[index];
@@ -274,10 +314,20 @@ namespace Meatgrinder.Networking
                 if (!sceneRef.IsValid) throw new InvalidOperationException("Mapa fuera de Build Settings.");
                 await WaitForScene(runner.LoadScene(sceneRef, LoadSceneMode.Additive), deadline);
                 PrepareArena(SceneManager.GetSceneByName(map.SceneName));
+                completedSceneVersion = match.SceneVersion;
+                local.ShowOnlineMap(map, true, 1);
+                while (!match.AllScenesReady || Time.realtimeSinceStartup - loadingStarted < local.MinimumLoadingSeconds)
+                {
+                    if (runner == null || Time.realtimeSinceStartup >= deadline) throw new TimeoutException("Algún jugador no terminó de cargar el mapa.");
+                    await Task.Yield();
+                }
+                if (!HasBothTeams()) { EndMatch(WinnerByForfeit()); return; }
                 foreach (var entry in seats) Spawn(entry.Key);
                 SyncEnvironment();
                 match.Deadline = TickTimer.CreateFromSeconds(runner, rules.RoundSeconds);
                 match.Phase = VersusPhase.Playing;
+                match.TeamsLocked = false;
+                local.ShowOnlineMap(map, false, 1);
             }
             catch (Exception error)
             {
@@ -306,13 +356,27 @@ namespace Meatgrinder.Networking
             var roots = scene.GetRootGameObjects();
             var bodies = roots.SelectMany(root => root.GetComponentsInChildren<PlayerLife>(true)).ToArray();
             template = bodies.FirstOrDefault()?.gameObject;
+            if (template != null)
+            {
+                theme = template.GetComponent<CombatHud>().Theme;
+                var inventory = template.GetComponent<WeaponController>();
+                weaponDefinitions = new[] { inventory.DefinitionAt(0), inventory.DefinitionAt(1) };
+                var effects = template.GetComponent<CombatEffects>();
+                if (worldEffects != null && effects != null) worldEffects.Configure(effects.SparkMaterial, effects.ExplosionSound);
+            }
             foreach (var body in bodies) body.gameObject.SetActive(false);
             foreach (var target in roots.SelectMany(root => root.GetComponentsInChildren<HealthComponent>(true)))
                 if (target.GetComponent<PlayerLife>() == null) target.gameObject.SetActive(false);
             pickups = roots.SelectMany(root => root.GetComponentsInChildren<PickupController>(true)).ToArray();
             gates = roots.SelectMany(root => root.GetComponentsInChildren<KeyGate>(true)).ToArray();
             routeKeys = roots.SelectMany(root => root.GetComponentsInChildren<RouteKey>(true)).ToArray();
-            foreach (var item in pickups) item.Replica = !runner.IsServer;
+            if (pickups.Length > match.Pickups.Length || gates.Length > match.Gates.Length || routeKeys.Length > match.Keys.Length)
+                throw new InvalidOperationException("El mapa excede la capacidad de réplica de ítems o puertas.");
+            foreach (var item in pickups)
+            {
+                item.Replica = !runner.IsServer;
+                if (runner.IsServer) item.PickedUp += ConfirmPickup;
+            }
             foreach (var key in routeKeys) key.Replica = !runner.IsServer;
             foreach (var gate in gates)
             {
@@ -387,7 +451,7 @@ namespace Meatgrinder.Networking
             var point = spawns[role].Points.FirstOrDefault(candidate =>
                 LocalSpawnPoints.IsClear(candidate.position, null, movement.Height, movement.Radius));
             if (point == null) throw new InvalidOperationException("No hay una aparición despejada para el equipo " + team);
-            var body = Instantiate(template, point.position, point.rotation);
+            var body = CreateBody(point.position, point.rotation);
             SceneManager.MoveGameObjectToScene(body, arena);
             body.name = "VersusPlayer-" + player.PlayerId;
             body.GetComponent<PlayerInputReader>().ExternalInput = true;
@@ -405,8 +469,15 @@ namespace Meatgrinder.Networking
             foreach (var listener in body.GetComponentsInChildren<AudioListener>(true)) listener.enabled = false;
             foreach (var renderer in body.GetComponentsInChildren<Renderer>(true)) renderer.enabled = false;
             body.GetComponent<CombatHud>().enabled = false;
+            // Replicated confirmations produce the owning client's audio; server bodies stay silent.
+            body.GetComponent<CombatAudio>().enabled = false;
+            body.GetComponent<CombatEffects>().enabled = false;
+            body.GetComponent<CameraFeedback>().enabled = false;
+            body.GetComponent<PlayerImpactFeedback>().RenderWorldMarks = false;
             body.GetComponent<PlayerLife>().SetSpawnContext(null, spawns[role]);
             body.SetActive(true);
+            body.GetComponent<PlayerLook>().ResetLook(point.rotation);
+            HideBodyPresentation(body);
             Physics.SyncTransforms();
             body.GetComponent<WeaponController>().ClearInventory();
             body.GetComponent<LocalProjectileSpawner>().Spawned += ReplicateProjectile;
@@ -416,9 +487,11 @@ namespace Meatgrinder.Networking
                 state.Team = team;
                 state.Monster = role == 1;
                 state.Archetype = kind;
+                state.MarineIndex = match.MarineChoices.TryGet(player, out var marine) ? marine : 0;
             });
             var avatarState = avatar.GetComponent<VersusState>();
             avatarState.BindBody(body);
+            body.GetComponent<PlayerCombat>().HitscanHistory = new HitscanHistory(this, avatarState);
             if (role == 1)
                 body.GetComponent<PlayerLife>().PreparingRespawn += () =>
                 {
@@ -428,6 +501,59 @@ namespace Meatgrinder.Networking
                     avatarState.Archetype = next;
                 };
             runner.SetPlayerObject(player, avatar);
+        }
+
+        void ConfirmPickup(PickupDefinition definition, GameObject collector)
+        {
+            foreach (var player in seats.Keys)
+                if (runner.TryGetPlayerObject(player, out var obj) && obj != null && obj.GetComponent<VersusState>().Body == collector)
+                { obj.GetComponent<VersusState>().ConfirmPickup(definition); break; }
+        }
+
+        public GameObject CreatePredictedBody(VersusState player)
+        {
+            if (runner == null || player.Runner != runner || !player.HasInputAuthority || runner.IsServer || template == null) return null;
+            var body = CreateBody(player.Position, Quaternion.identity);
+            body.name = "PredictedLocalBody";
+            SceneManager.MoveGameObjectToScene(body, arena);
+            foreach (var behaviour in body.GetComponentsInChildren<MonoBehaviour>(true)) behaviour.enabled = false;
+            foreach (var camera in body.GetComponentsInChildren<Camera>(true)) camera.enabled = false;
+            foreach (var listener in body.GetComponentsInChildren<AudioListener>(true)) listener.enabled = false;
+            foreach (var renderer in body.GetComponentsInChildren<Renderer>(true)) renderer.enabled = false;
+            foreach (var audio in body.GetComponentsInChildren<AudioSource>(true)) { audio.playOnAwake = false; audio.Stop(); }
+            var input = body.GetComponent<PlayerInputReader>();
+            input.ExternalInput = true;
+            var move = body.GetComponent<Meatgrinder.Movement.PlayerMovement>();
+            move.ExternalSimulation = true;
+            move.enabled = true;
+            body.GetComponent<PlayerLook>().MenuControlsCursor = true;
+            MonsterDefinition.Get(player.Archetype)?.Apply(body);
+            body.SetActive(true);
+            HideBodyPresentation(body);
+            return body;
+        }
+
+        GameObject CreateBody(Vector3 position, Quaternion rotation)
+        {
+            if (bodyFactory == null)
+            {
+                bodyFactory = new GameObject("InactiveBodyFactory").transform;
+                bodyFactory.SetParent(transform, false);
+                bodyFactory.gameObject.SetActive(false);
+            }
+            var source = rules.CombatantPrefab != null ? rules.CombatantPrefab : template;
+            var body = Instantiate(source, bodyFactory, false);
+            body.SetActive(false);
+            body.transform.SetParent(null, false);
+            body.transform.SetPositionAndRotation(position, rotation);
+            return body;
+        }
+
+        static void HideBodyPresentation(GameObject body)
+        {
+            foreach (var canvas in body.GetComponentsInChildren<Canvas>(true)) canvas.enabled = false;
+            foreach (var renderer in body.GetComponentsInChildren<Renderer>(true)) renderer.enabled = false;
+            foreach (var audio in body.GetComponentsInChildren<AudioSource>(true)) audio.Stop();
         }
 
         MonsterKind ChoiceFor(PlayerRef player) =>
@@ -443,6 +569,38 @@ namespace Meatgrinder.Networking
                 state.Position = rocket.transform.position;
             });
             if (obj != null) obj.GetComponent<VersusState>().BindProjectile(rocket);
+            if (obj != null) rocket.Exploded += point =>
+            {
+                if (obj != null && obj.IsValid) obj.GetComponent<VersusState>().RPC_Explosion(point);
+            };
+        }
+
+        void ReplicateLoot(DeathLoot loot)
+        {
+            if (runner == null || !runner.IsServer || match == null || match.Phase != VersusPhase.Playing) return;
+            var obj = runner.Spawn(StatePrefab, loot.transform.position, Quaternion.identity, onBeforeSpawned: (_, spawned) =>
+            {
+                var state = spawned.GetComponent<VersusState>();
+                state.IsLoot = true;
+                state.Position = loot.transform.position;
+            });
+            obj.GetComponent<VersusState>().BindLoot(loot);
+        }
+
+        void ConfirmLoot(GameObject collector)
+        {
+            if (runner == null || !runner.IsServer) return;
+            foreach (var player in seats.Keys)
+                if (runner.TryGetPlayerObject(player, out var obj) && obj != null && obj.GetComponent<VersusState>().Body == collector)
+                { obj.GetComponent<VersusState>().ConfirmLoot(); break; }
+        }
+
+        void OnDestroy()
+        {
+            DeathLoot.Dropped -= ReplicateLoot;
+            DeathLoot.Collected -= ConfirmLoot;
+            if (confirmedAudio != null) Destroy(confirmedAudio);
+            if (bodyFactory != null) Destroy(bodyFactory.gameObject);
         }
 
         void Despawn(PlayerRef player)
@@ -451,18 +609,32 @@ namespace Meatgrinder.Networking
             {
                 runner.SetPlayerObject(player, null);
                 runner.Despawn(obj);
+                foreach (var stale in hitHistory.Keys.Where(state => state == null || state.Object == obj).ToArray()) hitHistory.Remove(stale);
             }
         }
 
         void AwardKill(DamageInfo hit)
         {
-            if (match.Phase != VersusPhase.Playing || hit.AttackerId == hit.Target.StableId) return;
+            if (match.Phase != VersusPhase.Playing) return;
+            string attackerName = "VACÍO", victimName = "JUGADOR";
+            foreach (var owner in seats.Keys)
+            {
+                if (!runner.TryGetPlayerObject(owner, out var stateObject) || stateObject == null) continue;
+                var state = stateObject.GetComponent<VersusState>();
+                if (state.Vitality.StableId == hit.AttackerId) attackerName = "P" + owner.PlayerId;
+                if (state.Vitality.StableId == hit.Target.StableId) victimName = "P" + owner.PlayerId;
+            }
+            string message = hit.AttackerId == hit.Target.StableId ? victimName + " / SUICIDIO" : attackerName + " → " + victimName;
+            match.KillFeed = string.Join("\n", (message + "\n" + match.KillFeed).Split('\n').Take(4));
+            if (hit.AttackerId == hit.Target.StableId) return;
             foreach (var player in seats.Keys)
             {
                 if (!runner.TryGetPlayerObject(player, out var obj) || obj == null) continue;
                 var attacker = obj.GetComponent<VersusState>();
                 if (attacker.Vitality.StableId != hit.AttackerId || attacker.Vitality.TeamId == hit.Target.TeamId) continue;
                 attacker.Kills++;
+                int total = match.MatchKills.TryGet(player, out var kills) ? kills : 0;
+                match.MatchKills.Set(player, total + 1);
                 if (match.Mode == VersusMode.Campaign) return;
                 if (attacker.Team == 0) { match.ScoreA++; roundScoreA++; }
                 else { match.ScoreB++; roundScoreB++; }
@@ -508,6 +680,7 @@ namespace Meatgrinder.Networking
 
         void EndMatch(int forfeitWinner = 0)
         {
+            match.FinalScoreboard = BuildScoreboard();
             match.ForfeitWinner = forfeitWinner;
             match.Phase = VersusPhase.Results;
             match.Deadline = TickTimer.None;
@@ -516,8 +689,20 @@ namespace Meatgrinder.Networking
 
         void StartMatch()
         {
-            if (!HasBothTeams() || busy) return;
+            if (runner == null || !runner.IsServer || match == null || busy ||
+                (match.Phase != VersusPhase.Lobby && match.Phase != VersusPhase.Results) || !match.FullRosterReady) return;
             runner.SessionInfo.IsOpen = false;
+            match.MatchRoster.Clear();
+            match.MatchKills.Clear();
+            match.MatchDeaths.Clear();
+            match.FinalScoreboard = "";
+            match.KillFeed = "";
+            foreach (var assignment in match.TeamByPlayer)
+            {
+                match.MatchRoster.Set(assignment.Key, assignment.Value);
+                match.MatchKills.Set(assignment.Key, 0);
+                match.MatchDeaths.Set(assignment.Key, 0);
+            }
             match.Half = match.ScoreA = match.ScoreB = 0;
             match.ForfeitWinner = roundsPlayed = 0;
             paused = false;
@@ -529,16 +714,12 @@ namespace Meatgrinder.Networking
 
         int WinnerByForfeit() => match.CountTeam(VersusTeam.Marines) > 0 ? 1 : 2;
 
-        void OnGUI()
+        public void RecordDeath(VersusState player)
         {
-            if (local == null || PanelVisible || viewedPlayer == null) return;
-            var player = viewedPlayer;
-            GUI.Label(new Rect(20, 16, 650, 32),
-                $"Equipo {(player.Team == 0 ? "A" : "B")} · {MonsterDefinition.Get(player.Archetype)?.DisplayName ?? "Marine"}   |   {match.ScoreA} – {match.ScoreB}   |   {Mathf.CeilToInt(match.Deadline.RemainingTime(runner) ?? 0)} s");
-            string ammo = player.Monster ? "" : $"Munición {player.Loaded}/{player.Reserve}   ";
-            GUI.Label(new Rect(20, 43, 750, 32), $"{ammo}Bajas {player.Kills}   Muertes {player.Deaths}");
-            GUI.Label(new Rect(Screen.width / 2f - 6, Screen.height / 2f - 10, 24, 24), "+");
-            if (player.Health <= 0) GUI.Label(new Rect(Screen.width / 2f - 75, Screen.height / 2f + 20, 250, 30), "Esperando reaparición");
+            if (runner == null || !runner.IsServer || match == null || match.Phase != VersusPhase.Playing) return;
+            var owner = player.Object.InputAuthority;
+            int total = match.MatchDeaths.TryGet(owner, out var deaths) ? deaths : 0;
+            match.MatchDeaths.Set(owner, total + 1);
         }
 
         void BuildRoomMenu()
@@ -588,6 +769,12 @@ namespace Meatgrinder.Networking
                 ChoiceMarker(RoomButton(roomSetup, "TwoPerTeam", "2 CONTRA 2", 700, -54, 270, () => teamSize = 2)),
                 ChoiceMarker(RoomButton(roomSetup, "FourPerTeam", "4 CONTRA 4", 982, -54, 270, () => teamSize = 4))
             };
+            regionButton = RoomButton(roomSetup, "Region", "REGIÓN " + selectedRegion.ToUpperInvariant(), 1280, -54, 160, () =>
+            {
+                int index = Array.IndexOf(regionChoices, selectedRegion);
+                selectedRegion = regionChoices[(index + 1) % regionChoices.Length];
+                SetCaption(regionButton, "REGIÓN " + selectedRegion.ToUpperInvariant());
+            });
             mapOptions = GameUi.Fill(roomSetup, "MapOptions");
             RoomText(mapOptions, "MapLabel", "MAPA INICIAL", 700, -132, 650, 32, 19, UiFontRole.System);
             mapMarkers = new UnityEngine.UI.Image[local.Maps.Length];
@@ -602,20 +789,47 @@ namespace Meatgrinder.Networking
             fireMarker = ChoiceMarker(fireOption);
             RoomButton(roomSetup, "CreateRoom", "CREAR SALA", 32, -380, 310, () => _ = Connect(true));
             RoomButton(roomSetup, "JoinRoom", "UNIRSE POR CÓDIGO", 356, -380, 310, () => _ = Connect(false));
-            roomDetails = RoomText(roomSummary, "RoomDetails", "", 32, -24, 1390, 210, 31, UiFontRole.Industrial);
+            roomDetails = RoomText(roomSummary, "RoomDetails", "", 32, -18, 740, 100, 24, UiFontRole.Industrial);
+            rosterText = RoomText(roomSummary, "Roster", "", 32, -110, 740, 136, 15, UiFontRole.System);
             teamOptions = GameUi.Fill(roomSummary, "TeamSelection");
             RoomText(teamOptions, "TeamLabel", "ELIGE EQUIPO", 810, -28, 630, 34, 20, UiFontRole.System);
             teamButtons[0] = RoomButton(teamOptions, "Marines", "MARINES", 810, -72, 560, () => match.RPC_ChooseTeam(VersusTeam.Marines));
             teamButtons[1] = RoomButton(teamOptions, "Demons", "DEMONIOS", 810, -140, 560, () => match.RPC_ChooseTeam(VersusTeam.Demons));
+            RoomButton(teamOptions, "ReleaseSlot", "LIBERAR PLAZA", 810, -208, 270, () => match.RPC_ChooseTeam(VersusTeam.Unassigned));
             for (int i = 0; i < teamButtons.Length; i++) teamMarkers[i] = ChoiceMarker(teamButtons[i]);
             monsterOptions = GameUi.Fill(roomSummary, "MonsterSelection");
             RoomText(monsterOptions, "MonsterLabel", "DEMONIO PARA LA SIGUIENTE APARICIÓN", 32, -230, 900, 35, 20, UiFontRole.System);
             lightMarker = MonsterButton(MonsterKind.Light, 32);
             heavyMarker = MonsterButton(MonsterKind.Heavy, 500);
+            marineOptions = GameUi.Fill(roomSummary, "MarineSelection");
+            RoomText(marineOptions, "MarineLabel", "ELIGE MARINE / MODELO", 32, -230, 740, 35, 20, UiFontRole.System);
+            for (int i = 0; i < marineButtons.Length; i++)
+            {
+                int index = i;
+                var definition = MarineDefinition.Get(i);
+                marineButtons[i] = RoomButton(marineOptions, "Marine" + (i + 1), definition != null ? definition.DisplayName : "MARINE " + (i + 1),
+                    32 + (i % 2) * 360, -268 - (i / 2) * 50, 340, () => match.RPC_ChooseMarine(index), height: 44);
+                marineMarkers[i] = ChoiceMarker(marineButtons[i]);
+            }
+            var preview = GameUi.Rect(roomSummary, "CharacterPreview", Vector2.up, Vector2.up, new Vector2(1110, -210), new Vector2(160, 160));
+            characterPreview = preview.gameObject.AddComponent<CharacterPreview>();
+            characterPreview.Initialize(preview.gameObject.AddComponent<UnityEngine.UI.RawImage>());
             primaryAction = RoomButton(roomSummary, "RoomAction", "", 32, -380, 310,
-                () => { if (paused && match.Phase == VersusPhase.Playing) paused = false; else StartMatch(); });
+                () =>
+                {
+                    if (paused && match.Phase == VersusPhase.Playing) paused = false;
+                    else if (match.Phase == VersusPhase.Results) ReopenLobby();
+                    else StartMatch();
+                });
+            readyAction = RoomButton(roomSummary, "Ready", "PREPARADO", 365, -380, 330, () =>
+            {
+                bool ready = match.ReadyPlayers.TryGet(runner.LocalPlayer, out var value) && value;
+                match.RPC_SetReady(!ready);
+            });
             roomStatus = RoomText(panel, "RoomStatus", "", 32, -450, 1390, 48, 22, UiFontRole.System);
             leaveAction = RoomButton(panel, "LeaveRoom", "VOLVER", 1115, -380, 325, () => _ = Leave());
+            optionsAction = RoomButton(panel, "OnlineOptions", "OPCIONES", 720, -380, 360,
+                () => GetComponent<SessionMenu>().OpenOnlineOptions());
             RefreshRoomMenu();
         }
 
@@ -628,8 +842,8 @@ namespace Meatgrinder.Networking
         }
 
         UnityEngine.UI.Button RoomButton(Transform parent, string name, string label, int x, int y, int width,
-            UnityEngine.Events.UnityAction action) =>
-            GameUi.Button(parent, name, label, new Vector2(x, y), new Vector2(width, 56), action, () => local.ReduceMotion);
+            UnityEngine.Events.UnityAction action, int height = 56) =>
+            GameUi.Button(parent, name, label, new Vector2(x, y), new Vector2(width, height), action, () => local.ReduceMotion);
 
         static UnityEngine.UI.Text RoomText(Transform parent, string name, string label, int x, int y, int width, int height,
             int size, UiFontRole font) =>
@@ -646,7 +860,8 @@ namespace Meatgrinder.Networking
         void RefreshRoomMenu()
         {
             if (roomCanvas == null) return;
-            bool visible = PanelVisible && !leaving;
+            bool visible = PanelVisible && !leaving && !GetComponent<SessionMenu>().OnlineOptionsOpen;
+            if (!visible) characterPreview.Show(null, false);
             roomCanvas.gameObject.SetActive(visible);
             if (!visible) return;
             bool setup = match == null && runner == null && !busy;
@@ -654,11 +869,14 @@ namespace Meatgrinder.Networking
             roomSummary.gameObject.SetActive(!setup);
             roomTitle.text = setup ? "MULTIJUGADOR / CREAR O UNIRSE" : "MULTIJUGADOR";
             leaveAction.interactable = !busy;
+            optionsAction.interactable = !busy;
             SetCaption(leaveAction, runner == null ? "VOLVER" : "SALIR DE SALA");
             roomStatus.text = status;
             var selectedTeam = VersusTeam.Marines;
             bool lobby = match != null && match.Phase == VersusPhase.Lobby;
-            bool assigned = lobby && match.TeamByPlayer.TryGet(runner.LocalPlayer, out selectedTeam);
+            if (!lobby && !(paused && viewedPlayer != null && viewedPlayer.Monster)) characterPreview.Show(null, false);
+            readyAction.gameObject.SetActive(lobby);
+            bool assigned = lobby && match.TeamByPlayer.TryGet(runner.LocalPlayer, out selectedTeam) && selectedTeam != VersusTeam.Unassigned;
             if (setup)
             {
                 for (int i = 0; i < modeMarkers.Length; i++) modeMarkers[i].enabled = i == (int)mode;
@@ -678,6 +896,16 @@ namespace Meatgrinder.Networking
                 teamOptions.gameObject.SetActive(lobby);
                 monsterOptions.gameObject.SetActive((assigned && selectedTeam == VersusTeam.Demons) ||
                     (paused && viewedPlayer != null && viewedPlayer.Monster));
+                marineOptions.gameObject.SetActive(assigned && selectedTeam == VersusTeam.Marines);
+                if (assigned)
+                    for (int i = 0; i < marineButtons.Length; i++)
+                    {
+                        int index = i;
+                        bool occupied = match.MarineChoices.Any(entry => entry.Key != runner.LocalPlayer && entry.Value == index &&
+                            match.TeamByPlayer.TryGet(entry.Key, out var team) && team == selectedTeam);
+                        marineButtons[i].interactable = !occupied && MarineDefinition.Get(i) != null;
+                        marineMarkers[i].enabled = match.MarineChoices.TryGet(runner.LocalPlayer, out var selected) && selected == i;
+                    }
                 if (lobby)
                 {
                     for (int i = 0; i < teamButtons.Length; i++)
@@ -686,13 +914,20 @@ namespace Meatgrinder.Networking
                         int count = match.CountTeam(team);
                         bool selected = assigned && team == selectedTeam;
                         teamMarkers[i].enabled = selected;
-                        teamButtons[i].interactable = assigned && (selected || count < match.TeamCapacity);
+                        teamButtons[i].interactable = selected || count < match.TeamCapacity;
                         SetCaption(teamButtons[i], $"{(team == VersusTeam.Marines ? "MARINES" : "DEMONIOS")}   {count}/{match.TeamCapacity}");
                     }
                 }
                 if (match != null)
                 {
+                    rosterText.text = RosterLabel();
+                    readyAction.gameObject.SetActive(lobby && assigned);
+                    bool ready = match.ReadyPlayers.TryGet(runner.LocalPlayer, out var value) && value;
+                    SetCaption(readyAction, ready ? "CANCELAR PREPARADO" : "CONFIRMAR PREPARADO");
                     var choice = ChoiceFor(runner.LocalPlayer);
+                    var previewPrefab = assigned && selectedTeam == VersusTeam.Marines && match.MarineChoices.TryGet(runner.LocalPlayer, out var previewMarine) ?
+                        MarineDefinition.Get(previewMarine)?.VisualPrefab : MonsterDefinition.Get(choice)?.VisualPrefab;
+                    characterPreview.Show(previewPrefab, (lobby && assigned) || (paused && viewedPlayer != null && viewedPlayer.Monster));
                     lightMarker.enabled = choice == MonsterKind.Light;
                     heavyMarker.enabled = choice == MonsterKind.Heavy;
                     string map = local.Maps[match.Map].DisplayName;
@@ -703,24 +938,36 @@ namespace Meatgrinder.Networking
                         VersusPhase.Results => $"{WinnerLabel()}   /   {match.ScoreA} – {match.ScoreB}",
                         _ => $"PAUSA   /   {map}"
                     };
-                    roomDetails.text = $"{match.Mode}   /   {room}\n\n{detail}";
+                    roomDetails.text = $"{match.Mode}   /   {room}   /   {selectedRegion.ToUpperInvariant()}\n\n{detail}";
                     if (paused && match.Phase == VersusPhase.Playing) action = "CONTINUAR";
-                    else if (runner.IsServer && HasBothTeams() && !busy)
+                    else if (runner.IsServer && !busy)
                         action = match.Phase == VersusPhase.Lobby ? "INICIAR PARTIDA" :
-                            match.Phase == VersusPhase.Results ? "REVANCHA" : "";
+                            match.Phase == VersusPhase.Results ? "VOLVER AL LOBBY" : "";
                 }
                 primaryAction.gameObject.SetActive(action.Length > 0);
+                primaryAction.interactable = paused || (match != null && (match.Phase == VersusPhase.Results || match.FullRosterReady));
+                if (lobby && !match.FullRosterReady && string.IsNullOrEmpty(status))
+                    roomStatus.text = $"Se necesitan {match.TeamCapacity} Marines y {match.TeamCapacity} Demonios, todos preparados.";
                 SetCaption(primaryAction, action);
             }
             var events = EventSystem.current;
             if (events != null && (events.currentSelectedGameObject == null || !events.currentSelectedGameObject.activeInHierarchy))
                 events.SetSelectedGameObject(setup ? roomCode.gameObject :
-                    teamOptions.gameObject.activeInHierarchy && assigned ? teamButtons[(int)selectedTeam].gameObject :
+                    teamOptions.gameObject.activeInHierarchy ? (assigned ? teamButtons[(int)selectedTeam] : teamButtons.FirstOrDefault(button => button.interactable) ?? leaveAction).gameObject :
                     primaryAction.gameObject.activeInHierarchy ? primaryAction.gameObject : leaveAction.gameObject);
         }
 
         static void SetCaption(UnityEngine.UI.Button button, string value) =>
             button.GetComponentInChildren<UnityEngine.UI.Text>(true).text = value;
+
+        void ReopenLobby()
+        {
+            if (runner == null || !runner.IsServer || match == null || match.Phase != VersusPhase.Results) return;
+            foreach (var entry in match.TeamByPlayer) match.ReadyPlayers.Set(entry.Key, false);
+            match.TeamsLocked = false;
+            match.Phase = VersusPhase.Lobby;
+            runner.SessionInfo.IsOpen = true;
+        }
 
         string WinnerLabel() => match.ForfeitWinner == 1 ? "GANA A POR ABANDONO" :
             match.ForfeitWinner == 2 ? "GANA B POR ABANDONO" :
@@ -733,9 +980,8 @@ namespace Meatgrinder.Networking
             seats.Add(player, seat);
             if (match != null && match.Object.IsValid)
             {
-                var team = match.CountTeam(VersusTeam.Marines) <= match.CountTeam(VersusTeam.Demons) ?
-                    VersusTeam.Marines : VersusTeam.Demons;
-                match.TeamByPlayer.Set(player, team);
+                match.TeamByPlayer.Set(player, VersusTeam.Unassigned);
+                match.MarineChoices.Set(player, seat / 2);
             }
         }
 
@@ -748,6 +994,9 @@ namespace Meatgrinder.Networking
             {
                 match.MonsterChoices.Remove(player);
                 match.TeamByPlayer.Remove(player);
+                match.ReadyPlayers.Remove(player);
+                match.MarineChoices.Remove(player);
+                match.LoadedScenes.Remove(player);
             }
             if (!busy && match != null && match.Phase == VersusPhase.Playing && !HasBothTeams())
                 EndMatch(WinnerByForfeit());
@@ -761,10 +1010,18 @@ namespace Meatgrinder.Networking
                 var scene = SceneManager.GetSceneByName(map.SceneName);
                 if (scene.IsValid() && scene.isLoaded) PrepareArena(scene);
             }
+            if (match != null && arena.IsValid() && arena.isLoaded && arena.name == local.Maps[match.Map].SceneName)
+            {
+                completedSceneVersion = match.SceneVersion;
+                local.ShowOnlineMap(local.Maps[match.Map], true, 1);
+            }
         }
 
         public void OnSceneLoadStart(NetworkRunner current)
         {
+            completedSceneVersion = 0;
+            onlineLoadStarted = Time.realtimeSinceStartup;
+            if (match != null) local.ShowOnlineMap(local.Maps[match.Map], true, 0);
             if (view != null) return;
             var boot = SceneManager.GetSceneByName("Boot");
             if (boot.IsValid() && boot.isLoaded)
@@ -782,21 +1039,39 @@ namespace Meatgrinder.Networking
             view = camera.GetComponent<Camera>();
             view.fieldOfView = local.FieldOfView;
             view.nearClipPlane = .05f;
+            worldEffects = camera.AddComponent<CombatEffects>();
         }
 
         public void OnShutdown(NetworkRunner current, ShutdownReason reason)
         {
+            GetComponent<SessionMenu>().CloseOnlineOptions();
+            local.ShowOnlineMap(null, false, 0);
             if (view != null) Destroy(view.gameObject);
             if (menuCamera != null) menuCamera.enabled = true;
             if (menuListener != null) menuListener.enabled = true;
             runner = null;
             match = viewedPlayer = null;
             seats.Clear();
+            hitHistory.Clear();
+            presentedPlayer = null;
+            presentedPhase = null;
+            presentedMap = -1;
             paused = false;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             if (!leaving && string.IsNullOrEmpty(status)) status = "Sala cerrada: " + reason;
-            if (!leaving && arena.IsValid() && arena.isLoaded) SceneManager.UnloadSceneAsync(arena);
+            sceneCleanup = CleanupArena();
+            Destroy(current.gameObject);
+        }
+
+        async Task CleanupArena()
+        {
+            var previous = arena;
+            arena = default;
+            template = null;
+            var boot = SceneManager.GetSceneByName("Boot");
+            if (boot.IsValid() && boot.isLoaded) SceneManager.SetActiveScene(boot);
+            if (previous.IsValid() && previous.isLoaded) await SceneManager.UnloadSceneAsync(previous);
         }
 
         public void OnConnectRequest(NetworkRunner current, NetworkRunnerCallbackArgs.ConnectRequest request, byte[] token)

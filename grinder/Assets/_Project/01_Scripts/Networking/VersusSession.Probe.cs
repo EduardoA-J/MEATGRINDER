@@ -50,7 +50,8 @@ namespace Meatgrinder.Networking
                 if (regionArg >= 0 && regionArg + 1 < args.Length) session.probeRegion = args[regionArg + 1];
                 session.room = args[index + 2];
                 int rosterArg = Array.IndexOf(args, "--meatgrinder-roster");
-                int roster = rosterArg >= 0 && rosterArg + 1 < args.Length && int.TryParse(args[rosterArg + 1], out var total) ? total : 2;
+                int roster = rosterArg >= 0 && rosterArg + 1 < args.Length && int.TryParse(args[rosterArg + 1], out var total) ? total : 4;
+                if (roster != 4 && roster != 8) throw new InvalidOperationException("Product rosters require 4 or 8 processes.");
                 session.mode = args.Contains("--meatgrinder-campaign") ? VersusMode.Campaign :
                     roster > 2 ? VersusMode.Private : VersusMode.Continuous;
                 if (roster > 2) session.teamSize = roster / 2;
@@ -103,13 +104,17 @@ namespace Meatgrinder.Networking
         {
             var players = runner.ActivePlayers.OrderBy(player => player.PlayerId).ToArray();
             int rank = Array.IndexOf(players, runner.LocalPlayer);
+            match.RPC_ChooseTeam((VersusTeam)(rank % 2));
+            await WaitProbe(() => match.TeamByPlayer.TryGet(runner.LocalPlayer, out var team) && team == (VersusTeam)(rank % 2), "equipo elegido");
             var choice = (rank / 2) % 2 == 0 ? MonsterKind.Light : MonsterKind.Heavy;
             match.RPC_ChooseMonster(choice);
             match.RPC_ChooseMonster((MonsterKind)99);
             await WaitProbe(() => ChoiceFor(runner.LocalPlayer) == choice, "selección replicada");
+            match.RPC_SetReady(true);
             if (host)
             {
                 await WaitProbe(() => match.MonsterChoices.Count == roster, "selecciones del lobby");
+                await WaitProbe(() => match.FullRosterReady, "plantilla completa y preparada");
                 StartMatch();
             }
             await WaitProbe(() => match != null && match.Phase == VersusPhase.Playing && viewedPlayer != null, "inicio de partida de monstruos");
@@ -213,7 +218,7 @@ namespace Meatgrinder.Networking
         }
 
         VersusState[] GetProbeAvatars() => FindObjectsByType<VersusState>()
-            .Where(avatar => avatar.Object != null && avatar.Object.IsValid && !avatar.IsMatch && !avatar.IsProjectile).ToArray();
+            .Where(avatar => avatar.Object != null && avatar.Object.IsValid && !avatar.IsMatch && !avatar.IsProjectile && !avatar.IsLoot).ToArray();
 
         async Task HostProbe()
         {

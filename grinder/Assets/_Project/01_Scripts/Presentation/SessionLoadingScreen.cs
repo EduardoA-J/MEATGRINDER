@@ -40,10 +40,11 @@ namespace Meatgrinder.Presentation
 
         void Refresh()
         {
-            canvas.enabled = session.Phase == LocalSessionPhase.Loading;
+            canvas.enabled = session.Online ? session.OnlineLoading : session.Phase == LocalSessionPhase.Loading;
             if (!canvas.enabled) return;
-            background.Texture = session.LoadingMap != null ? session.LoadingMap.LoadingBackground : menuBackground;
-            destination.text = session.LoadingDestination;
+            var map = session.Online ? session.OnlineMap : session.LoadingMap;
+            background.Texture = map != null ? map.LoadingBackground : menuBackground;
+            destination.text = session.Online ? map != null ? map.DisplayName : "MULTIJUGADOR" : session.LoadingDestination;
             UpdateProgress(session.LoadingProgress);
         }
 

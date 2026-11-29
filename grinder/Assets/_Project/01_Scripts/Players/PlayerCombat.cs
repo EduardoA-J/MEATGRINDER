@@ -24,6 +24,7 @@ namespace Meatgrinder.Players
 
         readonly List<HitscanHit> hits = new List<HitscanHit>(16);
         int seed = 1;
+        public IHitscanHistory HitscanHistory { get; set; }
 
         void Awake()
         {
@@ -163,7 +164,8 @@ namespace Meatgrinder.Players
             int team,
             bool authoritative)
         {
-            HitscanQuery.Collect(ticket.Weapon, muzzle, aim, shotSeed, transform, hits);
+            using (HitscanHistory?.BeginQuery())
+                HitscanQuery.Collect(ticket.Weapon, muzzle, aim, shotSeed, transform, hits);
             for (int i = 0; i < hits.Count; i++)
             {
                 HitscanHit hit = hits[i];

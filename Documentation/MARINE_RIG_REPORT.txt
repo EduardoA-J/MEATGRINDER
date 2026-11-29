@@ -1,0 +1,5 @@
+Derived Marine generic rigs. Automatic skinning requires visual art review.
+20261110234906_b0c92559: source vertices=116370, derived=116370
+20261110235955_ece0d8da: source vertices=1975614, derived=97145
+20261111001453_9a59cb6b: source vertices=93174, derived=93174
+20261111002122_967857ff: source vertices=115869, derived=115869

@@ -23,10 +23,12 @@ namespace Meatgrinder.Presentation
         Vector3 kick;
         float kickAngle;
         float flashUntil;
+        public bool NetworkPresentation { get; set; }
+        public float NetworkReloadProgress { get; set; }
 
         void OnEnable()
         {
-            if (feedback != null)
+            if (feedback != null && !NetworkPresentation)
             {
                 feedback.Recoiled += OnRecoil;
             }
@@ -54,6 +56,7 @@ namespace Meatgrinder.Presentation
             float reload = reloading && weapons.ActiveDefinition != null
                 ? Mathf.Sin(Mathf.Clamp01(1f - weapons.ReloadRemaining / Mathf.Max(.01f, weapons.ActiveDefinition.ReloadDuration)) * Mathf.PI) : 0f;
             float draw = DrawBlend();
+            if (NetworkPresentation) { reload = Mathf.Sin(NetworkReloadProgress * Mathf.PI); reloading = NetworkReloadProgress > 0; draw = 0; }
             if (model != null)
             {
                 Vector3 lowered = new Vector3(0.08f, -0.3f, -0.15f) * draw;

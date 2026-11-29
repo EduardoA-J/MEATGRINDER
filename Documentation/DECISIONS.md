@@ -4,6 +4,13 @@ Fecha base: 2 de noviembre de 2026. Actualización de alcance: 9 de noviembre de
 Una decisión «tomada» está escrita en el GDD sin contradicción interna, o está materializada en el proyecto. Una decisión «pendiente» necesita la aprobación de David antes de programarla. No se cierra nada por inferencia.
 Alcance del producto: [GDD_SCOPE_ADDENDUM.md](GDD_SCOPE_ADDENDUM.md).
 
+## Multijugador y Marines — 29 de noviembre de 2026
+
+- El usuario confirma plantillas seleccionables 2v2 (dos Marines y dos Demonios) y 4v4 (cuatro y cuatro). Cada jugador elige equipo; el host valida cupos y exige plantilla completa y preparada para comenzar. Los cuatro Marines proceden de los FBX originales de `models`, ya importados en `05_ArtModels/Imported`. Se generan derivados con esqueleto y animaciones, sin sobrescribir los originales. Un modelo de Marine no se repite dentro del mismo equipo; los demonios conservan las clases ligero/pesado, que sí pueden repetirse para cubrir cuatro plazas.
+- El usuario pide correr, saltar y animaciones de personaje. Se adopta rig Generic con clips iniciales Idle/Run/Jump/Crouch/Melee/Death y skinning automático; posiciones de huesos, pesos y clips son una base de autoría que requiere pulido visual, no arte final aprobado.
+- **D-03:** el usuario delega la elección técnica. Se adopta rewind de cápsulas de combate en el host para hitscan, limitado a 200 ms iniciales en `VersusRules.MaxHitscanRewindSeconds`. El desfase se obtiene del RTT medido por Fusion; el cliente no proporciona posiciones históricas ni decide impactos. Se restauran las cápsulas antes de resolver daño. No se rebobinan puertas ni proyectiles y no se cruza muerte/respawn. El límite sigue PENDIENTE de pruebas de latencia/balance.
+- La instrucción anterior de no ejecutar más pruebas sigue vigente en esta pasada. La compilación y autoría de assets no acreditan validación del nuevo flujo online. El usuario autoriza posteriormente crear el commit y subir estos cambios a la rama actual; no solicita nuevas pruebas.
+
 ## Identidad de interfaz y fondos — 26 de noviembre de 2026
 
 El usuario solicita una identidad industrial/SYSTEM/death metal legible para toda la UI, con controles oscuros, metal, rojo sangre y blanco envejecido. La instrucción posterior prevalece para los fondos: conservar las imágenes originales, sin recoloreado rojo/gris ni oscurecimiento añadido. La paleta de controles no restringe los colores de las ilustraciones ni del mundo. Reutilizar Metal Mania, Barlow Semi Condensed y IBM Plex Mono existentes, con sus licencias SIL OFL 1.1; no importar recursos de Luna.
@@ -67,9 +74,9 @@ Las preguntas históricas de abajo permanecen como trazabilidad. No reabrir las 
 
 | ID | Pregunta | Por qué no se puede cerrar sola |
 |---|---|---|
-| D-03 | Política de lag compensation para hitscan. | El GDD la condiciona a que la arquitectura la soporte. |
+| D-03 | Política resuelta el 29 nov: rewind de cápsulas en host, RTT medido y máximo configurable inicial de 200 ms. | Delegación del usuario; implementación y límites arriba. Validación bajo latencia pendiente. |
 | D-04 | ¿Qué modo versus se implementa primero: Campaign (cambio de roles) o Continuous? Ambos son REQUIRED. | Sección 3.2 marca los dos como alta prioridad. Sección 25 escribe «se intercambian roles». |
-| D-05 | Orden de capacidad: ¿validar 2v2 antes que 4v4? Ambos son REQUIRED. | 3.3/22 vs sección 25 «4v4». Propuesta técnica: 2v2 primero por dependencias de red. |
+| D-05 | 2v2 y 4v4 seleccionables, con plantillas completas. | Confirmación del usuario, 29 nov. Validación nueva: cuatro y después ocho procesos. |
 | D-06 | Resuelta para esta fase: incorporar sprint y agacharse; excluir dash. | Resolución de David, 22 de noviembre de 2026. |
 | D-07 | Resuelta arriba: armadura 100, absorción 50 %. | Resolución de David, 22 de noviembre de 2026. |
 | D-08 | Resuelta arriba: respawn 4 s, protección 1 s y punto seguro distinto. | Resolución de David, 22 de noviembre de 2026. |

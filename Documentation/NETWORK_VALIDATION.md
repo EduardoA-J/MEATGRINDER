@@ -1,5 +1,7 @@
 # Validación de red para Windows
 
+**Alcance histórico:** los PASS inferiores corresponden al código de la build del 26 de noviembre. La implementación del 29 de noviembre añade plantilla completa/preparada, selección de cuatro Marines, predicción, rewind y presentación. No se ejecutaron pruebas nuevas por instrucción del usuario. No trasladar los PASS anteriores a estos cambios. El script actualizado requiere cuatro u ocho procesos (ya no permite iniciar producto 1v1 con dos procesos); las sondas se adaptaron a la preparación del lobby, pero no se volvieron a ejecutar.
+
 La build de desarrollo Win64 del 26 de noviembre de 2026 se generó en Unity 6000.5.6f1 con cero errores. El App ID de Fusion se leyó del asset local ignorado por Git.
 
 ## Resultados

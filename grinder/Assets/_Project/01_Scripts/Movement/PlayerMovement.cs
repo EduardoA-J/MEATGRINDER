@@ -2,9 +2,7 @@ using UnityEngine;
 
 namespace Meatgrinder.Movement
 {
-    // Local body. FixedUpdate keeps the same result when the render rate changes.
-    // Fusion later: move this call into FixedUpdateNetwork and feed a predicted command.
-    // Sync Velocity, pose and the grounded bit. Presentation (camera) stays on the client.
+    // The same simulation serves local FixedUpdate and Fusion's predicted tick.
     // DashCooldown is intentionally unread until D-06.
     [RequireComponent(typeof(CharacterController))]
     public sealed class PlayerMovement : MonoBehaviour
@@ -47,6 +45,26 @@ namespace Meatgrinder.Movement
         public bool IsGrounded => state.IsGrounded;
         public bool JumpBuffered => jumpBuffer > 0f;
         public MovementTuning Tuning => tuning;
+        public bool ExternalSimulation { get; set; }
+        public float ExternalSpeedScale { get; set; } = 1;
+        public MovementSnapshot CaptureSimulation() => new MovementSnapshot
+        {
+            State = state, CollisionGrounded = collisionGrounded, JumpWasHeld = jumpWasHeld,
+            JumpBuffer = jumpBuffer, Crouching = IsCrouching
+        };
+        public void RestoreSimulation(Vector3 position, MovementSnapshot snapshot)
+        {
+            bool wasEnabled = controller.enabled;
+            controller.enabled = false;
+            transform.position = position;
+            controller.enabled = wasEnabled;
+            state = snapshot.State;
+            collisionGrounded = snapshot.CollisionGrounded;
+            jumpWasHeld = snapshot.JumpWasHeld;
+            jumpBuffer = snapshot.JumpBuffer;
+            IsCrouching = snapshot.Crouching;
+            ApplyBody();
+        }
 
         // A press fills the window once. Holding the key does not fill it again.
         internal static void SampleJump(
@@ -80,12 +98,16 @@ namespace Meatgrinder.Movement
 
         void FixedUpdate()
         {
+            if (!ExternalSimulation) Simulate(Time.fixedDeltaTime);
+        }
+
+        public void Simulate(float deltaTime)
+        {
             if (tuning == null || controller == null)
             {
                 return;
             }
 
-            float deltaTime = Time.fixedDeltaTime;
             IPlanarInput input = scriptedInput ?? (planarInputSource as IPlanarInput);
             IStanceInput stance = input as IStanceInput;
             if (stance != null && stance.CrouchHeld) IsCrouching = true;
@@ -115,6 +137,7 @@ namespace Meatgrinder.Movement
                 float sampled = speedScale.GetSpeedMultiplier();
                 scale = sampled > 0f ? sampled : 1f;
             }
+            if (ExternalSimulation) scale = Mathf.Max(.01f, ExternalSpeedScale);
 
             float desiredSpeed = IsCrouching ? tuning.CrouchSpeed : stance != null && stance.SprintHeld ? tuning.SprintSpeed : tuning.GroundSpeed;
             scale *= desiredSpeed / Mathf.Max(0.01f, tuning.GroundSpeed);

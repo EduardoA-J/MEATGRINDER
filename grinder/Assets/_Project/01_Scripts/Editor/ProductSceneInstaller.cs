@@ -373,17 +373,22 @@ namespace Meatgrinder.Editor
             Capture();
             BuildWindows();
         }
-        public static void BuildWindows()
+        public static void BuildWindows() => BuildWindows("Builds/LocalProduct", Path.Combine(ProductVerificationRunner.Output, "windows-build.txt"));
+
+        public static void BuildMultiplayerWindows() => BuildWindows("Builds/MultiplayerProduct",
+            Path.GetFullPath(Path.Combine(Application.dataPath, "../../Documentation/build-results/multiplayer-windows.txt")));
+
+        static void BuildWindows(string folder, string reportPath)
         {
-            string folder = "Builds/LocalProduct"; Directory.CreateDirectory(folder);
+            Directory.CreateDirectory(folder);
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
                 scenes = EditorBuildSettings.scenes.Where(s => s.enabled && (s.path == StartupScenePath || s.path == BootScenePath || s.path.Contains("/Maps/M0")))
                     .OrderBy(s => s.path != StartupScenePath).Select(s => s.path).ToArray(),
                 locationPathName = folder + "/MEATGRINDER.exe", target = BuildTarget.StandaloneWindows64, options = BuildOptions.Development
             });
-            Directory.CreateDirectory(ProductVerificationRunner.Output);
-            File.WriteAllText(Path.Combine(ProductVerificationRunner.Output, "windows-build.txt"), report.summary.result + " errors=" + report.summary.totalErrors + " size=" + report.summary.totalSize);
+            Directory.CreateDirectory(Path.GetDirectoryName(reportPath));
+            File.WriteAllText(reportPath, report.summary.result + " errors=" + report.summary.totalErrors + " size=" + report.summary.totalSize + "\n" + DateTime.UtcNow.ToString("O"));
             if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded) throw new InvalidOperationException("Windows build failed.");
         }
     }

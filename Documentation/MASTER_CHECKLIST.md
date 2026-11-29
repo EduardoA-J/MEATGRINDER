@@ -1,6 +1,6 @@
 # Checklist maestro — juego completo
 
-Fecha de redefinición: 9 de noviembre de 2026. Auditoría vigente: 24 de noviembre de 2026; adenda de UI/media: 26 de noviembre.
+Fecha de redefinición: 9 de noviembre de 2026. Auditoría vigente: 24 de noviembre de 2026; adendas de UI/media y multijugador: 29 de noviembre.
 Fuente: `MEATGRINDER_GDD_TDD.docx`. Alcance: [GDD_SCOPE_ADDENDUM.md](GDD_SCOPE_ADDENDUM.md). Requisitos: [GDD_REQUIREMENTS.md](GDD_REQUIREMENTS.md). Decisiones: [DECISIONS.md](DECISIONS.md). Plan: [FULL_GAME_DEVELOPMENT_PLAN.md](FULL_GAME_DEVELOPMENT_PLAN.md). Estado código: [IMPLEMENTATION_STATUS_AUDIT.md](IMPLEMENTATION_STATUS_AUDIT.md).
 
 ## Política
@@ -92,18 +92,18 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
 | F3-01 | Bootstrap de Fusion en Boot | INTEGRATED | P1 | Lobby de producto probado en la build Win64 mediante la sonda optativa; falta manejo completo de conexión en la UI. |
 | F3-02 | Crear, unir y salir de sesión (sonda) | VALIDATED | P1 | Sonda NetworkTest; Boot pendiente |
 | F3-03 | Spawn autorizado de jugador de juego | INTEGRATED | P1 | Host y cliente comprobaron spawn en M01–M04; avatares con identificadores de combate únicos. |
-| F3-04 | Movimiento replicado con predicción | PARTIALLY_IMPLEMENTED | P1 | Intención remota y movimiento del host verificados en conexión directa y relay; predicción y reconciliación pendientes. |
-| F3-05 | Equipos | NOT_STARTED | P1 | F3-03 |
-| F3-06 | Sincronizar arma, salud y armadura | NOT_STARTED | P1 | F2-02, F2-06, F3-05 |
-| F3-07 | Daño autoritativo | NOT_STARTED | P1 | F2-01, F2-07, F3-06 |
-| F3-08 | Proyectiles autoritativos | NOT_STARTED | P1 | F2-08, F3-07 |
-| F3-09 | Política de lag compensation | BLOCKED | P2 | D-03, F3-07 |
-| F3-10 | Muerte y respawn en red | NOT_STARTED | P1 | F2-04, F2-05, F3-07 |
-| F3-11 | Desconexión (partida continúa y se marca) | NOT_STARTED | P2 | F3-02 |
+| F3-04 | Movimiento replicado con predicción | PARTIALLY_IMPLEMENTED | P1 | Simulación por tick de Fusion, cuerpo propio predicho y estado restaurable añadidos el 29 nov; reconciliación/latencia nuevas sin validar. |
+| F3-05 | Equipos | INTEGRATED | P1 | Lobby con cupos exactos 2+2/4+4, preparación y modelo por equipo; cambios del 29 nov compilados, sin nueva prueba de red. |
+| F3-06 | Sincronizar arma, salud y armadura | INTEGRATED | P1 | Estado replicado de salud/armadura, arma, munición, recarga, poderes y vida; HUD uGUI online del 29 nov pendiente de validación. |
+| F3-07 | Daño autoritativo | INTEGRATED | P1 | DamageResolver en host, IDs únicos y confirmaciones. Sonda histórica de daño inyectado; carreras/muertes reales pendientes. |
+| F3-08 | Proyectiles autoritativos | PARTIALLY_IMPLEMENTED | P1 | Cohete autoritativo con réplica visual y confirmación de explosión; nuevas rutas sin prueba de tiro real. |
+| F3-09 | Política de lag compensation | PARTIALLY_IMPLEMENTED | P2 | D-03 resuelta: rewind de cápsulas por RTT hasta 200 ms configurables. Compila; validación bajo latencia pendiente. |
+| F3-10 | Muerte y respawn en red | INTEGRATED | P1 | Muerte/respawn del host observados en la base; HUD/audio por confirmaciones del 29 nov sin validar. |
+| F3-11 | Desconexión (partida continúa y se marca) | PARTIALLY_IMPLEMENTED | P2 | Abandono, aviso de cierre y limpieza antes de reconectar. Sin recuperar puesto, migración de host ni bot de sustitución. |
 | F3-12 | Dos clientes en la misma máquina (gameplay) | VALIDATED | P1 | Host y cliente Win64 obtuvieron PASS en una sesión Continuous real. |
 | F3-13 | LAN e internet | PARTIALLY_IMPLEMENTED | P2 | Transporte Direct y relay de Photon confirmados desde un equipo; falta repetir en dos equipos distintos. |
 | F3-14 | Latencia y pérdida de paquetes | PARTIALLY_IMPLEMENTED | P2 | El flujo Continuous pasó por relay con latencia y pérdida simuladas (120 ms, 4 %); queda ampliar la matriz de condiciones. |
-| F3-15 | Transición de mapa en red | INTEGRATED | P2 | Rotación M01–M04 y conservación de puntuación comprobadas en Continuous; quedan Campaign y casos de error. |
+| F3-15 | Transición de mapa en red | INTEGRATED | P2 | Campaign/Continuous M01–M04 en base histórica. Nuevo acuse de carga de todos y mínimo de 3 s sin validación de red. |
 | F3-16 | Muertes casi simultáneas | NOT_STARTED | P2 | F3-10 |
 | F3-17 | Recogida simultánea | PARTIALLY_IMPLEMENTED | P2 | Dos intentos en el mismo frame en el host, con ambos avatares conectados, conceden un solo pickup; queda probar la carrera por colisión. |
 | F4-01 | MonsterDefinition | INTEGRATED | P2 | Ligero y pesado enlazan salud, movimiento, melee y prefab visual. |
@@ -129,24 +129,24 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
 | F6-02 | Pickup de armadura | INTEGRATED | P0 | +25 y fórmula D-07 |
 | F6-03 | Quad Damage con efecto real | INTEGRATED | P0 | ×4 durante 30 s en armas y melee |
 | F6-04 | Temporizadores de reaparición | INTEGRATED | P1 | Recursos 20 s, poderes 60 s |
-| F6-05 | Autoridad y anti doble recogida | NOT_STARTED | P1 | F2-01, F3-07 |
+| F6-05 | Autoridad y anti doble recogida | PARTIALLY_IMPLEMENTED | P1 | Concesión en host y réplica sin trigger local; sonda histórica de doble solicitud. Falta carrera por colisión real. |
 | F6-06 | Acumulación de efectos | INTEGRATED | P1 | Reinicio sin apilar; tipos distintos coexisten |
-| F6-07 | Réplica de pickups | NOT_STARTED | P1 | F6-05, F3-06 |
+| F6-07 | Réplica de pickups | PARTIALLY_IMPLEMENTED | P1 | Pickups/llaves/puertas replicados; se añade botín visual y poderes en HUD online. Cambios nuevos sin validar. |
 | F6-08 | Invulnerabilidad | INTEGRATED | P2 | 10 s; el vacío sigue dañando |
 | F6-09 | Haste (velocidad) cableado a movimiento | INTEGRATED | P1 | ×1,3, sprint/crouch separados |
 | F6-10 | Berserk (definición y pickup) | INTEGRATED | P0 | ×2 melee durante 20 s |
 | F6-11 | Regeneración | INTEGRATED | P2 | 10 HP/s durante 10 s |
 | F6-12 | Megahealth | INTEGRATED | P2 | Cap 200, demora 5 s, decaimiento 5 HP/s |
-| F7-01 | Menú principal | PARTIALLY_IMPLEMENTED | P1 | Menú uGUI local con fuentes, feedback, transiciones, créditos y ajuste de movimiento reducido. Fondos originales PrincipalMenu/level1–level4, estilo compartido y carga mínima de 3 s (26 nov); ver PROGRESS para pruebas. Sala privada pendiente. |
-| F7-02 | Crear y unirse | PARTIALLY_IMPLEMENTED | P1 | Crear práctica local: mapa, ajustes y confirmación. Crear/unir red pendiente |
-| F7-03 | Selección de equipo y de monstruo | INTEGRATED | P2 | Marines y Demonios se eligen en el lobby con cupos validados por el host. El equipo de Demonios elige ligero o pesado. |
-| F7-04 | HUD de salud, armadura y munición | INTEGRATED | P1 | HUD SYSTEM de vida, armadura y munición en juego local; paneles y poderes con identidad compartida, escala reducida (26 nov). Red pendiente (F3-06). |
+| F7-01 | Menú principal | PARTIALLY_IMPLEMENTED | P1 | Práctica y Multijugador desde Boot, fondos originales y estilo compartido. Carga online conectada el 29 nov; validación y servicios pendientes. |
+| F7-02 | Crear y unirse | INTEGRATED | P1 | Práctica y creación/unión por código Fusion; errores y cierre en panel compartido. Flujo nuevo 2v2/4v4 pendiente de prueba. |
+| F7-03 | Selección de equipo y de monstruo | INTEGRATED | P2 | Equipos 2v2/4v4, preparado, cuatro Marines con identidad única por equipo y ligero/pesado. Previsualización y rigs iniciales sin validación de partida. |
+| F7-04 | HUD de salud, armadura y munición | INTEGRATED | P1 | VitalsPanel compartido local/online, arma/munición/recarga uGUI y estado replicado. Nueva presentación del 29 nov sin validar. |
 | F7-05 | Retícula | INTEGRATED | P1 | F1-02 |
 | F7-06 | Indicador de potenciador | INTEGRATED | P1 | Seis símbolos, timers y barras por efecto; pruebas y capturas reales |
-| F7-07 | Marcador y feed | NOT_STARTED | P2 | F3-07, F3-10, F9-03 |
-| F7-08 | Resultados y revancha | PARTIALLY_IMPLEMENTED | P2 | Resultados locales y reinicio; marcador/victoria/roles competitivos pendientes |
+| F7-07 | Marcador y feed | PARTIALLY_IMPLEMENTED | P2 | Marcador con Tab, feed confirmado y estadísticas entre mapas añadidos el 29 nov. Sin prueba nueva de red; asistencias pendientes. |
+| F7-08 | Resultados y revancha | INTEGRATED | P2 | Resultados con estadísticas congeladas y retorno al lobby para preparar revancha. Cambios del 29 nov pendientes de prueba. |
 | F7-09 | Ajustes | PARTIALLY_IMPLEMENTED | P3 | Volumen, sensibilidad, FOV, reducción de movimiento/destellos y pantalla; sliders y estados visuales unificados (26 nov). Inversión, calidad/gore, escala UI y subtítulos pendientes. |
-| F7-10 | Errores de conexión | NOT_STARTED | P1 | F3-02, F3-11, F7-02 |
+| F7-10 | Errores de conexión | PARTIALLY_IMPLEMENTED | P1 | Mensajes de conexión/carga/desconexión y limpieza de sesión. Clasificación/localización completa y reconexión pendientes. |
 | F8-01 | Materiales base y volumen | INTEGRATED | P3 | Materiales/texturas propios URP en cuatro mapas; acabado y rendimiento pendientes |
 | F8-02 | Humano, manos FPS y silueta remota | PARTIALLY_IMPLEMENTED | P3 | Guantes procedurales y tres modelos como blancos; rig/silueta remota pendientes |
 | F8-03 | Dos monstruos (arte) | NOT_STARTED | P3 | F4-02, F0-11 |
@@ -154,12 +154,12 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
 | F8-05 | Kit de M01 | PARTIALLY_IMPLEMENTED | P3 | Tanques, controles, raíles, señales y materiales integrados; kit final pendiente |
 | F8-06 | VFX de disparo, sangre y decals con tope | INTEGRATED | P3 | Proyectil/estela y pool de efectos; revisión visual y coste final pendientes |
 | F8-07 | Set de audio de combate | PARTIALLY_IMPLEMENTED | P3 | DeathSfx aportado, música PrincipalMenu y level1–level4 → afterFirstSong integrados (25 nov). Clips de combate existentes conservados. Ver PROGRESS para pruebas; diseño y mezcla final pendientes. |
-| F8-08 | Animación mínima de presentación | PARTIALLY_IMPLEMENTED | P3 | Armas/melee/cámara/targets/puertas procedurales; rigs de personajes pendientes |
+| F8-08 | Animación mínima de presentación | PARTIALLY_IMPLEMENTED | P3 | Cuatro Marines con rig Generic y clips Idle/Run/Jump/Crouch/Melee/Death derivados de los FBX del usuario. Deformaciones/pesos requieren pulido; demonios genéricos. |
 | F9-01 | Cerrar el modo versus de producto | INTEGRATED | P2 | Campaign, Continuous y Private Match integrados; criterios de victoria en D-14. |
-| F9-02 | Reglas de equipo | NOT_STARTED | P2 | F3-05, F9-01 |
-| F9-03 | Puntuación | NOT_STARTED | P2 | F9-01, F3-10, F5-07 |
-| F9-04 | Intercambio de roles | NOT_STARTED | P2 | F9-01, F9-03, F5-07 |
-| F9-05 | Fin de partida y revancha | NOT_STARTED | P2 | F9-03, F3-02 |
+| F9-02 | Reglas de equipo | INTEGRATED | P2 | Cupos y cambios en host; inicio con plantilla completa y preparada (29 nov). Validación de esta revisión pendiente. |
+| F9-03 | Puntuación | INTEGRATED | P2 | Reglas D-14 y puntuación en host; estadísticas acumuladas entre mapas y resultados. Base histórica probada; ampliación del 29 nov sin validar. |
+| F9-04 | Intercambio de roles | INTEGRATED | P2 | Campaign recorre M01–M04 en dos mitades e invierte roles; sonda histórica de ocho procesos. |
+| F9-05 | Fin de partida y revancha | INTEGRATED | P2 | Fin por D-14/abandono y retorno al lobby con preparado para revancha. Nueva preparación sin validar. |
 | F9-06 | Validación 4v4 | PARTIALLY_IMPLEMENTED | P4 | Ocho procesos completaron Campaign M01–M04 con intercambio de roles. Pendientes equipos físicos separados, balance y perfiles de rendimiento. |
 | F10-01 | Matriz funcional | PARTIALLY_IMPLEMENTED | P2 | Matriz en la auditoría y pruebas locales. Versus, recogida simultánea y conexión de producto pendientes. |
 | F10-02 | Matriz de red | PARTIALLY_IMPLEMENTED | P2 | Prueba repetible de producto para dos procesos, Direct y relay con simulación. Evidencia y límites en NETWORK_VALIDATION.md. |
@@ -167,7 +167,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
 | F10-04 | Rendimiento | NOT_STARTED | P4 | F0-10, F8-06, F3-13 |
 | F10-05 | Build de Windows | VALIDATED | P2 | Windows Standalone x64 Development generado con Unity 6000.5.6f1. 0 errores. Log de compilación en PROGRESS. |
 | F10-06 | Arranque fuera del Editor | PARTIALLY_IMPLEMENTED | P2 | Ejecutable actual: smoke local PASS desde Startup hasta volver a Boot. Faltan una máquina sin Editor y sesiones de red. |
-| F10-07 | README de instalación y controles | NOT_STARTED | P2 | F1-03, F7-02, F10-05 |
+| F10-07 | README de instalación y controles | PARTIALLY_IMPLEMENTED | P2 | MULTIPLAYER_PLAY_GUIDE documenta acceso, región/código, cupos, preparado, modelos y controles. Distribución/instalación en equipo limpio pendiente. |
 | F10-08 | Cierre por Definition of Done | NOT_STARTED | P2 | F10-01, F10-02, F10-06 |
 | R-01 | Fórmula de MMR y reglas congeladas | NOT_STARTED | P4 | Núcleo jugable + David |
 | R-02 | Identidad y backend de resultados | NOT_STARTED | P4 | R-01 |
@@ -2633,11 +2633,11 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - F8-08b Clips mínimos.
   - F8-08c Lista de cortes.
 
-### Integración Fusion en Boot
+### Integración Fusion en Boot (histórico; estado vigente en el índice)
 
 - La creación y la unión por código usan el fondo, la tipografía y los controles compartidos con el menú local.
 
-- F3 y F9-02…F9-05: **PARTIALLY_IMPLEMENTED**. Crear/unir por código, equipos, movimiento y combate bajo autoridad del host, mapas, resultados y revancha disponibles en el flujo online. Pendiente validación con dos procesos y cobertura de predicción, reconexión y presentación competitiva.
+- F3 y F9-02…F9-05: **PARTIALLY_IMPLEMENTED**. Crear/unir por código, equipos, movimiento y combate bajo autoridad del host, mapas, resultados y revancha disponibles en el flujo online. La evidencia posterior de 26 nov está en NETWORK_VALIDATION; los cambios del 29 nov todavía no están validados. Reconexión y servicios competitivos siguen pendientes.
 - F9-01: Campaign, Continuous y Private Match comparten la sesión Fusion. Duración, límite de bajas y capacidad de referencia se configuran en `VersusRules` con valores provisionales. D-05 y D-14 siguen abiertas.
 - E11: Ranked Versus sigue bloqueado por identidad persistente, matchmaking, persistencia y autoridad confiable.
 

@@ -8,8 +8,8 @@ param(
     [string] $Room = ('QA-' + [guid]::NewGuid().ToString('N').Substring(0, 10)),
     [switch] $Impaired,
     [switch] $Relay,
-    [ValidateSet(2, 4, 8)]
-    [int] $Players = 2,
+    [ValidateSet(4, 8)]
+    [int] $Players = 4,
     [switch] $Campaign,
     [ValidatePattern('^[a-z0-9]{2,8}$')]
     [string] $Region = 'cae',

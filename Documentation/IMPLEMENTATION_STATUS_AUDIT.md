@@ -1,5 +1,9 @@
 # Auditoría de implementación de MEATGRINDER
 
+Adenda de 29 de noviembre: se revisó la base online `88947de` y se amplió el flujo 2v2/4v4 con plantilla completa/preparada, selección de cuatro Marines, HUD/medios compartidos, predicción por tick, rewind de cápsulas y estadísticas acumuladas. Plan y límites: MULTIPLAYER_COMPLETION_PLAN.md y PROGRESS.md. Se generaron rigs Generic iniciales para los FBX del usuario; hay deformaciones visibles que requieren pulido. El código está cableado y compilado, pero no se ejecutaron nuevas partidas ni suites por instrucción del usuario. No acreditar la revisión actual con los PASS históricos. Reconexión al puesto, migración de host, bots de sustitución, servicios ranked, rendimiento y balance siguen pendientes.
+
+La arquitectura vigente añade VersusSession como consumidor de LocalGameSession.OnlineRequested; VersusState mantiene estado de partida/avatares y el host conserva DamageResolver. LocalGameSession ofrece solo un puente de presentación para medios online. MarineDefinition enlaza identidades/modelos; PlayerMovement comparte simulación local/predicha y restaura el estado cinemático para resimulación. Los modelos y colliders de predicción de clientes no resuelven combate. Las tablas descriptivas inferiores al recuento conservan la auditoría histórica de 24 nov; para la red actual consultar las adendas y el índice del MASTER_CHECKLIST.
+
 Adenda de 26 de noviembre: UI local unificada mediante GameUi, fuentes existentes, controles metálicos, HUD y estados compartidos; escala lineal reducida un 16,7 %, fondos originales sin recoloreado ni oscurecimiento y carga mínima configurable de 3 segundos. Se conservan estados de alcance: no cierra red ni ajustes pendientes. La prueba nueva de identidad recorre M01–M04 y pasó; la última suite global quedó en 25/26 por error de escritura de una captura (Win32 1224). No se ejecutan más pruebas por instrucción del usuario. Detalles y evidencia en PROGRESS.md.
 
 Adenda de 25 de noviembre: fondos PrincipalMenu/level1–level4, música persistente por mapa con transición a afterFirstSong y DeathSfx integrado. Los detalles y evidencia de esta pasada están en PROGRESS.md. Se mantienen los estados parciales de F7-01 y F8-07: esta integración no completa salas de red, producción de todo el audio ni mezcla final. La auditoría completa inferior conserva su fecha y alcance originales.
@@ -11,24 +15,24 @@ Se leyó el [GDD/TDD v1.0](../MEATGRINDER_GDD_TDD.docx), incluidas sus tablas de
 ## Avance por tareas
 
 <!-- AVANCE -->
-**21,54 % de cierre acreditado (28/130).** La cobertura de tareas integradas o validadas llega al **45,38 % (59/130)**, incluidas las variantes locales identificadas en el índice.
+**22,31 % de cierre acreditado (29/130).** Cobertura integrada o validada: **63,08 % (82/130)**. Recuento del índice vigente del 29 de noviembre; las validaciones son históricas y esta pasada no añade ninguna. Integración de código no acredita playtest ni calidad final.
 
 | Épica | Total | VALIDATED | INTEGRATED | PARTIALLY_IMPLEMENTED | BLOCKED | NOT_STARTED |
 |---|---:|---:|---:|---:|---:|---:|
 | E00 Preparación | 12 | 8 | 1 | 2 | 0 | 1 |
 | E01 Movimiento | 12 | 10 | 2 | 0 | 0 | 0 |
 | E02 Combate | 15 | 6 | 9 | 0 | 0 | 0 |
-| E03 Red | 17 | 1 | 0 | 0 | 1 | 15 |
-| E04 Monstruos | 8 | 0 | 0 | 0 | 2 | 6 |
+| E03 Red | 17 | 2 | 7 | 7 | 0 | 1 |
+| E04 Monstruos | 8 | 0 | 7 | 1 | 0 | 0 |
 | E05 Mapas | 11 | 1 | 3 | 6 | 0 | 1 |
-| E06 Ítems | 12 | 0 | 10 | 0 | 0 | 2 |
-| E07 UI | 10 | 0 | 3 | 4 | 0 | 3 |
+| E06 Ítems | 12 | 0 | 10 | 2 | 0 | 0 |
+| E07 UI | 10 | 0 | 6 | 4 | 0 | 0 |
 | E08 Arte y audio | 8 | 0 | 3 | 4 | 0 | 1 |
-| E09 Modos | 6 | 0 | 0 | 0 | 1 | 5 |
-| E10 QA | 8 | 1 | 0 | 2 | 0 | 5 |
+| E09 Modos | 6 | 0 | 5 | 1 | 0 | 0 |
+| E10 QA | 8 | 1 | 0 | 4 | 0 | 3 |
 | E11 Ranked | 4 | 0 | 0 | 0 | 0 | 4 |
 | E12 Ampliaciones | 7 | 1 | 0 | 0 | 0 | 6 |
-| **Total** | **130** | **28** | **31** | **18** | **4** | **49** |
+| **Total** | 130 | 29 | 53 | 31 | 0 | 17 |
 
 No hay IDs en IMPLEMENTED ni IN_PROGRESS.
 <!-- FIN_AVANCE -->

@@ -34,11 +34,24 @@ namespace Meatgrinder.Core
         public event Action Changed;
         public static event Action<LocalGameSession> OnlineRequested;
         public bool Online { get; private set; }
+        public MapDefinition OnlineMap { get; private set; }
+        public bool OnlineLoading { get; private set; }
+        public float MinimumLoadingSeconds => minimumLoadingSeconds;
         public void OpenOnline() => OnlineRequested?.Invoke(this);
         public void SetOnline(bool value)
         {
             Online = value;
+            if (!value) { OnlineMap = null; OnlineLoading = false; }
             Changed?.Invoke();
+        }
+        // Presentation bridge only: Fusion retains authority over the match and its scenes.
+        public void ShowOnlineMap(MapDefinition map, bool loading, float progress)
+        {
+            bool changed = OnlineMap != map || OnlineLoading != loading;
+            OnlineMap = map;
+            OnlineLoading = loading;
+            if (loading) SetLoadingProgress(Mathf.Clamp01(progress));
+            if (changed) Changed?.Invoke();
         }
         public event Action<float> LoadingProgressChanged;
         HealthComponent health;

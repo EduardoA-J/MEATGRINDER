@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4e7ce8c1f925e54181a2cdd6d18ca65, type: 3}
+  m_Name: Marine02
+  m_EditorClassIdentifier: Meatgrinder.Players::Meatgrinder.Players.MarineDefinition
+  characterId: 1
+  displayName: MARINE 02
+  visualPrefab: {fileID: 8270106962780721197, guid: 6343c171b897a86459e7e69c1dd9a16d, type: 3}

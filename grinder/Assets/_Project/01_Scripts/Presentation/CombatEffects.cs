@@ -18,8 +18,18 @@ namespace Meatgrinder.Presentation
         LocalGameSession session;
         int cursor;
         AudioSource source;
+        public Material SparkMaterial => sparkMaterial;
+        public AudioClip ExplosionSound => explosionSound;
+        public void Configure(Material material, AudioClip explosion)
+        {
+            sparkMaterial = material; explosionSound = explosion;
+            foreach (var spark in sparks) if (spark != null) spark.GetComponent<Renderer>().sharedMaterial = material;
+        }
+        public void PresentImpact(Vector3 point, bool damaged) => Impact(point, damaged);
+        public void PresentExplosion(Vector3 point) => Explosion(point);
         void Awake()
         {
+            if (!enabled) return;
             block = new MaterialPropertyBlock();
             spawner = GetComponent<LocalProjectileSpawner>(); feedback = GetComponent<PlayerImpactFeedback>();
             source = gameObject.AddComponent<AudioSource>();
