@@ -115,7 +115,7 @@ mínima; el objetivo final de rendimiento se validará con máquinas superiores.
 
 ## Contradicciones y huecos
 
-Las que siguen abiertas van de D-03 a D-22 en [DECISIONS.md](DECISIONS.md). La red quedó en T-21 (Host Mode) y T-22 (Fusion 2.1.4 compilado, sin certificación oficial del editor). Las que cambian el alcance son:
+El registro D de [DECISIONS.md](DECISIONS.md) distingue resoluciones y pendientes reales; D-03/05–14/17/24 no se vuelven a abrir por esta lista histórica. La red quedó en T-21 (Host Mode) y T-22 (Fusion 2.1.4 compilado, sin certificación oficial del editor). Las contradicciones originales siguientes se conservan para trazabilidad; las adendas/decisiones posteriores resuelven capacidades, modos, poderes y restricciones de monstruos:
 
 - 2v2 recomendado y 4v4 condicionado, frente a «4v4» en la sección 25.
 - Versus Continuous «alta para demo» frente a «se intercambian roles».

@@ -1,5 +1,17 @@
 # Riesgos
 
+## Riesgos vigentes — reconciliación 29 nov
+
+- Predicción/rewind y nueva preparación/carga online: compilados, sin nuevas partidas. Priorizar latencia, contención y transiciones.
+- Desconexiones: errores/cancelación explícitos; recuperar puesto y migrar host siguen pendientes.
+- Rigs automáticos: deformaciones, pesos y LOD sin terminar. Arte de demonios pendiente.
+- Balance, seguridad de spawns, rendimiento y hardware principal/FPS sin cerrar.
+- Niebla raymarch URP: coste por píxel y transparencias; configurable, sin perfilado. No equivale a RTX/RTAO ni GI trazada.
+- Ranked, licencias de modelos para distribución y build en equipo limpio pendientes.
+- K-06/K-07/K-18 inferiores ya tienen decisiones/implementación: ambos tamaños y modos, cifras provisionales aprobadas, sprint/crouch. K-24 está mitigado por IDamageModifiers. K-21 se mitiga con esta reconciliación.
+
+## Registro histórico de riesgos (conservar contexto de fecha)
+
 Fecha base: 2 de noviembre de 2026. Actualización: 9 de noviembre de 2026 (alcance juego completo).
 
 | ID | Riesgo | Impacto | Estado | Mitigación |

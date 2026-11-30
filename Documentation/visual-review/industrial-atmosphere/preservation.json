@@ -1,0 +1,47 @@
+[
+  {
+    "scene": "Greybox",
+    "existing_serialized_objects": 256,
+    "removed_ids": [],
+    "changed_existing_collider_ids": [],
+    "changed_existing_meshfilter_ids": [],
+    "changed_existing_position_or_scale_ids": [],
+    "added_serialized_objects": 0
+  },
+  {
+    "scene": "M01_TheSlaughterhouse",
+    "existing_serialized_objects": 2218,
+    "removed_ids": [],
+    "changed_existing_collider_ids": [],
+    "changed_existing_meshfilter_ids": [],
+    "changed_existing_position_or_scale_ids": [],
+    "added_serialized_objects": 173
+  },
+  {
+    "scene": "M02_CastleOfTheDamned",
+    "existing_serialized_objects": 7799,
+    "removed_ids": [],
+    "changed_existing_collider_ids": [],
+    "changed_existing_meshfilter_ids": [],
+    "changed_existing_position_or_scale_ids": [],
+    "added_serialized_objects": 169
+  },
+  {
+    "scene": "M03_RuinsOfTheForgotten",
+    "existing_serialized_objects": 1925,
+    "removed_ids": [],
+    "changed_existing_collider_ids": [],
+    "changed_existing_meshfilter_ids": [],
+    "changed_existing_position_or_scale_ids": [],
+    "added_serialized_objects": 173
+  },
+  {
+    "scene": "M04_TheLongestVoid",
+    "existing_serialized_objects": 1539,
+    "removed_ids": [],
+    "changed_existing_collider_ids": [],
+    "changed_existing_meshfilter_ids": [],
+    "changed_existing_position_or_scale_ids": [],
+    "added_serialized_objects": 173
+  }
+]

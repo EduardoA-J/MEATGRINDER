@@ -29,3 +29,9 @@ Campaign recorre M01–M04 y después invierte roles; gana por salidas. Continuo
 Los originales están en models y en Assets/_Project/05_ArtModels/Imported. Las selecciones usan Marine01–04 en Assets/_Project/02_ScriptableObjects/Resources/Marines y los prefabs derivados en 03_Prefabs/Players/Marines. El rig Generic y su controlador están en 05_ArtModels/Characters/Marines. Los modelos de demonio se asignan en Visual Prefab de DemonLight/DemonHeavy.
 
 El modelo es presentación: raíz con pies en origen, Y arriba y +Z al frente. La autoridad usa la cápsula del perfil, nunca colliders ni scripts de gameplay del modelo. Los rigs automáticos actuales tienen deformaciones de ropa/articulaciones pendientes; abrir la hoja marine-rig-contact-sheet.png y pulir pesos y clips antes de aprobar el arte. El instalador MarineRigInstaller puede regenerar los derivados y sobrescribe sus mallas/prefabs; no ejecutarlo sobre trabajo de pesos pintados sin conservar una copia.
+
+## Fallos de sesión y ambientación (revisión posterior a e7d3ae1)
+
+Se muestran errores de conexión y pérdida del host. Una partida cerrada no recupera automáticamente el puesto: volver a crear/unir sala y preparar plantilla. Las tareas de una sesión vieja se cancelan o descartan antes de afectar otra. Migración de host y reconexión con recuperación siguen pendientes, sin pruebas nuevas de esta revisión.
+
+La ambientación URP nueva vive en las escenas y es común a práctica/online. El executable anterior no se reconstruyó; abrir el proyecto Unity para ver los cambios actuales. INDUSTRIAL_ATMOSPHERE documenta perfiles, niebla y límites.

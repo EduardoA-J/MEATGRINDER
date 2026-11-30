@@ -1,5 +1,7 @@
 # Informe Final: Arsenal Completo y Power-Ups — MEATGRINDER
 
+**Reconciliación 29 nov:** informe histórico, no usar sus etiquetas FUNCIONAL/LISTO como estado actual. Escopeta/cohete/melee y seis poderes ya tienen integración local/host; ametralladora/superescopeta/rayo siguen sin iniciar. La corrección de 9 nov inferior también es histórica. Índice vigente: MASTER_CHECKLIST; evidencia: PROGRESS y NETWORK_VALIDATION.
+
 > **Corrección de alcance (9 nov 2026):** Este informe es histórico y **sobreestima** la integración. La verdad de estado está en `IMPLEMENTATION_STATUS_AUDIT.md` y `MASTER_CHECKLIST.md`. Lanzacohetes = PARTIALLY_IMPLEMENTED (no en loadout). Power-ups = PARTIALLY_IMPLEMENTED (sin wiring a consumidores). Melee = NOT_STARTED. No usar este documento para marcar tareas VALIDATED.
 
 Fecha: 5 de noviembre de 2026

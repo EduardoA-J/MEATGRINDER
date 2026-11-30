@@ -1,5 +1,15 @@
 # Progreso
 
+## Reconciliación, estabilización y ambientación — 29 noviembre 2026
+
+Encargo posterior a e7d3ae1. Se corrigen AGENTS/reglas/contexto, evidencia del índice y estados de fichas; se distingue planificación/auditoría histórica de integración vigente. Se aclaran decisiones resueltas y riesgos actuales. No se elevan estados a VALIDATED ni se alteran los 130 IDs.
+
+VersusSession incorpora generación de conexión y guardas tras awaits de carga para impedir que una tarea antigua cierre una sala nueva; ignora OnShutdown de runners retirados, reinicia input/busy, valida solicitudes y muestra errores de conexión/pérdida de host. Los spawns iteran un snapshot de jugadores. No implementa recuperación de puesto ni migración: comunica y cierra limpiamente ante esa situación. No se modifica el SDK Fusion.
+
+IndustrialAtmosphereInstaller amplía las cuatro escenas existentes, sin llamar a generadores de mapas. Recursos originales procedimentales, materiales PBR triplanares, máscaras/normal/altura, musgo en M02, concreto seco en M03, monolitos periféricos y módulos de rejilla sobre rutas elevadas. MapAtmosphereProfile controla niebla/densidad/deriva; dos cajas de niebla raymarch con profundidad y bordes suaves, ACES/bloom/contraste/vignette y volumen local de cañón. Reflejos ambientales mediante cubemap procedural, no reflejo de geometría ni RTX. Ver [detalle y límites](INDUSTRIAL_ATMOSPHERE.md).
+
+Unity generó los assets y guardó M01–M04 en batchmode con salida 0. El render final D3D11 terminó con salida 0, sin errores C# ni errores de shaders detectados; su marca UTC es 2026-11-30T00:10:12 (29 nov local). La inspección serializada frente a HEAD no encontró objetos previos eliminados, cambios en colliders/MeshFilters ni posiciones/escalas previas alteradas. Se revisaron capturas del Editor y se ajustó el relleno de luz y la conversión lineal→PNG. Se mantienen las instrucciones de no ejecutar partidas/suites: estas capturas y la compilación no acreditan multijugador ni rendimiento. El ejecutable de MultiplayerProduct anterior no se recompila en esta pasada. El usuario autoriza posteriormente el commit y push de esta entrega; no se ejecutan nuevas pruebas.
+
 Actualización vigente: 29 de noviembre de 2026.
 Alcance: juego completo (`GDD_SCOPE_ADDENDUM.md`). Estados: `MASTER_CHECKLIST.md`.
 

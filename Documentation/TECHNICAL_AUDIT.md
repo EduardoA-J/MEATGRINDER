@@ -1,5 +1,7 @@
 # Auditoría técnica
 
+**Documento histórico del 2 nov.** Sus observaciones de paquetes, scripts o integración ausentes pertenecen a esa fecha. Contexto actual: PROJECT_CONTEXT, MASTER_CHECKLIST e IMPLEMENTATION_STATUS_AUDIT; no usar este inventario para decidir qué volver a construir.
+
 Fecha: 2 de noviembre de 2026.
 Alcance: inspección de disco. No se modificó el proyecto Unity, no se instaló ni se quitó ningún paquete, skill o plugin, y no se ejecutó el Editor.
 

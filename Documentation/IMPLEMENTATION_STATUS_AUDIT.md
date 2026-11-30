@@ -1,5 +1,7 @@
 # Auditoría de implementación de MEATGRINDER
 
+**Reconciliación y trabajo posterior a e7d3ae1 (29 nov):** AGENTS, índice/fichas y contexto ya reflejan Versus real. Se robustecen conexión/salida/carga con guardas de generación y se integra ambientación aditiva URP en las cuatro escenas. No se ejecutan nuevas partidas ni se añaden validaciones. Detalle: INDUSTRIAL_ATMOSPHERE y PROGRESS. Recuperación de puesto y migración siguen pendientes.
+
 Adenda de 29 de noviembre: se revisó la base online `88947de` y se amplió el flujo 2v2/4v4 con plantilla completa/preparada, selección de cuatro Marines, HUD/medios compartidos, predicción por tick, rewind de cápsulas y estadísticas acumuladas. Plan y límites: MULTIPLAYER_COMPLETION_PLAN.md y PROGRESS.md. Se generaron rigs Generic iniciales para los FBX del usuario; hay deformaciones visibles que requieren pulido. El código está cableado y compilado, pero no se ejecutaron nuevas partidas ni suites por instrucción del usuario. No acreditar la revisión actual con los PASS históricos. Reconexión al puesto, migración de host, bots de sustitución, servicios ranked, rendimiento y balance siguen pendientes.
 
 La arquitectura vigente añade VersusSession como consumidor de LocalGameSession.OnlineRequested; VersusState mantiene estado de partida/avatares y el host conserva DamageResolver. LocalGameSession ofrece solo un puente de presentación para medios online. MarineDefinition enlaza identidades/modelos; PlayerMovement comparte simulación local/predicha y restaura el estado cinemático para resimulación. Los modelos y colliders de predicción de clientes no resuelven combate. Las tablas descriptivas inferiores al recuento conservan la auditoría histórica de 24 nov; para la red actual consultar las adendas y el índice del MASTER_CHECKLIST.
@@ -41,7 +43,15 @@ El denominador incluye preparación, QA, ampliaciones y Ranked. Cada ID del índ
 
 Se conservan las validaciones históricas con resultado documentado y se indica cuándo la prueba pertenece a otra pasada. Los XML, capturas y el Windows build del 22 de noviembre citados en el historial no venían versionados en la copia inicial. Los resultados nuevos y sus límites están en [PROGRESS.md](PROGRESS.md).
 
-## Escenas, prefabs y arquitectura
+## Arquitectura vigente — reconciliación 29 nov
+
+Startup → Boot → LocalGameSession (práctica) o VersusSession (online). VersusSession usa NetworkRunner y VersusState; el host controla DamageResolver, pickups, puertas, puntuación y transiciones. El estado de movimiento se comparte con predicción/restauración; MarineDefinition y MonsterDefinition separan presentación y perfil. uGUI, música y carga reutilizan Presentation. NetworkTest es auxiliar.
+
+Pendientes: recuperación de puesto/migración, robustez bajo fallos, validación actual de predicción/rewind/proyectiles, rigs/LOD y demonios finales, mapas/balance/perfiles, arsenal ampliado, asistencias/estilo, bots y Ranked.
+
+## Evidencia histórica del 24 nov (no describe el estado actual)
+
+### Escenas, prefabs y arquitectura
 
 | Evidencia inspeccionada | Estado real | Trabajo faltante |
 |---|---|---|
@@ -85,7 +95,7 @@ La inspección de Unity 6000.5.6f1 confirmó un renderer estático por FBX, impo
 | Interfaz | ProductFlowPlayModeTests. Cubre menú, selección, pausa, resultados y vuelta. El detalle de cargas, fuentes y feedback de esta pasada está en PROGRESS. | Navegación con dispositivos físicos, toda la matriz de accesibilidad y pantallas de producto pendientes. |
 | Instalación y rendimiento | BuildWindows y BuildSmokeProbe. Historial local y resultados vigentes en PROGRESS. | Ejecutar en una máquina sin Editor, crear/unir sesión y medir CPU/GPU/memoria/tráfico con jugadores reales. |
 
-## Prioridades pendientes
+## Prioridades históricas del 24 nov (sustituidas por MULTIPLAYER_COMPLETION_PLAN)
 
 1. Cerrar las reglas y cifras de Versus y monstruos que siguen abiertas. F3-01/03/04/06/07/12 enlazan Boot con el primer gameplay en Host Mode y su prueba mínima de dos clientes.
 2. Completar M01–M04, QA de spawns/rutas, puntuación entre mapas, selección de equipo/monstruo, marcador, feeds y errores de conexión.

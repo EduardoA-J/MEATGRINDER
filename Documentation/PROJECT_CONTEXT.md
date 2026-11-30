@@ -2,7 +2,7 @@
 
 Adenda operativa de 29 de noviembre: el flujo online de la base `88947de` incluye salas por código, equipos y modos Versus. La pasada actual amplía lobby 2v2/4v4, presentación, predicción y cuatro Marines riggeados. Ver MULTIPLAYER_COMPLETION_PLAN.md y PROGRESS.md para estado y límites. No tratar el multijugador como una mera sonda de cubos ni declarar validados los cambios nuevos: se compilaron y generaron assets; siguen pendientes pruebas reales y pulido de rigs.
 
-Contexto actualizado el 24 de noviembre de 2026.
+Contexto reconciliado el 29 de noviembre de 2026; base e7d3ae1.
 Fuente de diseño: [`MEATGRINDER_GDD_TDD.docx`](../MEATGRINDER_GDD_TDD.docx) (v1.0, 27 de octubre de 2026).
 Adenda de alcance: [`GDD_SCOPE_ADDENDUM.md`](GDD_SCOPE_ADDENDUM.md).
 Plan: [`FULL_GAME_DEVELOPMENT_PLAN.md`](FULL_GAME_DEVELOPMENT_PLAN.md).
@@ -49,7 +49,7 @@ No se desarrolla una demo descartable que luego haya que convertir en juego: se 
 
 ## Estado en una frase
 
-Startup carga Boot, que lleva a una partida de práctica local en M01–M04 con movimiento Quake-like, escopeta, cohete, melee, seis potenciadores, llaves y puertas, muerte y respawn. Fusion se usa en la sonda `NetworkTest`. El gameplay de red, los monstruos jugables, los modos Versus y Ranked siguen pendientes. Los mapas necesitan recorrido completo, balance y perfiles de rendimiento.
+Startup carga Boot, que lleva a una partida de práctica local en M01–M04 con movimiento Quake-like, escopeta, cohete, melee, seis potenciadores, llaves y puertas, muerte y respawn. Boot también ofrece Versus Host Mode por región/código con lobby 2v2/4v4, cuatro Marines, demonios ligero/pesado, Campaign/Continuous/Private, puntuación e intercambio de roles. Predicción, rewind y rigs iniciales están integrados sin validación nueva. Ranked, recuperación de puesto y migración de host siguen pendientes. Los mapas necesitan recorrido completo, balance y perfiles de rendimiento.
 
 ## Producto objetivo (no MVP excluyente)
 

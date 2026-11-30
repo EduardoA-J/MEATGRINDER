@@ -1,5 +1,7 @@
 # Herramientas y referencias — evaluación
 
+**Reconciliación 29 nov:** los inventarios inferiores están fechados. URP/Fusion se mantienen; el producto ya integra Versus, cuatro Marines con rig inicial y presentación online. IndustrialAtmosphereInstaller añade recursos propios a las escenas actuales, sin ejecutar MapAuthor. No se compra ni copia Luna. Ver INDUSTRIAL_ATMOSPHERE y MULTIPLAYER_PLAY_GUIDE.
+
 Fecha: 9 de noviembre de 2026.
 Actualización 22 nov 2026: ProBuilder se conserva (T-26). David descartó comprar Luna; D-09/D-24 resueltas con menús propios uGUI inspirados en Quake 2. No instalar Luna ni sus dependencias. La evaluación de compra inferior es histórica.
 

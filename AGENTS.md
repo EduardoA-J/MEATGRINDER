@@ -34,7 +34,7 @@ No hay extracción, puzzles obligatorios, narrativa compleja, habilidades activa
 
 ## Estado real
 
-La base `89dedc8` integra el flujo de práctica local de Boot a M01–M04, armas, melee, pickups, puertas, HUD, resultados y respawn. Fusion conserva su sonda de cubos. La evidencia vigente y el estado por sistema están en [IMPLEMENTATION_STATUS_AUDIT.md](Documentation/IMPLEMENTATION_STATUS_AUDIT.md).
+La base `e7d3ae1` integra práctica local y Versus Host Mode desde Boot: salas por código/región, plantillas 2v2/4v4, selección, preparación, M01–M04, combate, demonios ligero/pesado, tres modos, HUD y resultados. Predicción, rewind y rigs del 29 nov están compilados, sin nuevas partidas de validación. NetworkTest sigue siendo una sonda auxiliar. La evidencia vigente y el estado por sistema están en [IMPLEMENTATION_STATUS_AUDIT.md](Documentation/IMPLEMENTATION_STATUS_AUDIT.md).
 
 Revisa y conserva los cambios locales preexistentes.
 

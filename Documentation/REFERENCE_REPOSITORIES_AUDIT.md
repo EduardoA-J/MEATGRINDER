@@ -1,5 +1,9 @@
 # Auditoría de repositorios de referencia
 
+## Recursos originales de ambientación — 29 noviembre
+
+Concreto, acero, rejillas, máscaras y normales de IndustrialAtmosphere se generan con código propio de IndustrialAtmosphereInstaller. Los shaders WorldTriplanar/BoundedMist son propios y usan las bibliotecas del paquete URP ya instalado. Las cinco imágenes aportadas se usan como dirección visual; no se redistribuyen ni se extraen texturas. Ningún paquete o recurso comercial añadido. La licencia/procedencia de modelos originales se registra por separado y no se resuelve por crear estos materiales.
+
 ## Aplicación de referencias — 22 noviembre 2026
 
 Se revisaron los tres clones locales (`salvations-descent`, `SourceEngineMovementUnity`, `doom`): separación de inventario/vista, cambio de arma, melee por fases, movimiento por parámetros, pickups, puertas y flujo de pantallas. Se reprodujeron esos comportamientos con código propio adaptado a `DamageResolver`, Input System y los ensamblados existentes. No se copiaron sus scripts, WAD, modelos, sonidos, shaders ni plugins comerciales. No se encontraron licencias de proyecto que autoricen copiar los tres juegos; las licencias de subdependencias no se extienden al proyecto completo.

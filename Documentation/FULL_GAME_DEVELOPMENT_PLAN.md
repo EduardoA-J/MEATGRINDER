@@ -45,9 +45,18 @@ IDamageModifiers / asmdefs limpios
   → Ranked (backend + reglas)
 ```
 
-## 5. Plan inmediato
+## 5. Plan inmediato vigente
 
-Actualización 22 nov: A1 y el ciclo local B1–B6 ya tienen integración y pruebas; Boot/menús, poderes, puertas y presentación local se añadieron sin tocar Fusion. Consultar `PROGRESS.md` para evidencia, sin volver a crear estos sistemas desde cero. La autorización de esta pasada excluye red: el siguiente ciclo de producto deberá concretar modo/victoria/monstruos/capacidad y después conectar autoridad Host Mode y validar dos clientes. El acabado de mapas, rigs/LOD, audio final y perfiles de rendimiento siguen pendientes. Las tablas inferiores conservan la secuencia histórica, no su estado actual.
+1. Robustecer conexión/salida/carga, luego comprobar el flujo actual 2v2/4v4 cuando el usuario autorice pruebas.
+2. Pulir rigs, demonios, mapas y ambientación sobre las escenas existentes, manteniendo URP y autoridad.
+3. Completar arsenal, asistencias, estilo, ajustes, audio y ampliaciones.
+4. Perfilado, balance, distribución y servicios ranked.
+
+La secuencia inferior se conserva como historial de planificación, no como lista vigente de sistemas ausentes.
+
+### Plan histórico de noviembre
+
+Actualización 22 nov: A1 y el ciclo local B1–B6 ya tienen integración y pruebas; Boot/menús, poderes, puertas y presentación local se añadieron sin tocar Fusion. Consultar `PROGRESS.md` para evidencia, sin volver a crear estos sistemas desde cero. La autorización histórica del 22 nov excluía red; quedó sustituida por los encargos online posteriores. En esa fecha: el siguiente ciclo de producto deberá concretar modo/victoria/monstruos/capacidad y después conectar autoridad Host Mode y validar dos clientes. El acabado de mapas, rigs/LOD, audio final y perfiles de rendimiento siguen pendientes. Las tablas inferiores conservan la secuencia histórica, no su estado actual.
 
 ### A. Bloqueantes inmediatos (P0)
 
@@ -101,5 +110,5 @@ Evitar dos agentes en el mismo prefab o en Combat+Pickups a la vez.
 
 - Docs `ARSENAL_*` optimistas → priorización falsa.
 - D-07/D-10/D-11 sin cifras → provisional marcado.
-- Fusion solo probe → no construir ranked encima.
+- No construir ranked encima de cambios de gameplay sin validación competitiva.
 - Agentes paralelos en prefabs → conflictos.

@@ -1,6 +1,6 @@
 # Grafo de dependencias — juego completo
 
-Fecha: 24 de noviembre de 2026.
+Reconciliación: 29 de noviembre de 2026. El grafo describe dependencias, no ausencia de implementación. Boot, combate, pickups, monstruos, mapas y modos ya tienen integración. Networking vive en Assembly-CSharp y consume los ensamblados de juego y Fusion; Presentation añade Core/Universal Runtime para la ambientación URP. Ranked sigue pendiente.
 Detalle por tarea: [MASTER_CHECKLIST.md](MASTER_CHECKLIST.md). Plan: [FULL_GAME_DEVELOPMENT_PLAN.md](FULL_GAME_DEVELOPMENT_PLAN.md).
 
 Las flechas significan «hace falta antes». Ranked y ampliaciones están **en el grafo** con prioridad baja; no están fuera del producto.
@@ -52,7 +52,7 @@ flowchart TD
   qa --> ranked
 ```
 
-## Camino crítico P0 → P1
+## Camino crítico histórico P0 → P1 (integrado; validar revisión actual)
 
 1. Asmdefs limpios (`IDamageModifiers` / sin ciclo Combat↔Pickups).
 2. F2-08 lanzacohetes cableado al jugador.

@@ -1,5 +1,9 @@
 # Mapas
 
+## Estado reconciliado — 29 noviembre
+
+M01–M04 están conectados a práctica y Versus Host Mode. Campaign compara salidas tras intercambiar roles; Continuous acumula bajas entre mapas; Private usa un mapa. Hay cuatro Marines seleccionables con rigs iniciales; el cuarto FBX se usa mediante un derivado reducido, sin sustituir el original. La ambientación aditiva de IndustrialAtmosphereInstaller conserva geometría, spawns, llaves y puertas; añade materiales triplanares, monolitos periféricos, rejillas en rutas existentes, volúmenes y niebla propia URP. M03 sigue árido sin musgo. Ver [ambientación](INDUSTRIAL_ATMOSPHERE.md). Las secciones inferiores son historial fechado: sus afirmaciones de ausencia de Versus/rigs no describen la revisión actual.
+
 ## Integración visual y flujo local — 22 noviembre 2026
 
 Esta actualización prevalece sobre las descripciones históricas inferiores. `ProductSceneInstaller` añade contenido a las escenas existentes; no ejecuta la regeneración de `MapAuthor`. Comprueba que el transform y collider de `PB_Ramp` y `PB_RampLanding` de M01 permanezcan iguales. La geometría histórica y los cambios locales anteriores se conservan.

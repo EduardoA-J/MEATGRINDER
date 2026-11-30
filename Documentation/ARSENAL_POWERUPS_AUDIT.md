@@ -1,5 +1,7 @@
 # Auditoría del Arsenal y Power-ups
 
+**Lectura vigente (29 nov):** esta auditoría conserva el diagnóstico de su fecha. La integración posterior de armas, melee y seis poderes se registra en ARSENAL_POWERUPS_IMPLEMENTATION, MASTER_CHECKLIST y PROGRESS. No convertir ausencia histórica ni pruebas aisladas en estados actuales.
+
 > **Supersedida parcialmente (9 nov 2026):** Tras `992bb92` hay scaffolding de pickups/power-ups y rocket. El estado vigente está en `IMPLEMENTATION_STATUS_AUDIT.md`. Este archivo conserva el diagnóstico previo al commit de arsenal.
 
 Fecha: 5 de noviembre de 2026.

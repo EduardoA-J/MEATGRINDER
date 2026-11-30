@@ -47,6 +47,7 @@ namespace Meatgrinder.Networking
         int nextCombatantId = 10000;
         bool busy, friendlyFire, paused, leaving;
         Task sceneCleanup = Task.CompletedTask;
+        int connectionGeneration;
         bool routeCompleted, killLimitReached;
         Canvas roomCanvas;
         Canvas vitalsCanvas;
@@ -99,7 +100,7 @@ namespace Meatgrinder.Networking
         async Task Connect(bool host)
         {
             await sceneCleanup;
-            if (runner != null || busy) return;
+            if (runner != null || busy || leaving) return;
             if (!PhotonAppSettings.TryGetGlobal(out var settings) || string.IsNullOrWhiteSpace(settings.AppSettings?.AppIdFusion))
             {
                 status = "Configura el App ID de Fusion en PhotonAppSettings local.";
@@ -116,6 +117,8 @@ namespace Meatgrinder.Networking
             var root = new GameObject("VersusRunner");
             DontDestroyOnLoad(root);
             runner = root.AddComponent<NetworkRunner>();
+            var connectingRunner = runner;
+            int generation = ++connectionGeneration;
             runner.ProvideInput = true;
             runner.AddCallbacks(this);
             var sceneManager = root.AddComponent<NetworkSceneManagerDefault>();
@@ -141,6 +144,7 @@ namespace Meatgrinder.Networking
                     EnableClientSessionCreation = false,
                     IsOpen = true
                 });
+                if (leaving || generation != connectionGeneration || runner != connectingRunner) return;
                 if (!result.Ok) throw new InvalidOperationException(result.ShutdownReason.ToString());
                 room = code;
                 if (host)
@@ -163,18 +167,19 @@ namespace Meatgrinder.Networking
             }
             catch (Exception error)
             {
-                status = "Conexión fallida: " + error.Message;
-                if (runner != null) await runner.Shutdown();
-                runner = null;
+                if (generation == connectionGeneration) status = "Conexión fallida: " + error.Message;
+                if (connectingRunner != null && runner == connectingRunner) await connectingRunner.Shutdown();
+                if (runner == connectingRunner) runner = null;
                 if (root != null) Destroy(root);
             }
-            finally { busy = false; }
+            finally { if (generation == connectionGeneration) busy = false; }
         }
 
         async Task Leave()
         {
             if (leaving) return;
             leaving = true;
+            ++connectionGeneration;
             try { if (runner != null) await runner.Shutdown(); }
             finally
             {
@@ -290,6 +295,13 @@ namespace Meatgrinder.Networking
         async Task LoadRound(int index)
         {
             if (runner == null || !runner.IsServer || busy) return;
+            var roundRunner = runner;
+            int generation = connectionGeneration;
+            void EnsureCurrentSession()
+            {
+                if (leaving || runner != roundRunner || generation != connectionGeneration)
+                    throw new OperationCanceledException("La sesión cambió durante la carga.");
+            }
             busy = true;
             match.TeamsLocked = true;
             match.SceneVersion++;
@@ -309,20 +321,24 @@ namespace Meatgrinder.Networking
                     if (state.Runner == runner && (state.IsProjectile || state.IsLoot)) runner.Despawn(state.Object);
                 if (arena.IsValid() && arena.isLoaded)
                     await WaitForScene(runner.UnloadScene(SceneRef.FromIndex(arena.buildIndex)), deadline);
+                EnsureCurrentSession();
                 var map = local.Maps[index];
                 var sceneRef = runner.GetSceneRef(map.SceneName);
                 if (!sceneRef.IsValid) throw new InvalidOperationException("Mapa fuera de Build Settings.");
                 await WaitForScene(runner.LoadScene(sceneRef, LoadSceneMode.Additive), deadline);
+                EnsureCurrentSession();
                 PrepareArena(SceneManager.GetSceneByName(map.SceneName));
                 completedSceneVersion = match.SceneVersion;
                 local.ShowOnlineMap(map, true, 1);
                 while (!match.AllScenesReady || Time.realtimeSinceStartup - loadingStarted < local.MinimumLoadingSeconds)
                 {
-                    if (runner == null || Time.realtimeSinceStartup >= deadline) throw new TimeoutException("Algún jugador no terminó de cargar el mapa.");
+                    EnsureCurrentSession();
+                    if (Time.realtimeSinceStartup >= deadline) throw new TimeoutException("Algún jugador no terminó de cargar el mapa.");
                     await Task.Yield();
+                    EnsureCurrentSession();
                 }
                 if (!HasBothTeams()) { EndMatch(WinnerByForfeit()); return; }
-                foreach (var entry in seats) Spawn(entry.Key);
+                foreach (var player in seats.Keys.ToArray()) Spawn(player);
                 SyncEnvironment();
                 match.Deadline = TickTimer.CreateFromSeconds(runner, rules.RoundSeconds);
                 match.Phase = VersusPhase.Playing;
@@ -331,16 +347,19 @@ namespace Meatgrinder.Networking
             }
             catch (Exception error)
             {
+                if (runner != roundRunner || generation != connectionGeneration || leaving) return;
                 status = "Error de mapa: " + error.Message;
                 if (runner != null) await runner.Shutdown();
             }
-            finally { busy = false; }
+            finally { if (generation == connectionGeneration) busy = false; }
         }
 
         async Task WaitForScene(NetworkSceneAsyncOp operation, float deadline)
         {
+            int generation = connectionGeneration;
             while (!operation.IsDone)
             {
+                if (leaving || generation != connectionGeneration) throw new OperationCanceledException();
                 if (runner == null || Time.realtimeSinceStartup >= deadline)
                     throw new TimeoutException("Tiempo de carga agotado.");
                 await Task.Yield();
@@ -1044,12 +1063,16 @@ namespace Meatgrinder.Networking
 
         public void OnShutdown(NetworkRunner current, ShutdownReason reason)
         {
+            // A late callback from a retired runner must not tear down its replacement.
+            if (current != runner) return;
             GetComponent<SessionMenu>().CloseOnlineOptions();
             local.ShowOnlineMap(null, false, 0);
             if (view != null) Destroy(view.gameObject);
             if (menuCamera != null) menuCamera.enabled = true;
             if (menuListener != null) menuListener.enabled = true;
             runner = null;
+            busy = false;
+            buffered = default;
             match = viewedPlayer = null;
             seats.Clear();
             hitHistory.Clear();
@@ -1076,16 +1099,28 @@ namespace Meatgrinder.Networking
 
         public void OnConnectRequest(NetworkRunner current, NetworkRunnerCallbackArgs.ConnectRequest request, byte[] token)
         {
-            if (match != null && match.Phase != VersusPhase.Lobby) request.Refuse();
+            if (current != runner || leaving || (match != null && (match.Phase != VersusPhase.Lobby || seats.Count >= match.TeamCapacity * 2))) request.Refuse();
             else request.Accept();
         }
         public void OnConnectedToServer(NetworkRunner current) { }
-        public void OnDisconnectedFromServer(NetworkRunner current, NetDisconnectReason reason) { }
-        public void OnConnectFailed(NetworkRunner current, NetAddress address, NetConnectFailedReason reason) { }
+        public void OnDisconnectedFromServer(NetworkRunner current, NetDisconnectReason reason)
+        {
+            if (current == runner && !leaving) status = "Conexión perdida: " + reason + ". Vuelve a crear o unirte a una sala.";
+        }
+        public void OnConnectFailed(NetworkRunner current, NetAddress address, NetConnectFailedReason reason)
+        {
+            if (current == runner && !leaving) status = "No se pudo conectar: " + reason + ". Comprueba región y código de sala.";
+        }
         public void OnInputMissing(NetworkRunner current, PlayerRef player, NetworkInput input) { }
         public void OnSessionListUpdated(NetworkRunner current, List<SessionInfo> sessions) { }
         public void OnCustomAuthenticationResponse(NetworkRunner current, Dictionary<string, object> data) { }
-        public void OnHostMigration(NetworkRunner current, HostMigrationToken token) { }
+        public void OnHostMigration(NetworkRunner current, HostMigrationToken token)
+        {
+            if (current != runner || leaving) return;
+            // No silent state loss: recovery of an authoritative match is still pending.
+            status = "El host abandonó la sala. La partida no puede recuperarse; crea una sala nueva.";
+            _ = current.Shutdown();
+        }
         public void OnObjectEnterAOI(NetworkRunner current, NetworkObject obj, PlayerRef player) { }
         public void OnObjectExitAOI(NetworkRunner current, NetworkObject obj, PlayerRef player) { }
         public void OnReliableDataReceived(NetworkRunner current, PlayerRef player, ReliableKey key, ReadOnlySpan<byte> data)

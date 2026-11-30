@@ -4,6 +4,10 @@ Fecha base: 2 de noviembre de 2026. Actualización de alcance: 9 de noviembre de
 Una decisión «tomada» está escrita en el GDD sin contradicción interna, o está materializada en el proyecto. Una decisión «pendiente» necesita la aprobación de David antes de programarla. No se cierra nada por inferencia.
 Alcance del producto: [GDD_SCOPE_ADDENDUM.md](GDD_SCOPE_ADDENDUM.md).
 
+## Ambientación y estabilización — 29 de noviembre de 2026
+
+El usuario pide reconciliar documentación, estabilizar el flujo online y ampliar el entorno existente con brutalismo industrial, concreto encofrado, metal oxidado, rejillas, niebla por zonas y contraste. Preservar rutas e identidad: M01 industrial, M02 castillo húmedo, M03 ruinas áridas sin musgo, M04 vacío suspendido. Se adopta el fallback URP permitido por el encargo, sin migrar pipeline ni prometer RTX/RTAO. Nuevos materiales/texturas son procedimentales originales; valores visuales configurables y provisionales. No se autorizan nuevas partidas de prueba. El usuario solicita posteriormente crear el commit y subir esta entrega a la rama actual.
+
 ## Multijugador y Marines — 29 de noviembre de 2026
 
 - El usuario confirma plantillas seleccionables 2v2 (dos Marines y dos Demonios) y 4v4 (cuatro y cuatro). Cada jugador elige equipo; el host valida cupos y exige plantilla completa y preparada para comenzar. Los cuatro Marines proceden de los FBX originales de `models`, ya importados en `05_ArtModels/Imported`. Se generan derivados con esqueleto y animaciones, sin sobrescribir los originales. Un modelo de Marine no se repite dentro del mismo equipo; los demonios conservan las clases ligero/pesado, que sí pueden repetirse para cubrir cuatro plazas.
@@ -70,12 +74,14 @@ Las preguntas históricas de abajo permanecen como trazabilidad. No reabrir las 
 | T-26 | ProBuilder `6.1.4` es la herramienta de construcción de mapas. D-23 cerrada. No hay sample URP en esa versión: el shader de bloque es `ProBuilder6/Standard Vertex Color`, dentro del paquete. La subida automática de la rampa de M01 falló; David la recorrió a mano y esa pieza se conserva. M01 no está validado. | David, 9 de noviembre de 2026. `Packages/manifest.json`, `Documentation/test-results/m01-shell-playmode.xml` |
 | T-27 | Las escenas de mapa pedidas el 9 de noviembre de 2026 son `M01_TheSlaughterhouse`, `M02_CastleOfTheDamned`, `M03_RuinsOfTheForgotten` y `M04_TheLongestVoid`. Los nombres escritos del GDD para M02–M04 siguen siendo Iron Cathedral, The Pit y Blood Foundry. Esta instrucción no edita el GDD. | David, 9 de noviembre de 2026. `Documentation/MAPS.md` |
 
-## Pendientes — necesitan aprobación
+## Registro de decisiones D — resueltas y abiertas
+
+Las filas que indican resolución no requieren volver a preguntar. Pendientes reales: equipo principal/FPS (D-15), tolerancia de reconciliación (D-19), presentación final de muerte (D-20), metadatos de distribución (D-21), calendario (D-16) y decisiones externas de Ranked. El balance provisional se prueba antes de congelar.
 
 | ID | Pregunta | Por qué no se puede cerrar sola |
 |---|---|---|
 | D-03 | Política resuelta el 29 nov: rewind de cápsulas en host, RTT medido y máximo configurable inicial de 200 ms. | Delegación del usuario; implementación y límites arriba. Validación bajo latencia pendiente. |
-| D-04 | ¿Qué modo versus se implementa primero: Campaign (cambio de roles) o Continuous? Ambos son REQUIRED. | Sección 3.2 marca los dos como alta prioridad. Sección 25 escribe «se intercambian roles». |
+| D-04 | Campaign y Continuous ya están integrados, además de Private Match. | La prioridad de implementación histórica dejó de bloquear. Validación actual pendiente. |
 | D-05 | 2v2 y 4v4 seleccionables, con plantillas completas. | Confirmación del usuario, 29 nov. Validación nueva: cuatro y después ocho procesos. |
 | D-06 | Resuelta para esta fase: incorporar sprint y agacharse; excluir dash. | Resolución de David, 22 de noviembre de 2026. |
 | D-07 | Resuelta arriba: armadura 100, absorción 50 %. | Resolución de David, 22 de noviembre de 2026. |
@@ -87,7 +93,7 @@ Las preguntas históricas de abajo permanecen como trazabilidad. No reabrir las 
 | D-13 | Ambos demonios pueden recoger salud, armadura y todos los potenciadores. | Armas de fuego, munición, botín de armas y llaves de recorrido reservados a humanos. |
 | D-14 | Campaign se decide por salidas completadas; Continuous y Private Match, por bajas rivales confirmadas. | Campaign compara M01–M04 tras intercambiar roles. Continuous suma las bajas de cuatro mapas; Private Match usa un mapa. Empate si hay igualdad. Suicidio y fuego amigo no puntúan. Un equipo vacío concede victoria por abandono. |
 | D-15 | Base mínima resuelta; objetivo y equipo principal siguen pendientes. | Resolución de David, 22 de noviembre de 2026. |
-| D-16 | Fecha de inicio de las 8 semanas. | El plan no tiene calendario. Hoy el código de juego no existe. |
+| D-16 | Fecha de inicio de las 8 semanas. | El plan no tiene calendario de entrega aprobado; sí existe implementación local y online. |
 | D-17 | Resuelta arriba: Sprint y Crouch entran; dash no. | Resolución de David, 22 de noviembre de 2026. |
 | D-18 | Gravedad de diseño frente a PhysX `-9.81`. | El movimiento lleva su propio parámetro `Gravity` en ScriptableObject. |
 | D-19 | Tolerancia visual de la reconciliación de movimiento. | 4.3 pide coincidencia «dentro de la tolerancia definida» y no la define. |

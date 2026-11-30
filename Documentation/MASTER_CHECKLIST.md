@@ -83,12 +83,12 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
 | F2-07 | Escopeta | INTEGRATED | P0 | F2-06, F1-02 |
 | F2-08 | Lanzacohetes y explosión | INTEGRATED | P0 | Proyectil, autodaño reducido, rocket jump e impacto por DamageResolver |
 | F2-09 | Munición y cambio de arma | VALIDATED | P0 | F2-06 |
-| F2-10 | Recogida de arma en el mapa | INTEGRATED | P1 | Grant/ammo y loot local; autoridad Fusion pendiente |
+| F2-10 | Recogida de arma en el mapa | INTEGRATED | P1 | Grant/ammo y loot en host; réplica de inventario y botín conectada. Carrera real y nueva presentación pendientes de validación |
 | F2-11 | Feedback local de impacto | VALIDATED | P0 | F2-07 |
 | F2-12 | Pruebas EditMode de daño | VALIDATED | P0 | F2-01, F2-02, F2-09 |
 | F2-13 | Melee humano (sistema real) | INTEGRATED | P0 | Preparación/impacto/recuperación, cobertura, un daño y vista procedural; tecla V o disparo sin arma |
 | F2-14 | Berserk integrado con melee | INTEGRATED | P0 | Multiplica junto con Quad; ×2 provisional |
-| F2-15 | Loot de muerte y caída al vacío | INTEGRATED | P0 | Prefab loot con cantidades exactas; vacío ≤5 s, cámara y oscuridad, respawn y pruebas de escena; red pendiente |
+| F2-15 | Loot de muerte y caída al vacío | INTEGRATED | P0 | Loot exacto, vacío ≤5 s y respawn integrados; réplica visual de botín añadida. Validación online nueva pendiente |
 | F3-01 | Bootstrap de Fusion en Boot | INTEGRATED | P1 | Lobby de producto probado en la build Win64 mediante la sonda optativa; falta manejo completo de conexión en la UI. |
 | F3-02 | Crear, unir y salir de sesión (sonda) | VALIDATED | P1 | Sonda NetworkTest; Boot pendiente |
 | F3-03 | Spawn autorizado de jugador de juego | INTEGRATED | P1 | Host y cliente comprobaron spawn en M01–M04; avatares con identificadores de combate únicos. |
@@ -99,7 +99,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
 | F3-08 | Proyectiles autoritativos | PARTIALLY_IMPLEMENTED | P1 | Cohete autoritativo con réplica visual y confirmación de explosión; nuevas rutas sin prueba de tiro real. |
 | F3-09 | Política de lag compensation | PARTIALLY_IMPLEMENTED | P2 | D-03 resuelta: rewind de cápsulas por RTT hasta 200 ms configurables. Compila; validación bajo latencia pendiente. |
 | F3-10 | Muerte y respawn en red | INTEGRATED | P1 | Muerte/respawn del host observados en la base; HUD/audio por confirmaciones del 29 nov sin validar. |
-| F3-11 | Desconexión (partida continúa y se marca) | PARTIALLY_IMPLEMENTED | P2 | Abandono, aviso de cierre y limpieza antes de reconectar. Sin recuperar puesto, migración de host ni bot de sustitución. |
+| F3-11 | Desconexión (partida continúa y se marca) | PARTIALLY_IMPLEMENTED | P2 | Abandono, avisos y limpieza; guardas de generación para conexión/carga y callbacks tardíos añadidas. Sin recuperar puesto, migración de host ni bot; validación nueva pendiente. |
 | F3-12 | Dos clientes en la misma máquina (gameplay) | VALIDATED | P1 | Host y cliente Win64 obtuvieron PASS en una sesión Continuous real. |
 | F3-13 | LAN e internet | PARTIALLY_IMPLEMENTED | P2 | Transporte Direct y relay de Photon confirmados desde un equipo; falta repetir en dos equipos distintos. |
 | F3-14 | Latencia y pérdida de paquetes | PARTIALLY_IMPLEMENTED | P2 | El flujo Continuous pasó por relay con latencia y pérdida simuladas (120 ms, 4 %); queda ampliar la matriz de condiciones. |
@@ -117,12 +117,12 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
 | F5-01 | Arena gris (laboratorio) | VALIDATED | P0 | F0-07 |
 | F5-02 | Blockout de M01 The Slaughterhouse | PARTIALLY_IMPLEMENTED | P2 | ProBuilder y primera pasada industrial texturada; MapDefinition. Rampa y llegada conservadas; recorrido completo pendiente |
 | F5-03 | Dos rutas y verticalidad (M01) | PARTIALLY_IMPLEMENTED | P2 | Flancos, foso y pasarelas a 3,6 m y 6 m. Recorrido completo no caminado |
-| F5-04 | Spawns separados (M01) | PARTIALLY_IMPLEMENTED | P2 | 4 marcadores en los muelles y la sala. Un rayo en humo. Sin SpawnManager |
+| F5-04 | Spawns separados (M01) | PARTIALLY_IMPLEMENTED | P2 | Marcadores por rol y candidatos alternativos en VersusSession; respawn usa LocalSpawnPoints. Seguridad competitiva y spawn-kill pendientes |
 | F5-05 | Layout de ítems y armas (M01) | INTEGRATED | P2 | Armas/munición/poderes y tuning válidos; MapDefinition. Balance espacial pendiente |
-| F5-06 | Puertas de recorrido | INTEGRATED | P2 | Llave compartida, puerta opcional Quad y salida por mapa; autoridad de red pendiente |
-| F5-07 | Carga del siguiente estado | INTEGRATED | P2 | Barra de Unity en M01→M02 comprobada en PlayMode. Flujo M01→M04 y salida a resultados locales. Puntuación acumulada Versus pendiente. |
+| F5-06 | Puertas de recorrido | INTEGRATED | P2 | Llaves/puertas con autoridad host y réplica; validación nueva de contención/transiciones pendiente |
+| F5-07 | Carga del siguiente estado | INTEGRATED | P2 | Barra de Unity en M01→M02 comprobada en PlayMode. Flujo M01→M04 y salida a resultados locales. Puntuación acumulada Versus integrada el 29 nov, sin validación nueva. |
 | F5-08 | Pruebas de spawn-kill y de bloqueo | NOT_STARTED | P2 | F5-03, F5-04, F1-09 |
-| F5-09 | M02 Castle of the Damned (GDD: Iron Cathedral) | PARTIALLY_IMPLEMENTED | P3 | Recinto ~540 m, torre gigante por cuadrante, torreón, atalayas y ruinas. T-27. Humo de suelo. No VALIDATED. Sin Host Mode |
+| F5-09 | M02 Castle of the Damned (GDD: Iron Cathedral) | PARTIALLY_IMPLEMENTED | P3 | Recinto ~540 m, torre gigante por cuadrante, torreón, atalayas y ruinas. T-27. Humo de suelo. Carga en Host Mode integrada. Acabado, balance y validación nueva pendientes |
 | F5-10 | M03 Ruins of the Forgotten (GDD: The Pit) | PARTIALLY_IMPLEMENTED | P3 | Plaza, templo y terrazas. T-27. Humo de suelo. No VALIDATED |
 | F5-11 | M04 The Longest Void (GDD: Blood Foundry) | PARTIALLY_IMPLEMENTED | P3 | Islas a varias alturas. T-27. Sin suelo continuo. No VALIDATED |
 | F6-01 | Pickup de salud | INTEGRATED | P0 | Recogida local, +25, respawn 20 s y HUD por evento |
@@ -146,9 +146,9 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
 | F7-07 | Marcador y feed | PARTIALLY_IMPLEMENTED | P2 | Marcador con Tab, feed confirmado y estadísticas entre mapas añadidos el 29 nov. Sin prueba nueva de red; asistencias pendientes. |
 | F7-08 | Resultados y revancha | INTEGRATED | P2 | Resultados con estadísticas congeladas y retorno al lobby para preparar revancha. Cambios del 29 nov pendientes de prueba. |
 | F7-09 | Ajustes | PARTIALLY_IMPLEMENTED | P3 | Volumen, sensibilidad, FOV, reducción de movimiento/destellos y pantalla; sliders y estados visuales unificados (26 nov). Inversión, calidad/gore, escala UI y subtítulos pendientes. |
-| F7-10 | Errores de conexión | PARTIALLY_IMPLEMENTED | P1 | Mensajes de conexión/carga/desconexión y limpieza de sesión. Clasificación/localización completa y reconexión pendientes. |
-| F8-01 | Materiales base y volumen | INTEGRATED | P3 | Materiales/texturas propios URP en cuatro mapas; acabado y rendimiento pendientes |
-| F8-02 | Humano, manos FPS y silueta remota | PARTIALLY_IMPLEMENTED | P3 | Guantes procedurales y tres modelos como blancos; rig/silueta remota pendientes |
+| F7-10 | Errores de conexión | PARTIALLY_IMPLEMENTED | P1 | Mensajes de conexión/carga/desconexión, cancelación de tareas viejas y salida explícita si se pierde el host. Recuperación de puesto, clasificación/localización completa y validación pendientes. |
+| F8-01 | Materiales base y volumen | INTEGRATED | P3 | URP: PBR triplanar, máscaras M/AO/S/height, normales, niebla acotada y volúmenes aditivos en M01–M04; acabado, gameplay y rendimiento pendientes |
+| F8-02 | Humano, manos FPS y silueta remota | PARTIALLY_IMPLEMENTED | P3 | Cuatro Marines seleccionables con rig Generic y silueta remota; guantes procedurales. Pesos/deformaciones, LOD y pulido pendientes |
 | F8-03 | Dos monstruos (arte) | NOT_STARTED | P3 | F4-02, F0-11 |
 | F8-04 | Modelos de escopeta y lanzacohetes | INTEGRATED | P3 | Prefabs propios con ModelSocket/MuzzleSocket, vista, recarga/retroceso; arte provisional |
 | F8-05 | Kit de M01 | PARTIALLY_IMPLEMENTED | P3 | Tanques, controles, raíles, señales y materiales integrados; kit final pendiente |
@@ -183,6 +183,8 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
 
 ## Fichas
 
+Estados reconciliados con el índice el 29 nov. Los criterios y notas fechadas son históricos; la evidencia vigente está en el índice y PROGRESS. Ninguna reconciliación documental añade validación.
+
 ### F0-01 Auditoría de repositorio, GDD y herramientas
 
 - **ID:** F0-01
@@ -204,7 +206,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El GDD usado es MEATGRINDER_GDD_TDD.docx.
   - No se modificó grinder/Assets ni Packages.
 - **Pruebas:** Relectura de ProjectVersion.txt, manifest.json y del texto extraído del docx.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F0-01a Inventariar paquetes y escenas.
   - F0-01b Extraer el GDD sin completar huecos.
@@ -231,7 +233,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El proyecto abre con ese editor.
   - ProjectVersion.txt sigue en 6000.5.6f1.
 - **Pruebas:** `grinder/Logs/Editor.log` línea de versión `6000.5.6f1 (0e0577a1a2ac)` y proceso `F:\Unity\Hub\Editor\6000.5.6f1\Editor\Unity.exe`. `ProjectVersion.txt` no cambió.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F0-02a Instalar el editor exacto.
   - F0-02b Abrir grinder/ y esperar el import.
@@ -257,7 +259,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Cada error tiene archivo y mensaje.
   - Si no hay errores, se dice explícitamente que la consola estaba limpia.
 - **Pruebas:** Leído `Editor.log` el 3 de noviembre de 2026. Una compilación de scripts: `Tundra build success (51.84 seconds)`. Cero coincidencias de `error CS`. El refresco inicial de assets terminó (`Asset Pipeline Refresh`, 311.844 s). `upm.log` resolvió paquetes con HTTP 200. Warnings de UPM, no de C#: `com.unity.searcher` 4.9.3 elevado a 4.9.4, `com.unity.burst` 1.8.14 elevado a 1.8.29, `com.unity.test-framework.performance` 3.2.0 elevado a 3.5.0.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F0-03a Importar.
   - F0-03b Copiar errores y warnings literales.
@@ -283,7 +285,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - PhotonAppId.local sigue ignorado.
   - No se hace force push.
 - **Pruebas:** git status después de documentar la política, sin commits no pedidos.
-- **Estado:** READY
+- **Estado:** NOT_STARTED
 - **Subtareas:**
   - F0-04a Escribir la política en DECISIONS cuando David la confirme.
   - F0-04b Comprobar que el gitignore cubre Library, Logs y secretos.
@@ -309,7 +311,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - T-22 registra la versión importada y el límite de la prueba.
   - Shared Mode queda fuera hasta una justificación técnica y una aprobación nueva.
 - **Pruebas:** Notas en DECISIONS.md con las URLs consultadas el 3 de noviembre de 2026. `grinder/Assets/Photon/Fusion/release_history.txt` abre con 2.1.4 Stable, build 2500.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F0-05a Consultar compatibilidad Fusion 2 con 6000.5. Hecho: el changelog 2.1, build 2159, declara un arreglo de compilación para Unity 6000.5. La matriz de descarga no lista 6.5.
   - F0-05b Elegir modo y escribir qué peer tiene autoridad. Hecho: Host Mode; el jugador host es la autoridad.
@@ -336,7 +338,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El batchmode de `6000.5.6f1` termina con código 0 y la última compilación es `Tundra build success`.
   - `AppIdFusion` está en el asset local. `PhotonAppSettings.asset` y su `.meta` están en `.gitignore`. El valor no aparece en documentación.
 - **Pruebas:** `grinder/Logs/fusion-import.log`, 3 de noviembre de 2026. Cuatro `Tundra build success`; la última, 20.60 segundos, 448 ítems. `Exiting batchmode successfully now!` y código de retorno 0. Búsqueda de `error CS`: ninguna coincidencia. Photon Realtime 5.1.20. El `.unitypackage` anidado `Photon-Fusion-Intro-Shared-2.1.4-Stable-2500.unitypackage` no se importó.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F0-06a Importar el `.unitypackage`. Hecho.
   - F0-06b Pegar el App ID. Hecho en el asset local el 3 de noviembre de 2026. El archivo está ignorado por git.
@@ -363,7 +365,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Hay asmdefs de runtime y de tests sin referencias circulares.
   - SampleScene sigue en el build hasta que Boot la reemplace en su propia tarea.
 - **Pruebas:** El Editor compiló `Meatgrinder.Movement`, `Meatgrinder.Players` y los dos ensamblados de tests. EditMode 17/17 y PlayMode 5/5 el 3 de noviembre de 2026. La sonda de red sigue en `Assembly-CSharp` para no mover el `NetworkBehaviour` ya tejido.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F0-07a Crear carpetas.
   - F0-07b Crear asmdefs.
@@ -390,7 +392,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Entra en Play y no instancia jugador, arma ni red.
   - SampleScene puede quedar desactivada del build solo en esta tarea si Boot ya carga.
 - **Pruebas:** Play Mode de Boot sin errores de consola nuevos.
-- **Estado:** BACKLOG
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F0-08a Crear la escena.
   - F0-08b Registrarla en EditorBuildSettings.
@@ -441,7 +443,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - D-15 tiene un equipo concreto.
   - F10-04 usa ese equipo y no otro.
 - **Pruebas:** El texto de D-15 queda cerrado por David.
-- **Estado:** BLOCKED
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F0-10a David describe el equipo.
   - F0-10b Anotarlo como decisión tomada.
@@ -466,7 +468,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - La tabla existe y hoy no contiene filas inventadas.
   - Cada asset que se importe después añade una fila antes de usarse en una escena.
 - **Pruebas:** Revisión del archivo. No hay binarios nuevos en Assets.
-- **Estado:** READY
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F0-11a Crear la tabla vacía.
   - F0-11b Enlazarla desde PROJECT_CONTEXT.
@@ -491,7 +493,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - La auditoría nombra esos paquetes y su versión.
   - Ninguno fue quitado del manifiesto en esta fase.
 - **Pruebas:** Diff de manifest.json vacío respecto del inventario.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F0-12a Leer manifest.json.
   - F0-12b Clasificar cada paquete directo frente al GDD.
@@ -517,7 +519,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Cada valor de prototipo lleva comentario PENDIENTE.
   - No hay constantes de velocidad duplicadas en el controlador.
 - **Pruebas:** EditMode `TuningExposesTheDesignFields`, 3 de noviembre de 2026. Los ocho campos se leen y `DashCooldown` queda en 0.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F1-01a Crear el tipo.
   - F1-01b Crear el asset con valores marcados.
@@ -543,7 +545,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El pitch no pasa del tope configurado.
   - Sin input de Look la cámara no deriva.
 - **Pruebas:** EditMode `LookYawsTheBodyAndClampsPitch`, 3 de noviembre de 2026. Yaw en el cuerpo, pitch limitado y sin deriva si el delta es cero. El ratón real en la ventana no se ha movido.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F1-02a Componente de mirada.
   - F1-02b Límite de pitch en el mismo asset o en uno de cámara.
@@ -568,7 +570,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Move, Look y Jump salen del Input System.
   - No hay llamadas a UnityEngine.Input en el controlador nuevo.
 - **Pruebas:** No hay `UnityEngine.Input` en el controlador. El asset de juego existe. PlayMode batchmode no entregó un vector distinto de cero desde `ReadValue`. Misma causa que F0-09.
-- **Estado:** REVIEW
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F1-03a Envolver el asset.
   - F1-03b Prueba manual de cada acción.
@@ -594,7 +596,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Soltar la dirección reduce la velocidad por Friction.
   - El cambio de esos dos campos altera el resultado sin editar el script.
 - **Pruebas:** EditMode `HoldingForwardApproachesGroundSpeed`, `HigherGroundAccelerationIsFasterBeforeTheCap`, `ReleasingDirectionAppliesFriction` y `HigherFrictionStopsSooner`. Pasaron el 3 de noviembre de 2026.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F1-04a Integración de velocidad en suelo.
   - F1-04b Fricción al no haber input.
@@ -620,7 +622,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - En el aire, la velocidad vertical cambia según Gravity del asset.
   - El jugador no puede saltar otra vez hasta volver a Grounded, salvo la ventana que defina el bunny hop en F1-08.
 - **Pruebas:** EditMode `JumpSetsVerticalSpeedAndBlocksASecondJump` y `GravityUsesTheAssetValue`. Pasaron el 3 de noviembre de 2026. La gravedad de PhysX sigue en `{0, -9.81, 0}`; D-18 no se cierra.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F1-05a Impulso.
   - F1-05b Integrar Gravity del asset y dejar PhysX documentado en D-18.
@@ -646,7 +648,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Al dejar de pulsar, la velocidad horizontal no cae por Friction de suelo.
   - El aterrizaje no teletransporta al jugador.
 - **Pruebas:** EditMode `AirInputChangesHorizontalVelocity`, `AirborneHorizontalSpeedSurvivesWithoutInput` y `AirControlRedirectsWhenAccelerationIsZero`. Pasaron el 3 de noviembre de 2026.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F1-06a Rama de aire.
   - F1-06b Caso de aterrizaje.
@@ -672,7 +674,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - La velocidad no supera la regla de MaxSpeed del asset.
   - La secuencia está descrita en la prueba para poder repetirla.
 - **Pruebas:** EditMode `StrafeJumpExceedsAStraightJumpInsideMaxSpeed`. Cuarenta ticks en el aire, yaw +4 grados y strafe derecho, superan al salto recto y no pasan de `MaxSpeed`. Pasó el 3 de noviembre de 2026.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F1-07a Acoplar yaw al wishdir.
   - F1-07b Aplicar MaxSpeed.
@@ -698,7 +700,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Un aterrizaje largo sin nuevo salto aplica Friction.
   - La ventana, si existe, es un campo del asset.
 - **Pruebas:** EditMode `TimedHopKeepsSpeedAboveGroundSpeed` y `ALongLandingWithoutJumpAppliesFriction`. Pasaron el 3 de noviembre de 2026.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F1-08a Detectar aterrizaje.
   - F1-08b Conservar la fracción configurada.
@@ -724,7 +726,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Sube el escalón marcado y no lo trata como muro.
   - En diez pasadas no atraviesa el suelo.
 - **Pruebas:** PlayMode `LowStepIsClimbedAndTheCameraStaysInsideTheBody`, `RampRaisesTheBody` y `CapsuleStaysOnTheFloorForTenPasses`. Pasaron el 3 de noviembre de 2026. La altura medida es el pico del recorrido, no la posición final.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F1-09a Step offset configurable.
   - F1-09b Caso de rampa y caso de escalón.
@@ -750,7 +752,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Dos ejecuciones con el mismo asset dan la misma conclusión de cumple o no cumple.
   - Cambiar GroundAcceleration cambia el caso recta.
 - **Pruebas:** 3 de noviembre de 2026. EditMode 17/17 (`movement-editmode.xml`). PlayMode 5/5 (`movement-playmode.xml`). `TheSameTickCountIsRepeatable` y `HalfTicksStayCloseToTheFixedStep` pasaron. El resultado está en PROGRESS.md.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F1-10a Escribir los pasos.
   - F1-10b Ejecutarlos en el Editor.
@@ -776,7 +778,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Si es no, DashCooldown permanece sin uso.
   - Si es sí, hay una tarea de implementación nueva antes de codificarlo.
 - **Pruebas:** Decisión escrita.
-- **Estado:** BLOCKED
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F1-11a David elige.
   - F1-11b Actualizar la regla 03.
@@ -802,7 +804,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Una llamada sin autoridad no modifica la salud cuando la red exista.
   - El tipo de daño distingue hitscan, proyectil, melee y explosión.
 - **Pruebas:** EditMode F2-12. El 4 de noviembre de 2026, `SameConfirmationDoesNotApplyTwice`, `MissingAuthorityDoesNotChangeHealth` y `DamageTypesCoverTheFourChannels` pasaron dentro de EditMode 31/31. Resultado en `Documentation/test-results/combat-editmode.xml`.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F2-01a Tipo DamageInfo.
   - F2-01b Resolver con id de confirmación.
@@ -828,7 +830,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El evento se dispara una vez por daño confirmado.
   - El tope del humano es un campo de configuración marcado PENDIENTE.
 - **Pruebas:** EditMode: daño parcial y daño mayor que la salud. `PartialDamageStopsAtZeroAndRaisesOneDeath` pasó el 4 de noviembre de 2026.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F2-02a Estado.
   - F2-02b Evento.
@@ -854,7 +856,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Con armadura mayor que 0, la salud recibe menos según la fórmula escrita en D-07.
   - La armadura no se vuelve negativa.
 - **Pruebas:** EditMode con la fórmula ya aprobada.
-- **Estado:** BLOCKED
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F2-03a Cerrar D-07.
   - F2-03b Implementar solo esa fórmula.
@@ -880,7 +882,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El jugador reaparece con la salud al tope.
   - El tiempo de espera es el campo PENDIENTE, no un número mágico en el script.
 - **Pruebas:** EditMode de muerte duplicada y Play Mode de un respawn.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F2-04a Flag de muerte.
   - F2-04b Temporizador configurable.
@@ -906,7 +908,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Un daño después de la ventana sí la baja.
   - La ventana termina sola.
 - **Pruebas:** EditMode con escala de tiempo controlada o ticks manuales.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F2-05a Ventana.
   - F2-05b Rechazo en el resolver.
@@ -932,7 +934,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Cambiar de arma activa el otro definition.
   - El cambio no dispara un tiro extra.
 - **Pruebas:** EditMode de cambio de arma y de cadencia. `SwitchingBackDoesNotSpendAnotherRound`, `CadenceReloadAndEmptyMagazineFollowTheAsset` y `DefinitionExposesTheWeaponCatalog` pasaron el 4 de noviembre de 2026.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F2-06a ScriptableObject.
   - F2-06b Controlador de equipo.
@@ -959,7 +961,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Un muro entre ambos impide el daño.
   - La cadencia del asset rechaza un segundo disparo inmediato.
 - **Pruebas:** Escena gris con un blanco y un muro. EditMode cubre caída, muro y cadencia (`SpreadLeavesTheCenterAndFalloffDropsWithDistance`, `WallStopsTheShotgun`, `CadenceReloadAndEmptyMagazineFollowTheAsset`). PlayMode `ShotgunDamagesTheOpenTargetAndNotTheHiddenOne` pasó. Greybox contiene `Shotgun_Close`, `Shotgun_Far`, `Shotgun_Blocked` y `Wall_ShotgunBlock`. Falta la pasada manual en la ventana de Play.
-- **Estado:** REVIEW
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F2-07a Rayos.
   - F2-07b Caída por distancia configurable.
@@ -985,7 +987,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Al impactar, daña objetivos dentro del radio una sola vez.
   - Un objetivo detrás de un muro sólido no recibe ese daño, salvo que D de penetración se apruebe; hoy no existe esa decisión, así que el muro bloquea.
 - **Pruebas:** Play Mode con dos blancos, uno tapado.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F2-08a Proyectil local.
   - F2-08b Radio y oclusión.
@@ -1011,7 +1013,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Con munición 0 no hay DamageInfo.
   - El arma inicial del humano tiene la munición de su definition.
 - **Pruebas:** EditMode de consumo y de arma vacía. `CadenceReloadAndEmptyMagazineFollowTheAsset` y `EmptyWeaponDoesNotDamageTheTarget` pasaron el 4 de noviembre de 2026.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F2-09a Contador.
   - F2-09b Rechazo en vacío. El modelo de recarga queda PENDIENTE si hace falta otro campo.
@@ -1037,7 +1039,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Un segundo jugador no la recibe.
   - En local, sin red, la misma regla vale con una autoridad simulada.
 - **Pruebas:** Dos recogidas seguidas en la prueba de F6-05.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F2-10a Pickup de arma.
   - F2-10b Alta en el equipo.
@@ -1063,7 +1065,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Un impacto en el mundo no usa la confirmación de jugador.
   - La amplitud del retroceso es un campo y puede ponerse a cero.
 - **Pruebas:** Play Mode de la escopeta contra un blanco. `ShotgunDamagesTheOpenTargetAndNotTheHiddenOne` y `ZeroRecoilLeavesTheCamera` pasaron el 4 de noviembre de 2026. Resultado en `Documentation/test-results/combat-playmode.xml`.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F2-11a Confirmación.
   - F2-11b Retroceso configurable.
@@ -1089,7 +1091,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El test de muerte espera un solo evento.
   - Los tests no cargan SampleScene.
 - **Pruebas:** Ejecutar EditMode y registrar el recuento real. Unity `6000.5.6f1`, 4 de noviembre de 2026: EditMode 31/31 (combate 14, movimiento 17). XML en `Documentation/test-results/combat-editmode.xml`. No cargan `SampleScene`.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F2-12a Casos.
   - F2-12b Correrlos en el Editor 6.5.6.
@@ -1115,7 +1117,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Con App Id local, el runner de Fusion inicia en el modo de D-02.
   - git no contiene el App Id.
 - **Pruebas:** Play de Boot y revisión de git status.
-- **Estado:** BLOCKED
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F3-01a Runner.
   - F3-01b Secreto local.
@@ -1141,7 +1143,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El cliente B entra con ese identificador.
   - Tras salir, ninguno sigue recibiendo estado de esa sesión.
 - **Pruebas:** 3 de noviembre de 2026. Editor `6000.5.6f1` en batchmode como Host y `Builds/NetworkTest/MeatgrinderProbe.exe` como Client, sesión `MeatgrinderProbe-20261103`. `grinder/Logs/network-test-host.txt`: `START_OK Host`, jugador 2 entra (`total=2`) y sale (`total=1`), `HOST_SAW_DESPAWN`, runner cerrado `Ok`. `network-test-client.txt`: `START_OK Client`, `LocalPlayer=2`, `CLIENT_SAW_TWO` (dos `NetworkTestAvatar` en el cliente), runner cerrado `Ok`.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F3-02a Create.
   - F3-02b Join.
@@ -1168,7 +1170,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El punto lo elige la autoridad.
   - Un cliente no puede forzar las coordenadas de spawn por RPC sin validación.
 - **Pruebas:** La sonda del 3 de noviembre de 2026 spawneó un avatar estático por jugador y el Host lo despawneó al salir el Client. Sigue faltando la arena gris y la lista de puntos de F5-04.
-- **Estado:** BLOCKED
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F3-03a Lista de puntos.
   - F3-03b Spawn de red.
@@ -1195,7 +1197,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Tras un salto con strafe, el remoto no queda en una pose de suelo si el autoritativo está en el aire.
   - La prueba anota el error visual observado, sin declararlo dentro de tolerancia mientras D-19 siga abierta.
 - **Pruebas:** Dos clientes, caso de F1-10 en red.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F3-04a Input predicho.
   - F3-04b Estado replicado.
@@ -1221,7 +1223,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Los dos clientes muestran el mismo equipo para el mismo jugador.
   - Una petición ilegal no cambia el equipo.
 - **Pruebas:** Dos clientes, uno por equipo.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F3-05a Campo de equipo.
   - F3-05b Rechazo de cambio ilegal.
@@ -1247,7 +1249,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El arma activa coincide.
   - La armadura coincide cuando F2-03 exista; hasta entonces el campo viaja en cero.
 - **Pruebas:** Dos clientes y un daño de prueba.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F3-06a Propiedades de red.
   - F3-06b Lectura en el remoto.
@@ -1274,7 +1276,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Con munición 0 no resta.
   - El feed, cuando exista, recibe un solo evento.
 - **Pruebas:** Dos clientes y el test de doble confirmación adaptado a red.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F3-07a Intención de disparo.
   - F3-07b Validación.
@@ -1301,7 +1303,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El daño de área llega una vez.
   - El proyectil no es una partícula de gore en red.
 - **Pruebas:** Dos clientes y un muro.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F3-08a Estado del proyectil.
   - F3-08b Explosión única.
@@ -1327,7 +1329,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Si es no, el hitscan usa la pose actual autoritativa.
   - Si es sí, la prueba con latencia artificial está escrita.
 - **Pruebas:** Decisión y, solo entonces, una prueba.
-- **Estado:** BLOCKED
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F3-09a David elige.
   - F3-09b Documentar el límite.
@@ -1353,7 +1355,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Reaparece en un punto autorizado con salud al tope.
   - Durante la protección no recibe daño en ninguno de los dos.
 - **Pruebas:** Dos clientes, un asesinato y un respawn.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F3-10a Estado muerto.
   - F3-10b Respawn autorizado.
@@ -1379,7 +1381,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El jugador ausente no sigue infligiendo daño.
   - La puntuación ya sumada no se pone a cero.
 - **Pruebas:** Dos clientes y cierre de uno a media partida.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F3-11a Detectar salida.
   - F3-11b Marcar y continuar.
@@ -1405,7 +1407,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Se ven moverse.
   - El resultado queda en PROGRESS con fecha.
 - **Pruebas:** Ejecución real. Esta ficha no se cierra con un test de un solo proceso.
-- **Estado:** BACKLOG
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F3-12a Levantar dos clientes.
   - F3-12b Anotar lo observado.
@@ -1430,7 +1432,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Dos PCs de la misma red juegan un disparo y una muerte.
   - Una prueba por internet hace lo mismo o deja el fallo concreto registrado.
 - **Pruebas:** Checklist de la sección 13.5, filas de LAN e internet.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F3-13a LAN.
   - F3-13b Internet.
@@ -1456,7 +1458,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El movimiento local sigue respondiendo al instante.
   - Se anota si el disparo hitscan se sintió adelantado o atrasado, sin activar lag compensation mientras F3-09 esté bloqueada.
 - **Pruebas:** Una pasada con condiciones artificiales y nota en PROGRESS.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F3-14a Configurar la simulación.
   - F3-14b Observar movimiento y escopeta.
@@ -1482,7 +1484,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Un cliente que no carga dentro del timeout queda marcado.
   - La salud y las armas vuelven al estado inicial del modo.
 - **Pruebas:** Dos clientes y una puerta de prueba.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F3-15a Orden de carga.
   - F3-15b Timeout.
@@ -1509,7 +1511,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Cada atacante conserva su baja.
   - La puntuación no suma de más.
 - **Pruebas:** Dos clientes que se eliminan en la misma ventana.
-- **Estado:** BACKLOG
+- **Estado:** NOT_STARTED
 - **Subtareas:**
   - F3-16a Caso de prueba.
   - F3-16b Comprobar feed y marcador.
@@ -1535,7 +1537,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El objeto desaparece en los dos.
   - El segundo intento no genera otro efecto.
 - **Pruebas:** Dos clientes sobre el mismo pickup.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F3-17a Preparar el caso.
   - F3-17b Registrar quién lo recibió.
@@ -1561,7 +1563,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Los valores llevan PENDIENTE.
   - El ataque básico no tiene munición.
 - **Pruebas:** EditMode de carga del asset.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F4-01a Tipo.
   - F4-01b Asset vacío de cifras definitivas.
@@ -1586,7 +1588,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Hay dos fichas, o una decisión de que la demo lleva un solo monstruo.
   - Ninguna ficha obliga una única elección por un dato no probado.
 - **Pruebas:** Revisión de diseño, sin playtest todavía.
-- **Estado:** BLOCKED
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F4-02a Cerrar D-12.
   - F4-02b Crear los assets con esos datos.
@@ -1612,7 +1614,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El equipo humano no pasa por esa lista.
   - Los dos clientes ven el mismo prefab para ese jugador.
 - **Pruebas:** Dos clientes y un intento de selección ilegal.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F4-03a Petición.
   - F4-03b Validación y réplica.
@@ -1638,7 +1640,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Un rayo que solo toca decoración fuera del volumen no impacta.
   - El remoto usa el mismo volumen.
 - **Pruebas:** Escopeta contra el prefab en la arena gris.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F4-04a Collider de juego.
   - F4-04b Separar malla visual.
@@ -1665,7 +1667,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - No se consume munición.
   - No existe un botón de habilidad extra.
 - **Pruebas:** Play Mode contra un blanco quieto.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F4-05a Volumen de golpe.
   - F4-05b Daño vía resolver.
@@ -1691,7 +1693,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Quad Damage sigue la misma regla cuando F6-03 exista.
   - Las armas de fuego se recogen solo si D-13 es afirmativa.
 - **Pruebas:** Dos clientes y un pickup de salud en el equipo monstruo.
-- **Estado:** BLOCKED
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F4-06a Cerrar D-13.
   - F4-06b Implementar la rama aprobada.
@@ -1717,7 +1719,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - La salud máxima remota es la del definition.
   - El ataque melee del remoto no se representa como disparo de escopeta.
 - **Pruebas:** Dos clientes y un cambio de monstruo al respawn.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F4-07a Id de monstruo en red.
   - F4-07b Swap de presentación.
@@ -1743,7 +1745,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Cada una dice si el monstruo llegó a melee y si el humano pudo negar el mapa entero.
   - Los cambios de cifras se hacen en assets, no en código.
 - **Pruebas:** Partidas 2v2 reales, resultado en PROGRESS.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F4-08a Protocolo de observación.
   - F4-08b Tres partidas.
@@ -1769,7 +1771,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - No tiene luces decorativas ni mallas finales.
   - Está en Build Settings.
 - **Pruebas:** La escena `Greybox.unity` está en Build Settings, después de NetworkTest y SampleScene. PlayMode recorrió suelo, muro, escalón de 0,3 m y rampa de 18 grados con `CharacterController`. Pasó el 3 de noviembre de 2026. Queda la luz direccional por defecto de la escena nueva.
-- **Estado:** DONE
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F5-01a Geometría.
   - F5-01b Colliders.
@@ -1872,7 +1874,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El Quad Damage, aunque su efecto siga pendiente, tiene una ubicación disputable.
   - El layout está en el repositorio.
 - **Pruebas:** Revisión del documento contra la escena.
-- **Estado:** PARTIALLY_IMPLEMENTED. Marcadores recolocados en la escena ampliada y `Documentation/MAPS.md`. Valores iniciales aprobados y configurables.
+- **Estado:** INTEGRATED. Marcadores recolocados en la escena ampliada y `Documentation/MAPS.md`. Valores iniciales aprobados y configurables.
 - **Subtareas:**
   - F5-05a Marcadores.
   - F5-05b Nota de disputa.
@@ -1898,7 +1900,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - No hay inventario de llaves.
   - Un jugador no puede dejar la puerta cerrada para siempre.
 - **Pruebas:** Play Mode en M01.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F5-06a Volumen de puerta.
   - F5-06b Señal de transición.
@@ -1924,7 +1926,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Las armas no se conservan.
   - La puntuación de campaña se conserva.
 - **Pruebas:** Play Mode de una partida que llega a la puerta.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F5-07a Orden de mapas.
   - F5-07b Reinicio de carga del jugador.
@@ -1950,7 +1952,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Un jugador quieto en un pasillo deja la otra ruta usable.
   - El resultado queda anotado.
 - **Pruebas:** Pasada en el Editor con el controlador.
-- **Estado:** BACKLOG
+- **Estado:** NOT_STARTED
 - **Subtareas:**
   - F5-08a Rayos.
   - F5-08b Bloqueo con un jugador.
@@ -2002,7 +2004,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - No pasa del tope del definition.
   - El objeto desaparece al confirmarse.
 - **Pruebas:** EditMode del efecto y Play Mode del objeto.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F6-01a Definición.
   - F6-01b Aplicación en autoridad.
@@ -2027,7 +2029,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Recoger armadura aumenta el valor hasta el tope escrito en D-07.
   - El daño siguiente usa F2-03.
 - **Pruebas:** EditMode encadenado con F2-03.
-- **Estado:** BLOCKED
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F6-02a Esperar D-07.
   - F6-02b Pickup.
@@ -2053,7 +2055,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Durante la ventana, el daño de salida cambia como dice D-10.
   - Al expirar, el daño vuelve al valor del arma.
 - **Pruebas:** EditMode de inicio y fin del efecto.
-- **Estado:** BLOCKED
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F6-03a Escribir D-10.
   - F6-03b Implementar esa regla.
@@ -2079,7 +2081,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Vuelve cuando pasa el tiempo de su definition.
   - Un ítem marcado sin temporizador no reaparece.
 - **Pruebas:** Play Mode con el reloj del asset.
-- **Estado:** BLOCKED
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F6-04a Cerrar qué ítems temporizan.
   - F6-04b Spawner.
@@ -2105,7 +2107,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Si la autoridad niega, el cliente deshace la predicción visual.
   - El estado final coincide en los dos clientes.
 - **Pruebas:** F3-17.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F6-05a Petición.
   - F6-05b Concesión única.
@@ -2131,7 +2133,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El segundo pickup se comporta como esa frase.
   - La UI de duración usa la misma hora de fin.
 - **Pruebas:** EditMode de dos recogidas seguidas.
-- **Estado:** BLOCKED
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F6-06a Decisión.
   - F6-06b Caso de prueba.
@@ -2157,7 +2159,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Al reaparecer, vuelve en los dos.
   - El temporizador de efecto llega a cero en los dos.
 - **Pruebas:** Dos clientes y un ciclo completo de un pickup de salud.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F6-07a Estado del spawner.
   - F6-07b Fin de efecto.
@@ -2183,7 +2185,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Quit cierra el build.
   - Credits no promete ranked ni un arsenal futuro como si ya estuviera.
 - **Pruebas:** Click de cada botón en Play Mode.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F7-01a Canvas.
   - F7-01b Navegación.
@@ -2209,7 +2211,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Se puede pegar un identificador y unirse.
   - Un fallo de conexión muestra un estado, no una excepción vacía.
 - **Pruebas:** Prueba de F3-02 desde la UI.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F7-02a Formulario.
   - F7-02b Estados de espera y error.
@@ -2235,7 +2237,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Si la autoridad rechaza, la UI vuelve al valor anterior.
   - Las cifras mostradas son las del asset.
 - **Pruebas:** Intento legal e intento ilegal con dos clientes.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F7-03a Equipo.
   - F7-03b Lista de monstruos.
@@ -2261,7 +2263,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - La munición coincide con el arma activa.
   - La armadura muestra el valor de red, aunque sea 0 hasta F2-03.
 - **Pruebas:** Dañar y disparar en dos clientes y comparar cifras.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F7-04a Bind de eventos.
   - F7-04b Presentación.
@@ -2287,7 +2289,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Un campo cambia su escala.
   - No bloquea el rayo de la escopeta.
 - **Pruebas:** Play Mode de la arena gris.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F7-05a Elemento.
   - F7-05b Escala.
@@ -2312,7 +2314,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Con efecto activo se ve el tiempo que dicta la autoridad.
   - Al expirar, el icono desaparece en los dos clientes.
 - **Pruebas:** Caso de F6-07 mirando el HUD.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F7-06a Icono.
   - F7-06b Tiempo restante.
@@ -2338,7 +2340,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Los dos clientes muestran la misma puntuación.
   - No aparece una segunda línea por el mismo evento.
 - **Pruebas:** F3-16.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F7-07a Marcador.
   - F7-07b Feed.
@@ -2364,7 +2366,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Revancha crea o reutiliza la sesión según la regla de F9-05.
   - Empate, si las reglas lo permiten, no muestra un ganador falso.
 - **Pruebas:** Forzar fin de partida en dos clientes.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F7-08a Panel.
   - F7-08b Revancha.
@@ -2391,7 +2393,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El FOV de la cámara cambia con el control.
   - Bajar gore oculta decals nuevos sin tocar el daño.
 - **Pruebas:** Play Mode de cada control.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F7-09a Controles.
   - F7-09b Persistencia local de opciones, separada del estado de red.
@@ -2417,7 +2419,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - La desconexión del remoto muestra el estado de F3-11.
   - El timeout de F3-15 tiene texto.
 - **Pruebas:** Provocar cada fallo en una prueba de dos clientes.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F7-10a Mensajes.
   - F7-10b Enlace con los eventos de sesión.
@@ -2443,7 +2445,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Hay una dirección de luz roja legible en movimiento.
   - El blockout gris de F5-01 no se borra.
 - **Pruebas:** Recorrer M01 y contar materiales en el frame debugger cuando el Editor exista.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F8-01a Materiales.
   - F8-01b Volume.
@@ -2469,7 +2471,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El remoto ve el cuerpo.
   - La licencia está en el registro si el modelo no es propio.
 - **Pruebas:** Dos clientes cuando F3-04 exista; hasta entonces, una vista local y un prefab remoto en escena.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F8-02a Manos.
   - F8-02b Cuerpo remoto.
@@ -2494,7 +2496,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Cada definition aprobado tiene prefab.
   - La silueta se distingue del metal del mapa a distancia de combate.
 - **Pruebas:** Colocarlos en M01 y mirarlos desde un spawn.
-- **Estado:** BACKLOG
+- **Estado:** NOT_STARTED
 - **Subtareas:**
   - F8-03a Modelo.
   - F8-03b Prefab.
@@ -2519,7 +2521,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Cada arma de demo tiene vista y mundo.
   - La vista permanece estable con la cámara quieta.
 - **Pruebas:** Inspección en primera persona.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F8-04a Vista.
   - F8-04b Mundo.
@@ -2544,7 +2546,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - La lectura de la ruta sobrevive al cambio de malla.
   - Los colliders de juego no se sustituyen por la malla visual si eso rompe F1-09.
 - **Pruebas:** Repetir F5-08 después del arte.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F8-05a Kit modular.
   - F8-05b Conservar colisión.
@@ -2571,7 +2573,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Con gore al mínimo no se crean decals nuevos.
   - El daño no depende de la partícula.
 - **Pruebas:** Ráfaga de disparos y comprobación del contador del pool.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F8-06a Pool.
   - F8-06b Topes.
@@ -2599,7 +2601,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Los tres volúmenes de F7-09 mueven sus grupos.
   - Dos disparos seguidos no usan exactamente el mismo tono si hay variación configurada.
 - **Pruebas:** Pasada con los ojos cerrados no es un criterio. El criterio es identificar arma y salto en una grabación de la prueba.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F8-07a Clips con licencia.
   - F8-07b Mixer.
@@ -2627,7 +2629,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Dead se activa con el estado autoritativo.
   - Los clips ausentes de la sección 16 quedan nombrados en PROGRESS como corte, no como hechos.
 - **Pruebas:** Dos clientes y una muerte.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F8-08a Parámetros del GDD.
   - F8-08b Clips mínimos.
@@ -2662,7 +2664,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - GameModeDefinition refleja solo lo elegido.
   - El MVP puede seguir en una sesión libre mientras esto no esté, sin llamarlo modo final.
 - **Pruebas:** Texto de decisión.
-- **Estado:** BLOCKED
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F9-01a David elige.
   - F9-01b Asset de modo.
@@ -2688,7 +2690,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - No exige cuatro y cuatro.
   - Las armas se reinician al cambiar de mapa.
 - **Pruebas:** Sesión 2v2.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F9-02a Cupo.
   - F9-02b Reinicio de carga.
@@ -2714,7 +2716,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Llegar a la puerta suma el progreso solo si D-14 lo incluye.
   - El suicidio sigue la regla escrita; si no hay regla, no suma y queda anotado como hueco.
 - **Pruebas:** EditMode de dos eventos de puntuación.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F9-03a Eventos.
   - F9-03b Totales autoritativos.
@@ -2739,7 +2741,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Si el modo no intercambia roles, esta tarea se cierra como fuera de alcance con la cita de F9-01, no como DONE de funcionalidad.
   - Si sí intercambia, el segundo recorrido usa los equipos contrarios y conserva la comparación.
 - **Pruebas:** Partida de dos recorridos o nota de alcance.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F9-04a Depender de F9-01.
   - F9-04b Segundo recorrido solo si aplica.
@@ -2765,7 +2767,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Revancha no duplica la puntuación anterior.
   - No se escribe MMR.
 - **Pruebas:** Dos clientes hasta el fin.
-- **Estado:** BACKLOG
+- **Estado:** INTEGRATED
 - **Subtareas:**
   - F9-05a Condición de fin.
   - F9-05b Revancha limpia.
@@ -2790,7 +2792,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Hay una sesión de ocho jugadores o una nota de que D-05 la deja fuera.
   - Si se juega, quedan FPS, tráfico y el fallo concreto si no llega a 60.
 - **Pruebas:** Sesión real de ocho, o decisión de corte.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F9-06a Confirmar D-05.
   - F9-06b Sesión solo si sigue dentro.
@@ -2815,7 +2817,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Cada fila de 21.1 tiene resultado observado o bloqueo.
   - No hay filas en verde por ausencia de bugs conocidos.
 - **Pruebas:** Ejecución de las pruebas de las tareas citadas.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F10-01a Plantilla.
   - F10-01b Pasada.
@@ -2840,7 +2842,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Cada fila tiene fecha, máquinas y resultado.
   - La fila de latencia cita la herramienta y el valor.
 - **Pruebas:** Las pruebas F3 correspondientes.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F10-02a Filas.
   - F10-02b Huecos explícitos.
@@ -2865,7 +2867,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Cada observación tiene una nota de partida.
   - Los ajustes posteriores quedan en los ScriptableObjects con el valor anterior anotado.
 - **Pruebas:** Partidas 2v2.
-- **Estado:** BACKLOG
+- **Estado:** NOT_STARTED
 - **Subtareas:**
   - F10-03a Observar.
   - F10-03b Ajustar assets.
@@ -2891,7 +2893,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Se anota si se sostiene 60 FPS.
   - Si no se sostiene, el recorte propuesto es visual, salvo que el movimiento sea el coste medido.
 - **Pruebas:** Profiler en una partida real.
-- **Estado:** BACKLOG
+- **Estado:** NOT_STARTED
 - **Subtareas:**
   - F10-04a Medir.
   - F10-04b Decidir recorte con el dato.
@@ -2916,7 +2918,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El player se genera con 6000.5.6f1.
   - La carpeta de build no se versiona, según .gitignore.
 - **Pruebas:** El comando de build termina sin error. El log se guarda en PROGRESS.
-- **Estado:** BACKLOG
+- **Estado:** VALIDATED
 - **Subtareas:**
   - F10-05a Configurar la escena de arranque.
   - F10-05b Construir.
@@ -2942,7 +2944,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Se puede crear o unir sesión desde ese exe.
   - El fallo, si lo hay, queda con texto.
 - **Pruebas:** Ejecutar el player y anotarlo.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F10-06a Copiar el build.
   - F10-06b Arrancarlo.
@@ -2968,7 +2970,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Lista Move, Look, Jump y disparo con las teclas del asset.
   - Lista las limitaciones conocidas abiertas.
 - **Pruebas:** Seguir el README en limpio hasta el menú.
-- **Estado:** BACKLOG
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - F10-07a Instalación.
   - F10-07b Controles y límites.
@@ -2994,7 +2996,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Los errores críticos están corregidos o listados.
   - La latencia simulada tiene una pasada.
 - **Pruebas:** Lectura del checklist contra PROGRESS.
-- **Estado:** BACKLOG
+- **Estado:** NOT_STARTED
 - **Subtareas:**
   - F10-08a Auditar estados.
   - F10-08b Lista de errores abiertos.
@@ -3019,7 +3021,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - La tarea no se implementa durante la demo.
   - Si se abre, la fórmula vive en servidor y tiene versión.
 - **Pruebas:** Revisión de diseño. Sin código en la demo.
-- **Estado:** BACKLOG
+- **Estado:** NOT_STARTED
 - **Subtareas:**
   - R-01a Mantenerla fuera del sprint de demo.
   - R-01b Especificar solo con aprobación.
@@ -3044,7 +3046,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El backend está nombrado por David.
   - Un cliente no puede enviarse su propio MMR.
 - **Pruebas:** Prueba de manipulación descrita en el GDD, cuando exista el servicio.
-- **Estado:** BACKLOG
+- **Estado:** NOT_STARTED
 - **Subtareas:**
   - R-02a Elegir backend.
   - R-02b Rechazar escrituras de cliente.
@@ -3069,7 +3071,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - La cola no entra en el botón Play de la demo.
   - Un abandono marca la partida según la regla que se escriba entonces.
 - **Pruebas:** Fuera de la demo.
-- **Estado:** BACKLOG
+- **Estado:** NOT_STARTED
 - **Subtareas:**
   - R-03a Dejar Quick Match desactivado.
   - R-03b Especificar la cola en su fase.
@@ -3094,7 +3096,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Las recompensas no modifican WeaponDefinition ni MonsterDefinition.
   - La temporada tiene duración configurable.
 - **Pruebas:** Revisión de datos. Sin implementación en la demo.
-- **Estado:** BACKLOG
+- **Estado:** NOT_STARTED
 - **Subtareas:**
   - R-04a Tabla de rangos ya escrita en el GDD.
   - R-04b Prohibir ventaja de combate.
@@ -3119,7 +3121,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - Sigue fuera de la demo mientras no haya decisión.
   - Si se aprueba, solo puede pausar una partida local de un jugador, no una sesión con otra persona.
 - **Pruebas:** No se prueba hasta que exista la decisión.
-- **Estado:** BACKLOG
+- **Estado:** VALIDATED
 - **Subtareas:**
   - P-01a No implementarla.
   - P-01b Pedir decisión si hace falta.
@@ -3144,7 +3146,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - La demo no contiene bots.
   - Cualquier bot futuro no suma puntuación sin una regla nueva.
 - **Pruebas:** Inspección de que no hay agente automático.
-- **Estado:** BACKLOG
+- **Estado:** NOT_STARTED
 - **Subtareas:**
   - P-02a Confirmar ausencia.
   - P-02b Dejar la tarea fuera del MVP.
@@ -3169,7 +3171,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - No hay barriles en la demo.
   - Si se aprueban, el daño pasa por DamageResolver.
 - **Pruebas:** No se prueba en la demo.
-- **Estado:** BACKLOG
+- **Estado:** NOT_STARTED
 - **Subtareas:**
   - P-03a Mantenerlos fuera.
   - P-03b Reusar el resolver si algún día entran.
@@ -3194,7 +3196,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - La demo usa muerte animada o ragdoll simple, no piezas.
   - Si se aprueba, tiene pool y no decide el daño.
 - **Pruebas:** No forma parte de F10-01.
-- **Estado:** BACKLOG
+- **Estado:** NOT_STARTED
 - **Subtareas:**
   - P-04a Fuera de la demo.
   - P-04b Presupuesto propio si se reabre.
@@ -3219,7 +3221,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - La demo solo equipa escopeta y lanzacohetes.
   - Un arma futura sería otro WeaponDefinition, sin otra clase de daño.
 - **Pruebas:** Inspección del catálogo de armas.
-- **Estado:** BACKLOG
+- **Estado:** NOT_STARTED
 - **Subtareas:**
   - P-05a Catálogo de demo con dos armas.
   - P-05b Nuevas fichas solo tras la demo.
@@ -3244,7 +3246,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
   - El feed de la demo no muestra asistencias.
   - Si se añaden, no sustituyen a la baja.
 - **Pruebas:** Revisión del feed.
-- **Estado:** BACKLOG
+- **Estado:** NOT_STARTED
 - **Subtareas:**
   - P-06a Fuera del feed inicial.
   - P-06b Regla propia si se aprueba.
@@ -3335,7 +3337,7 @@ El índice es la fuente de estado. Las fichas históricas anteriores pueden cons
 - **Alcance:** REQUIRED
 - **Sistema:** Pickups
 - **Descripción:** Power-up de invulnerabilidad con duración; la autoridad confirma el estado.
-- **Estado:** PARTIALLY_IMPLEMENTED
+- **Estado:** INTEGRATED
 - **Prioridad:** P2
 - **Dependencias:** F6-05, D-11
 - **Criterios de aceptación:** Durante el efecto el jugador no recibe daño competitivo; al expirar vuelve a normal.
@@ -3347,7 +3349,7 @@ El índice es la fuente de estado. Las fichas históricas anteriores pueden cons
 - **Alcance:** REQUIRED
 - **Sistema:** Pickups / Movimiento
 - **Descripción:** Multiplicador de velocidad leído por el simulador de movimiento.
-- **Estado:** PARTIALLY_IMPLEMENTED
+- **Estado:** INTEGRATED
 - **Prioridad:** P1
 - **Dependencias:** F1-01, F6-05
 - **Criterios de aceptación:** Con Haste activo la velocidad cambia de forma medible; al expirar se restaura.
@@ -3359,7 +3361,7 @@ El índice es la fuente de estado. Las fichas históricas anteriores pueden cons
 - **Alcance:** REQUIRED
 - **Sistema:** Pickups
 - **Descripción:** Definición, pickup y activación de Berserk. El efecto útil de combate se cierra en F2-14.
-- **Estado:** PARTIALLY_IMPLEMENTED
+- **Estado:** INTEGRATED
 - **Prioridad:** P0
 - **Dependencias:** F6-05
 - **Criterios de aceptación:** El pickup activa el efecto en el manager; la UI puede leerlo.
@@ -3371,7 +3373,7 @@ El índice es la fuente de estado. Las fichas históricas anteriores pueden cons
 - **Alcance:** REQUIRED
 - **Sistema:** Pickups / Combate
 - **Descripción:** Regeneración de salud durante un efecto temporal.
-- **Estado:** PARTIALLY_IMPLEMENTED
+- **Estado:** INTEGRATED
 - **Prioridad:** P2
 - **Dependencias:** F6-05, D-11
 - **Criterios de aceptación:** La salud sube 10 HP/s durante 10 s sin superar el máximo normal.
@@ -3383,7 +3385,7 @@ El índice es la fuente de estado. Las fichas históricas anteriores pueden cons
 - **Alcance:** REQUIRED
 - **Sistema:** Pickups
 - **Descripción:** Pickup de mega salud (sobre-salud o boost según definición).
-- **Estado:** PARTIALLY_IMPLEMENTED
+- **Estado:** INTEGRATED
 - **Prioridad:** P2
 - **Dependencias:** F6-01, F6-05
 - **Criterios de aceptación:** Aplica +100 hasta cap 200, espera 5 s y decae 5 HP/s hasta 100; no doble recogida.
