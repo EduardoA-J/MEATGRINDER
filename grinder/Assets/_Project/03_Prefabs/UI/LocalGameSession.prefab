@@ -66,7 +66,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Meatgrinder.Presentation::Meatgrinder.Presentation.SessionMenu
   navigationSound: {fileID: 8300000, guid: b3d24363bcea8c647873023bc853b644, type: 3}
-  menuBackground: {fileID: 8734330385334484451, guid: 838b634bb6157514a8b4095e7b801435, type: 3}
+  menuBackground: {fileID: 2800000, guid: 13ad235e112f432ba1ef183fd960ace3, type: 3}
 --- !u!114 &5910934530197175160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81,7 +81,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Meatgrinder.Presentation::Meatgrinder.Presentation.SessionLoadingScreen
   steelTexture: {fileID: 2800000, guid: 6aa2e4b7dc754dd468a42aa7756c926a, type: 3}
   oxideTexture: {fileID: 2800000, guid: 5ef4a10a292b5564ba856a3184038deb, type: 3}
-  menuBackground: {fileID: 8734330385334484451, guid: 838b634bb6157514a8b4095e7b801435, type: 3}
+  menuBackground: {fileID: 2800000, guid: 13ad235e112f432ba1ef183fd960ace3, type: 3}
 --- !u!114 &6055276771936303130
 MonoBehaviour:
   m_ObjectHideFlags: 0

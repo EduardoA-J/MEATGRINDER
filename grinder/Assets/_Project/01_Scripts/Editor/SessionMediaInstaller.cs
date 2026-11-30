@@ -26,7 +26,13 @@ namespace Meatgrinder.Editor
                 importer.defaultSampleSettings = settings;
                 importer.SaveAndReimport();
             }
-            var menu = Required<Texture2D>(Images + "PrincipalMenu.jfif");
+            var menuImporter = AssetImporter.GetAtPath(Images + "menuM.jpg") as TextureImporter;
+            if (menuImporter != null && menuImporter.npotScale != TextureImporterNPOTScale.None)
+            {
+                menuImporter.npotScale = TextureImporterNPOTScale.None;
+                menuImporter.SaveAndReimport();
+            }
+            var menu = Required<Texture2D>(Images + "menuM.jpg");
             for (int i = 1; i <= 4; i++)
             {
                 var map = Required<MapDefinition>(Root + "02_ScriptableObjects/Maps/M0" + i + ".asset");

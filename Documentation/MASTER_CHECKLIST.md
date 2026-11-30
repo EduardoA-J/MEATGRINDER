@@ -137,7 +137,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
 | F6-10 | Berserk (definición y pickup) | INTEGRATED | P0 | ×2 melee durante 20 s |
 | F6-11 | Regeneración | INTEGRATED | P2 | 10 HP/s durante 10 s |
 | F6-12 | Megahealth | INTEGRATED | P2 | Cap 200, demora 5 s, decaimiento 5 HP/s |
-| F7-01 | Menú principal | PARTIALLY_IMPLEMENTED | P1 | Práctica y Multijugador desde Boot, fondos originales y estilo compartido. Carga online conectada el 29 nov; validación y servicios pendientes. |
+| F7-01 | Menú principal | PARTIALLY_IMPLEMENTED | P1 | Práctica y Multijugador desde Boot; Main sin panel de fondo y Multijugador debajo de Crear partida local. Panel online conservado; fondo menuM.jpg aportado por el usuario, proporción original 1376×768 sin reescalado NPOT ni recoloreado, y estilo compartido. Validación y servicios pendientes. |
 | F7-02 | Crear y unirse | INTEGRATED | P1 | Práctica y creación/unión por código Fusion; errores y cierre en panel compartido. Flujo nuevo 2v2/4v4 pendiente de prueba. |
 | F7-03 | Selección de equipo y de monstruo | INTEGRATED | P2 | Equipos 2v2/4v4, preparado, cuatro Marines con identidad única por equipo y ligero/pesado. Previsualización y rigs iniciales sin validación de partida. |
 | F7-04 | HUD de salud, armadura y munición | INTEGRATED | P1 | VitalsPanel compartido local/online, arma/munición/recarga uGUI y estado replicado. Nueva presentación del 29 nov sin validar. |

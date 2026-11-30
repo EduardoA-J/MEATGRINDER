@@ -1,5 +1,9 @@
 # Decisiones
 
+## Menú principal — ajuste posterior a 707ff34
+
+El usuario solicita quitar el panel gris detrás de los botones solo en el menú principal y colocar Multijugador debajo de Crear partida local. El panel gris de multijugador se conserva al entrar en esa pantalla. No cambiar los fondos ni las demás páginas.
+
 Fecha base: 2 de noviembre de 2026. Actualización de alcance: 9 de noviembre de 2026.
 Una decisión «tomada» está escrita en el GDD sin contradicción interna, o está materializada en el proyecto. Una decisión «pendiente» necesita la aprobación de David antes de programarla. No se cierra nada por inferencia.
 Alcance del producto: [GDD_SCOPE_ADDENDUM.md](GDD_SCOPE_ADDENDUM.md).

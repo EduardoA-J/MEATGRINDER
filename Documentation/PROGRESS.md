@@ -1,5 +1,19 @@
 # Progreso
 
+El usuario autoriza el commit local de los ajustes de menú y fondo posteriores a 707ff34. No se solicita push ni nuevas pruebas.
+
+## Corrección de proporciones de menuM
+
+La imagen fuente y los demás fondos miden 1376×768. El importador nuevo heredaba nPOTScale=ToNearest y convertía sus dimensiones hacia potencias de dos (aspecto cuadrado). Se fija None en el .meta y SessionMediaInstaller conserva esa opción. ScreenBackground mantiene el recorte proporcional existente; no se redimensiona ni altera el JPEG. Revisión estática, sin nuevas pruebas.
+
+## Fondo de menú aportado: menuM.jpg
+
+Se copia la imagen original de Downloads a Materials/Menu/menuM.jpg, sin alterarla, como textura sRGB con clamp y sin mipmaps. LocalGameSession enlaza SessionMenu y SessionLoadingScreen al nuevo recurso; Versus reutiliza MenuBackground. SessionMediaInstaller conserva esta asignación al reinstalar medios. Los fondos level1–4 y la música no cambian. ScreenBackground conserva proporciones mediante recorte centrado. Sin nuevas pruebas ni commit/push.
+
+## Ajuste del menú principal solicitado tras 707ff34
+
+SessionMenu crea Main sin PagePlate: se ve el fondo original detrás de los botones. MULTIJUGADOR pasa a la tercera fila, debajo de CREAR PARTIDA LOCAL; Opciones/Créditos/Salir siguen en la misma columna. RoomPanel de VersusSession conserva su fondo al abrir multijugador; las demás páginas conservan sus paneles y transiciones. Revisión estática del cambio; sin ejecutar Unity ni pruebas nuevas. Sin commit/push para esta modificación.
+
 ## Reconciliación, estabilización y ambientación — 29 noviembre 2026
 
 Encargo posterior a e7d3ae1. Se corrigen AGENTS/reglas/contexto, evidencia del índice y estados de fichas; se distingue planificación/auditoría histórica de integración vigente. Se aclaran decisiones resueltas y riesgos actuales. No se elevan estados a VALIDATED ni se alteran los 130 IDs.

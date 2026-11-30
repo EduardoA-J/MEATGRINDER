@@ -91,13 +91,13 @@ namespace Meatgrinder.Presentation
             var footer = GameUi.Rect(canvas.transform, "FooterPlate", Vector2.zero, Vector2.zero, new Vector2(48, 18), new Vector2(1488, 62));
             GameUi.Panel(footer);
             GameUi.Text(footer, "Footer", "WASD  MOVER     ESPACIO  SALTAR     SHIFT  SPRINT     CTRL  AGACHARSE     V  MELEE     R  RECARGAR     1 / 2  ARMAS", Vector2.zero, Vector2.zero, new Vector2(16, 10), new Vector2(1450, 40), 16, GameUi.Muted, role: UiFontRole.System);
-            main = Page("Main"); maps = Page("MapSelection"); options = Page("Options"); credits = Page("Credits"); pause = Page("Pause"); results = Page("Results"); setup = Page("LocalMatchSetup");
+            main = Page("Main", false); maps = Page("MapSelection"); options = Page("Options"); credits = Page("Credits"); pause = Page("Pause"); results = Page("Results"); setup = Page("LocalMatchSetup");
             Add(main, "Play", "JUGAR", 0, () => { configuring = false; Show(maps); });
             Add(main, "Create", "CREAR PARTIDA LOCAL", 1, () => { configuring = true; Show(maps); });
-            Add(main, "Options", "OPCIONES", 2, OpenOptions);
-            Add(main, "Credits", "CRÉDITOS", 3, () => Show(credits));
-            Add(main, "Quit", "SALIR", 4, session.Quit);
-            Add(main, "Online", "MULTIJUGADOR", 0, session.OpenOnline, x: 580);
+            Add(main, "Online", "MULTIJUGADOR", 2, session.OpenOnline);
+            Add(main, "Options", "OPCIONES", 3, OpenOptions);
+            Add(main, "Credits", "CRÉDITOS", 4, () => Show(credits));
+            Add(main, "Quit", "SALIR", 5, session.Quit);
             for (int i = 0; session.Maps != null && i < session.Maps.Length; i++)
             {
                 var map = session.Maps[i];
@@ -133,11 +133,14 @@ namespace Meatgrinder.Presentation
             sensitivity.onValueChanged.AddListener(_ => SaveOptions(session.ReduceMotion, session.ReduceFlashes));
             fov.onValueChanged.AddListener(_ => SaveOptions(session.ReduceMotion, session.ReduceFlashes));
         }
-        RectTransform Page(string name)
+        RectTransform Page(string name, bool showPlate = true)
         {
             var page = GameUi.Rect(canvas.transform, name, new Vector2(0, 1), new Vector2(0, 1), PagePosition, new Vector2(1450, 480));
-            var plate = GameUi.Rect(page, "PagePlate", new Vector2(0, 1), new Vector2(0, 1), new Vector2(-20, 20), new Vector2(1488, 450));
-            GameUi.Panel(plate).color = GameUi.Ink;
+            if (showPlate)
+            {
+                var plate = GameUi.Rect(page, "PagePlate", new Vector2(0, 1), new Vector2(0, 1), new Vector2(-20, 20), new Vector2(1488, 450));
+                GameUi.Panel(plate).color = GameUi.Ink;
+            }
             page.gameObject.AddComponent<CanvasGroup>();
             page.gameObject.SetActive(false);
             return page;
