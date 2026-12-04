@@ -79,7 +79,7 @@ namespace Meatgrinder.Networking
         string RosterLabel()
         {
             if (match == null) return "";
-            if (match.Phase == VersusPhase.Results) return match.FinalScoreboard;
+            if (match.Phase == VersusPhase.Results) return BuildScoreboard();
             var text = new StringBuilder();
             foreach (var assignment in match.TeamByPlayer.OrderBy(entry => (int)entry.Value).ThenBy(entry => entry.Key.PlayerId))
             {

@@ -1,5 +1,39 @@
 # Progreso
 
+## Distribución de recursos M01 — 3 de diciembre de 2026
+
+Se movieron Supply_Rocket al corredor oeste y Supply_Rockets al este, sobre los pisos existentes, para disputar ambos flancos en lugar de concentrarlos junto al spawn humano A. Se conservaron IDs y resto de escena. Revisión de geometría serializada; sin nuevas pruebas por instrucción del usuario. Recolección, recorrido y balance de estas posiciones siguen pendientes; no constituye rediseño completo.
+
+## Corrección imprescindible de réplica 4v4 — 3 de diciembre de 2026
+
+Se eliminó el texto de resultados redundante de cada avatar; el resultado se construye desde roster/bajas/muertes/asistencias persistentes ya replicados. El estado de 64 barriles usa una máscara de bits. Sin tocar SDK/configuración Fusion, la nueva build compiló con 0 errores y la sonda 4v4 pasó en host y siete clientes por M01–M04, intercambio de roles y resultados; registra 1495 palabras de estado por avatar. Incluye asistencias, estilo/HUD y destrucción de barril sin puntuación indebida. [Resumen sanitizado](test-results/integration-20261203/versus-compact-campaign-summary.txt). El fallo anterior queda conservado como evidencia. Son procesos en un solo equipo con acciones controladas, no playtest humano ni medición de rendimiento. Por instrucción posterior del usuario se omiten repeticiones y pruebas no imprescindibles.
+
+## Administración Ranked local — 3 de diciembre de 2026
+
+Se añadió una CLI local para consultar salud, contadores y auditoría sin identificadores, crear/cerrar temporadas y cancelar asignaciones mediante el servicio transaccional. Pasaron **4/4** pruebas dirigidas. El control de acceso depende del sistema operativo y del archivo SQLite; no es un servicio ni una herramienta administrativa de producción. [Comandos y límites](../Services/Ranked/README.md).
+
+## Reinicio entre temporadas Ranked — 3 de diciembre de 2026
+
+El servicio local congela por temporada un porcentaje configurable de arrastre del MMR: propuesta **50 %** de la diferencia respecto al MMR inicial, pendiente de aprobación. El GDD 12.3 indica reinicio parcial si se decide usarlo, sin fijar un factor. Las temporadas se crean cronológicamente y la anterior debe cerrarse antes de entrar en la siguiente; se preservan historial, máximo y recompensas. La suite Ranked pasó **21/21** pruebas Python, incluida la transición y el snapshot de reglas. Las bases de desarrollo anteriores necesitan migración explícita del snapshot de reglas. El servicio y Ranked siguen sin desplegarse ni habilitarse.
+
+## Verificación multijugador posterior — 3 de diciembre de 2026
+
+La build posterior de barriles/estilo compiló con 0 errores. La sonda 2v2 pasó en host y tres clientes: HUD local, estilo de atacante/asistente y destrucción de barril sin puntos indebidos. [Resumen](test-results/integration-20261203/versus-barrels-style-summary.txt). La ejecución 4v4 posterior **falló**: clientes con OutOfMemoryException del asignador de snapshots de Fusion dejaron de recibir estado antes de confirmar respawn; el host esperó sus confirmaciones. [Fallo sanitizado](test-results/integration-20261203/versus-barrels-campaign-failed-summary.txt). Se investiga el tamaño redundante del estado compartido de match/avatar sin cambiar SDK ni configuración. No acredita 4v4 de esta revisión.
+
+## Rutas adicionales y barriles — 3 de diciembre de 2026
+
+Se reprodujeron dos bloqueos más bajo plataformas en M04 (satélite y corona) y se corrigió el final de sus escalones. Los cinco recorridos elevados comprobados pasan. Se instaló un prefab de barril por mapa con perfil de salud y explosión configurables; distancias mínimas de colocación 8 m a spawns y 4 m a pickups, provisionales. La comparación de M02 antes/después de esta instalación suma 95 líneas sin eliminaciones. La suite conjunta pasó **11/11**, incluidas explosión/cadena, cobertura y los cinco recorridos: [XML](test-results/maps-barrels-routes-20261203.xml). No acredita diseño final, recorridos completos, balance de barriles ni rendimiento. La prueba multijugador del nuevo estado y su presentación está pendiente.
+
+## Identidad y dictámenes Ranked locales — 3 de diciembre de 2026
+
+Se añadió identidad de desarrollo persistente con contraseñas scrypt y sal aleatoria, sesiones aleatorias guardadas mediante hash, caducidad y revocación. El adaptador funciona con el transporte HTTP loopback y mantiene la cola cerrada. La suite de Ranked pasó **20/20** pruebas Python, incluyendo reinicio, revocación, credenciales malformadas, concurrencia y manipulación de dictámenes; se ejecutó con `python -m unittest discover -s Services/Ranked/tests -q`. No existe registro/login expuesto por HTTP ni integración de identidad Unity.
+
+El adaptador opcional de dictámenes verifica HMAC-SHA256 y contrasta asignación, roster, temporada, hash exacto de reglas y duplicados. Autenticar el dictamen **no verifica el gameplay**: falta un productor independiente real, su mecanismo de inspección, gestión de claves y el despliegue. El verificador predeterminado sigue rechazando resultados. La identidad local carece de controles y operación necesarios para producción y no debe usarse con credenciales reales. Ranked permanece indisponible. [Detalles](../Services/Ranked/README.md).
+
+## Checkpoint y continuación — 3 de diciembre de 2026
+
+Por autorización del usuario, el avance se guardó en `f7b84bf` y se subió a `origin/main`. Los cambios previos de M02 y sus recursos se conservaron en disco y fuera del commit. Unity batch compiló el checkpoint con salida 0. Después, CombatPlayModeTests pasó **3/3**, incluido estilo, y los clientes Ranked pasaron EditMode **2/2**. Evidencia: [combate/estilo](test-results/integration-20261203/style-combat-playmode.xml), [clientes Ranked](test-results/integration-20261203/ranked-clients-editmode.xml). La prueba de estilo no acredita todavía su réplica ni su presentación en una partida real.
+
 ## Combate, mapas, HUD y Ranked — 3 de diciembre de 2026
 
 Trabajo solicitado en paralelo. El usuario autoriza posteriormente guardar este avance mediante commit y push antes de continuar. El balance provisional reduce escopeta a 8 × 5, explosión máxima de cohete a 55, melee ligero a 18 y pesado a 36; salud y armadura conservan sus reglas. Se añadieron ametralladora, superescopeta y rayo con munición, input 3–5 y slots de red estables; los pickups están en los cuatro mapas. Sus parámetros y presentación son provisionales y faltan pruebas de partida y balance. El HUD online oculta explícitamente paneles del cuerpo en host y clientes; la sonda comprueba propiedad y valores locales.

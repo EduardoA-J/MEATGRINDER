@@ -121,6 +121,7 @@ namespace Meatgrinder.Networking
             await WaitProbe(() => match != null && match.Phase == VersusPhase.Playing && viewedPlayer != null, "inicio de partida de monstruos");
             await VerifyLocalHud();
             await WaitProbe(() => GetProbeAvatars().Length == roster, "réplica del roster completo");
+            Debug.Log("[VersusProbe] Replicated state words per avatar: " + NetworkObject.GetWordCount(viewedPlayer.Object));
             var avatars = GetProbeAvatars();
             if (avatars.Count(avatar => avatar.Monster) != roster / 2 ||
                 !avatars.Any(avatar => avatar.Archetype == MonsterKind.Light) || !avatars.Any(avatar => avatar.Archetype == MonsterKind.Heavy))
@@ -162,8 +163,57 @@ namespace Meatgrinder.Networking
                 .Select(avatar => avatar.Object.InputAuthority).Skip(1).First();
             await WaitProbe(() => match.MatchAssists.TryGet(assisterRef, out var count) && count == 1,
                 "asistencia confirmada y replicada");
-            await WaitProbe(() => switched.Archetype == newKind && switched.Health == MonsterDefinition.Get(newKind).Health.MaxHealth,
-                "cambio de clase al reaparecer");
+            var combatants = avatars.Where(avatar => !avatar.Monster).OrderBy(avatar => avatar.Object.InputAuthority.PlayerId).Take(2).ToArray();
+            var styleTuning = Resources.Load<StyleTuning>("StyleTuning");
+            if (styleTuning == null) throw new InvalidOperationException("Falta configuración de estilo");
+            await WaitProbe(() => combatants.All(avatar => avatar.StyleValue > 0 && avatar.StyleRank ==
+                (avatar.StyleValue >= styleTuning.Maximum * styleTuning.RankS ? 4 :
+                 avatar.StyleValue >= styleTuning.Maximum * styleTuning.RankA ? 3 :
+                 avatar.StyleValue >= styleTuning.Maximum * styleTuning.RankB ? 2 :
+                 avatar.StyleValue >= styleTuning.Maximum * styleTuning.RankC ? 1 : 0)),
+                "estilo del atacante y asistente replicado con rango configurado");
+            if (combatants.Any(avatar => avatar.Object.InputAuthority == runner.LocalPlayer))
+                await WaitProbe(() => styleReadout.text.Contains("ESTILO") &&
+                    styleReadout.text.Contains(StyleMeter.RankLabel(viewedPlayer.StyleRank)), "HUD de estilo del jugador local");
+            Debug.Log("[VersusProbe] Confirmed attacker and assister style replication and local HUD");
+            if (barrels.Length == 0) throw new InvalidOperationException("Falta barril en M01");
+            if (host)
+            {
+                var barrel = barrels[0];
+                if (avatars.Any(avatar => avatar.Body == null || Vector3.Distance(avatar.Body.transform.position, barrel.transform.position) <= 6f))
+                    throw new InvalidOperationException("Barril de prueba demasiado cerca de los jugadores");
+                var shooter = combatants[0];
+                var shooterRef = shooter.Object.InputAuthority;
+                int kills = match.MatchKills.TryGet(shooterRef, out var k) ? k : 0;
+                int assists = match.MatchAssists.TryGet(shooterRef, out var a) ? a : 0;
+                var meter = shooter.Body.GetComponent<StyleMeter>();
+                float before = meter.Value;
+                var shot = new DamageInfo(shooter.Vitality.StableId, shooter.Vitality.TeamId,
+                    barrel.GetComponent<HealthComponent>(), 1000, DamageType.Hitscan, barrel.transform.position, 9102, true, true, "barrel-probe");
+                var resolver = shooter.Body.GetComponent<DamageResolverHost>().Resolver;
+                if (!resolver.Apply(shot) || resolver.Apply(shot) || !barrel.Destroyed ||
+                    !Mathf.Approximately(before, meter.Value) ||
+                    (match.MatchKills.TryGet(shooterRef, out k) ? k : 0) != kills ||
+                    (match.MatchAssists.TryGet(shooterRef, out a) ? a : 0) != assists)
+                    throw new InvalidOperationException("El barril debe destruirse una vez sin puntuar estilo, bajas ni asistencias");
+            }
+            await WaitProbe(() => match.IsBarrelDestroyed(0) && barrels[0].Destroyed &&
+                barrels[0].GetComponentsInChildren<Collider>(true).All(collider => !collider.enabled) &&
+                barrels[0].GetComponentsInChildren<Renderer>(true).All(renderer => !renderer.enabled),
+                "destrucción de barril replicada y geometría oculta");
+            Debug.Log("[VersusProbe] Barrel destruction replicated without combat score");
+            try
+            {
+                await WaitProbe(() => switched.Archetype == newKind && switched.Health == MonsterDefinition.Get(newKind).Health.MaxHealth,
+                    "cambio de clase al reaparecer");
+            }
+            catch (TimeoutException error)
+            {
+                bool valid = switched != null && switched.Object != null && switched.Object.IsValid;
+                string state = valid ? $"clase={switched.Archetype}, esperada={newKind}, salud={switched.Health}, " +
+                    $"saludMax={switched.MaxHealth}, posicion={switched.Position}, reaparicion={switched.RespawnSeconds}, fase={match?.Phase}" : "avatar no válido";
+                throw new TimeoutException(error.Message + ": " + state, error);
+            }
             await VerifyLocalHud();
             await AcknowledgeProbe(host, 1, roster);
             Debug.Log("[VersusProbe] Monster selection changed on respawn");

@@ -96,12 +96,40 @@ class RankedTests(unittest.TestCase):
     def test_invalid_rules_are_rejected(self):
         source = Path(__file__).resolve().parents[1] / "rules.json"
         rules = json.loads(source.read_text())
-        for key, value in [("rating_scale", 0), ("maximum_mmr", -1), ("k_factor", True), ("initial_window", 99999)]:
+        for key, value in [("rating_scale", 0), ("maximum_mmr", -1), ("k_factor", True), ("initial_window", 99999), ("carryover_percent", 101)]:
             broken = dict(rules, **{key: value})
             path = Path(self.temp.name) / "bad.json"
             path.write_text(json.dumps(broken))
             with self.subTest(key=key), self.assertRaises(RankedError):
                 RankedService(self.database, rules_path=str(path))
+
+    def test_season_carryover_snapshots_rules_and_preserves_prior_results(self):
+        match, roster = self.assigned()
+        service = RankedService(self.database, IndependentVerifierFixture(VerifiedResult(match, roster, 0, (), True, 'season-one-evidence')))
+        service.accept_result(match, 'fixture-verified')
+        player = roster[0][0]
+        with service.connection() as db:
+            db.execute('UPDATE players SET mmr=1200,peak=1400 WHERE season=? AND player=?', ('s1', player))
+        prior_history = service.profile(Principal(player), 's1')['history']
+        service.create_season('s2', 10000, 20000, 'admin')
+        with self.assertRaises(RankedError):
+            service.enqueue(Principal(player), 's2', 'east', 2, 40, now=10001)
+        service.close_season('s1', 'admin', now=10000)
+        service.rules['carryover_percent'] = 0  # The s2 snapshot still retains 50 percent.
+        service.enqueue(Principal(player), 's2', 'east', 2, 40, now=10001)
+        service.enqueue(Principal('new-player'), 's2', 'east', 2, 40, now=10001)
+        self.assertEqual(service.profile(Principal(player), 's2')['mmr'], 1100)
+        self.assertEqual(service.profile(Principal('new-player'), 's2')['mmr'], 1000)
+        prior = service.profile(Principal(player), 's1')
+        self.assertEqual(prior['history'], prior_history)
+        self.assertEqual(prior['peak'], 1400)
+        self.assertEqual(prior['rewards'], ['season:s1:platinum'])
+        with self.assertRaises(RankedError):
+            service.create_season('retroactive', 20000 - 1, 30000, 'admin')
+        service.close_season('s2', 'admin', now=20000)
+        service.create_season('s3', 20000, 30000, 'admin')
+        service.enqueue(Principal(player), 's3', 'east', 2, 40, now=20001)
+        self.assertEqual(service.profile(Principal(player), 's3')['mmr'], 1000)
 
     def test_reused_evidence_rolls_back_and_extreme_ratings_do_not_overflow(self):
         first, roster = self.assigned()

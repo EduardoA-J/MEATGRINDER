@@ -53,6 +53,8 @@ class AttestationVerifier:
         envelope = self.store.fetch(evidence_reference)
         if not isinstance(envelope, AttestationEnvelope):
             raise RankedError("Invalid attestation envelope")
+        if not isinstance(envelope.producer_id, str) or not isinstance(envelope.key_id, str):
+            raise RankedError("Invalid attestation identity")
         key = self.trusted_keys.get((envelope.producer_id, envelope.key_id))
         if key is None or not isinstance(envelope.payload, bytes) or len(envelope.payload) > 65536 or not isinstance(envelope.mac, bytes):
             raise RankedError("Untrusted attestation producer")
@@ -70,6 +72,8 @@ class AttestationVerifier:
             raise RankedError("Invalid attestation claims")
         if not all(isinstance(payload[k], str) and 0 < len(payload[k]) <= 256 for k in ("evidence_id", "season", "rules_version", "rules_sha256")):
             raise RankedError("Invalid attestation identifiers")
+        if len(payload['rules_sha256']) != 64 or any(c not in '0123456789abcdef' for c in payload['rules_sha256']):
+            raise RankedError("Invalid rules digest")
         if type(payload['issued_at']) is not int or payload['issued_at'] > int(self.clock()) + 60 or type(payload['valid']) is not bool or (payload['winner'] is not None and (type(payload['winner']) is not int or payload['winner'] not in (0, 1))):
             raise RankedError("Invalid attestation result")
         participants = payload['participants']

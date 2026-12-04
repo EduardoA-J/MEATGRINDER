@@ -1,0 +1,79 @@
+client-1.log
+[VersusProbe] Connected client
+[VersusProbe] Lobby players: 8
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Validated balanced roster and both archetypes: 8
+[VersusProbe] Confirmed attacker and assister style replication and local HUD
+[VersusProbe] Barrel destruction replicated without combat score
+[VersusProbe] FAIL client: cambio de clase al reaparecer
+OutOfMemoryException: [Allocator] Out of Memory. All buckets are full. [Size=10332]
+Allocator exception occurrences: 142
+client-2.log
+[VersusProbe] Connected client
+[VersusProbe] Lobby players: 8
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Validated balanced roster and both archetypes: 8
+[VersusProbe] Confirmed attacker and assister style replication and local HUD
+[VersusProbe] Barrel destruction replicated without combat score
+[VersusProbe] FAIL client: cambio de clase al reaparecer
+OutOfMemoryException: [Allocator] Out of Memory. All buckets are full. [Size=10332]
+Allocator exception occurrences: 142
+client-3.log
+[VersusProbe] Connected client
+[VersusProbe] Lobby players: 8
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Validated balanced roster and both archetypes: 8
+[VersusProbe] Confirmed attacker and assister style replication and local HUD
+[VersusProbe] Barrel destruction replicated without combat score
+[VersusProbe] FAIL client: cambio de clase al reaparecer
+OutOfMemoryException: [Allocator] Out of Memory. All buckets are full. [Size=10332]
+Allocator exception occurrences: 142
+client-4.log
+[VersusProbe] Connected client
+[VersusProbe] Lobby players: 8
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Validated balanced roster and both archetypes: 8
+[VersusProbe] Confirmed attacker and assister style replication and local HUD
+[VersusProbe] Barrel destruction replicated without combat score
+[VersusProbe] FAIL client: cambio de clase al reaparecer
+OutOfMemoryException: [Allocator] Out of Memory. All buckets are full. [Size=10332]
+Allocator exception occurrences: 142
+client-5.log
+[VersusProbe] Connected client
+[VersusProbe] Lobby players: 8
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Validated balanced roster and both archetypes: 8
+[VersusProbe] Confirmed attacker and assister style replication and local HUD
+[VersusProbe] Barrel destruction replicated without combat score
+[VersusProbe] FAIL client: cambio de clase al reaparecer
+OutOfMemoryException: [Allocator] Out of Memory. All buckets are full. [Size=10332]
+Allocator exception occurrences: 142
+client-6.log
+[VersusProbe] Connected client
+[VersusProbe] Lobby players: 8
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Validated balanced roster and both archetypes: 8
+[VersusProbe] Confirmed attacker and assister style replication and local HUD
+[VersusProbe] Barrel destruction replicated without combat score
+[VersusProbe] FAIL client: cambio de clase al reaparecer
+OutOfMemoryException: [Allocator] Out of Memory. All buckets are full. [Size=10332]
+Allocator exception occurrences: 142
+client-7.log
+[VersusProbe] Connected client
+[VersusProbe] Lobby players: 8
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Validated balanced roster and both archetypes: 8
+[VersusProbe] Confirmed attacker and assister style replication and local HUD
+[VersusProbe] Barrel destruction replicated without combat score
+[VersusProbe] FAIL client: cambio de clase al reaparecer
+OutOfMemoryException: [Allocator] Out of Memory. All buckets are full. [Size=10332]
+Allocator exception occurrences: 142
+host.log
+[VersusProbe] Connected host
+[VersusProbe] Lobby players: 8
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Validated balanced roster and both archetypes: 8
+[VersusProbe] Confirmed attacker and assister style replication and local HUD
+[VersusProbe] Barrel destruction replicated without combat score
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] FAIL host: confirmaciones de los clientes para el paso 1

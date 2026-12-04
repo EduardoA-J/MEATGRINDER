@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-04 02:56:00Z" end-time="2026-12-04 02:56:00Z" duration="0,702184">
+  <test-suite type="TestSuite" id="1050" name="grinder" fullname="grinder" runstate="Runnable" testcasecount="32" result="Passed" start-time="2026-12-04 02:56:00Z" end-time="2026-12-04 02:56:00Z" duration="0.702184" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1044" name="Meatgrinder.Tests.PlayMode.dll" fullname="F:/MAPAUNI/MEATGRINDER/grinder/Library/ScriptAssemblies/Meatgrinder.Tests.PlayMode.dll" runstate="Runnable" testcasecount="32" result="Passed" start-time="2026-12-04 02:56:00Z" end-time="2026-12-04 02:56:00Z" duration="0.691839" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="18992" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1045" name="Meatgrinder" fullname="Meatgrinder" runstate="Runnable" testcasecount="32" result="Passed" start-time="2026-12-04 02:56:00Z" end-time="2026-12-04 02:56:00Z" duration="0.690740" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1046" name="Tests" fullname="Meatgrinder.Tests" runstate="Runnable" testcasecount="32" result="Passed" start-time="2026-12-04 02:56:00Z" end-time="2026-12-04 02:56:00Z" duration="0.690088" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="CombatPlayModeTests" fullname="Meatgrinder.Tests.CombatPlayModeTests" classname="Meatgrinder.Tests.CombatPlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-04 02:56:00Z" end-time="2026-12-04 02:56:00Z" duration="0.687799" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1004" name="RocketMovesAndSparesTheCoveredTarget" fullname="Meatgrinder.Tests.CombatPlayModeTests.RocketMovesAndSparesTheCoveredTarget" methodname="RocketMovesAndSparesTheCoveredTarget" classname="Meatgrinder.Tests.CombatPlayModeTests" runstate="Runnable" seed="323652612" result="Passed" start-time="2026-12-04 02:56:00Z" end-time="2026-12-04 02:56:00Z" duration="0.649382" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Combat] Shot weapon loaded 0
+]]></output>
+            </test-case>
+            <test-case id="1003" name="ShotgunDamagesTheOpenTargetAndNotTheHiddenOne" fullname="Meatgrinder.Tests.CombatPlayModeTests.ShotgunDamagesTheOpenTargetAndNotTheHiddenOne" methodname="ShotgunDamagesTheOpenTargetAndNotTheHiddenOne" classname="Meatgrinder.Tests.CombatPlayModeTests" runstate="Runnable" seed="491117318" result="Passed" start-time="2026-12-04 02:56:00Z" end-time="2026-12-04 02:56:00Z" duration="0.016651" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Combat] Shot weapon loaded 1
+]]></output>
+            </test-case>
+            <test-case id="1002" name="StyleUsesConfirmedCombatDecaysAndResetsOnDeath" fullname="Meatgrinder.Tests.CombatPlayModeTests.StyleUsesConfirmedCombatDecaysAndResetsOnDeath" methodname="StyleUsesConfirmedCombatDecaysAndResetsOnDeath" classname="Meatgrinder.Tests.CombatPlayModeTests" runstate="Runnable" seed="1902066232" result="Passed" start-time="2026-12-04 02:56:00Z" end-time="2026-12-04 02:56:00Z" duration="0.004984" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/pc/AppData/LocalLow/DefaultCompany/grinder\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

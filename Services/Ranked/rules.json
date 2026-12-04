@@ -1,6 +1,7 @@
 {
   "version": "proposal-2026-12-03",
   "initial_mmr": 1000,
+  "carryover_percent": 50,
   "k_factor": 32,
   "rating_scale": 400,
   "minimum_mmr": 0,

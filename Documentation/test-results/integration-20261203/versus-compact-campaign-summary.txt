@@ -1,0 +1,96 @@
+client-1.log
+[VersusProbe] Connected client
+[VersusProbe] Lobby players: 8
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Replicated state words per avatar: 1495
+[VersusProbe] Validated balanced roster and both archetypes: 8
+[VersusProbe] Confirmed attacker and assister style replication and local HUD
+[VersusProbe] Barrel destruction replicated without combat score
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Monster selection changed on respawn
+[VersusProbe] Campaign: four maps, role swap and route scoring confirmed
+[VersusProbe] PASS client
+client-2.log
+[VersusProbe] Connected client
+[VersusProbe] Lobby players: 8
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Replicated state words per avatar: 1495
+[VersusProbe] Validated balanced roster and both archetypes: 8
+[VersusProbe] Confirmed attacker and assister style replication and local HUD
+[VersusProbe] Barrel destruction replicated without combat score
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Monster selection changed on respawn
+[VersusProbe] Campaign: four maps, role swap and route scoring confirmed
+[VersusProbe] PASS client
+client-3.log
+[VersusProbe] Connected client
+[VersusProbe] Lobby players: 8
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Replicated state words per avatar: 1495
+[VersusProbe] Validated balanced roster and both archetypes: 8
+[VersusProbe] Confirmed attacker and assister style replication and local HUD
+[VersusProbe] Barrel destruction replicated without combat score
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Monster selection changed on respawn
+[VersusProbe] Campaign: four maps, role swap and route scoring confirmed
+[VersusProbe] PASS client
+client-4.log
+[VersusProbe] Connected client
+[VersusProbe] Lobby players: 8
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Replicated state words per avatar: 1495
+[VersusProbe] Validated balanced roster and both archetypes: 8
+[VersusProbe] Confirmed attacker and assister style replication and local HUD
+[VersusProbe] Barrel destruction replicated without combat score
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Monster selection changed on respawn
+[VersusProbe] Campaign: four maps, role swap and route scoring confirmed
+[VersusProbe] PASS client
+client-5.log
+[VersusProbe] Connected client
+[VersusProbe] Lobby players: 8
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Replicated state words per avatar: 1495
+[VersusProbe] Validated balanced roster and both archetypes: 8
+[VersusProbe] Confirmed attacker and assister style replication and local HUD
+[VersusProbe] Barrel destruction replicated without combat score
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Monster selection changed on respawn
+[VersusProbe] Campaign: four maps, role swap and route scoring confirmed
+[VersusProbe] PASS client
+client-6.log
+[VersusProbe] Connected client
+[VersusProbe] Lobby players: 8
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Replicated state words per avatar: 1495
+[VersusProbe] Validated balanced roster and both archetypes: 8
+[VersusProbe] Confirmed attacker and assister style replication and local HUD
+[VersusProbe] Barrel destruction replicated without combat score
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Monster selection changed on respawn
+[VersusProbe] Campaign: four maps, role swap and route scoring confirmed
+[VersusProbe] PASS client
+client-7.log
+[VersusProbe] Connected client
+[VersusProbe] Lobby players: 8
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Replicated state words per avatar: 1495
+[VersusProbe] Validated balanced roster and both archetypes: 8
+[VersusProbe] Confirmed attacker and assister style replication and local HUD
+[VersusProbe] Barrel destruction replicated without combat score
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Monster selection changed on respawn
+[VersusProbe] Campaign: four maps, role swap and route scoring confirmed
+[VersusProbe] PASS client
+host.log
+[VersusProbe] Connected host
+[VersusProbe] Lobby players: 8
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Replicated state words per avatar: 1495
+[VersusProbe] Validated balanced roster and both archetypes: 8
+[VersusProbe] Confirmed attacker and assister style replication and local HUD
+[VersusProbe] Barrel destruction replicated without combat score
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Monster selection changed on respawn
+[VersusProbe] Campaign: four maps, role swap and route scoring confirmed
+[VersusProbe] PASS host

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Linq;
 using Meatgrinder.Pickups;
+using Meatgrinder.Weapons;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -38,8 +39,17 @@ namespace Meatgrinder.Tests
                     Debug.Log("  sight " + human.name + " -> " + monster.name + ": " + (covered ? "covered" : "EXPOSED"));
                     Assert.IsTrue(covered, name + ": " + human.name + " can see " + monster.name);
                 }
+                var barrels = Object.FindObjectsByType<ExplosiveBarrel>(FindObjectsSortMode.None);
+                Assert.AreEqual(1, barrels.Length, name + ": expected one contest barrel");
+                var barrelHealth = barrels[0].GetComponent<Meatgrinder.Combat.HealthComponent>();
+                Assert.IsNotNull(barrelHealth);
+                Assert.Greater(barrelHealth.Max, 0f);
+                foreach (var spawn in humans.Concat(monsters))
+                    Assert.GreaterOrEqual(Vector3.Distance(spawn.position, barrels[0].transform.position), 8f, name + ": barrel near " + spawn.name);
                 var pickups = Object.FindObjectsByType<PickupController>(FindObjectsSortMode.None);
                 Assert.Greater(pickups.Length, 0, name);
+                foreach (var pickup in pickups)
+                    Assert.GreaterOrEqual(Vector3.Distance(pickup.transform.position, barrels[0].transform.position), 4f, name + ": barrel near " + pickup.name);
                 foreach (string weapon in new[] { "MachineGun", "SuperShotgun", "LightningGun" })
                 {
                     var matching = pickups.Where(p => p.name == "Supply_" + weapon).ToArray();

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-04 02:59:46Z" end-time="2026-12-04 02:59:53Z" duration="7,3743567">
+  <test-suite type="TestSuite" id="1054" name="grinder" fullname="grinder" runstate="Runnable" testcasecount="36" result="Passed" start-time="2026-12-04 02:59:46Z" end-time="2026-12-04 02:59:53Z" duration="7.374357" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1048" name="Meatgrinder.Tests.PlayMode.dll" fullname="F:/MAPAUNI/MEATGRINDER/grinder/Library/ScriptAssemblies/Meatgrinder.Tests.PlayMode.dll" runstate="Runnable" testcasecount="36" result="Passed" start-time="2026-12-04 02:59:46Z" end-time="2026-12-04 02:59:53Z" duration="7.362981" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="11644" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1049" name="Meatgrinder" fullname="Meatgrinder" runstate="Runnable" testcasecount="36" result="Passed" start-time="2026-12-04 02:59:46Z" end-time="2026-12-04 02:59:53Z" duration="7.361744" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1050" name="Tests" fullname="Meatgrinder.Tests" runstate="Runnable" testcasecount="36" result="Passed" start-time="2026-12-04 02:59:46Z" end-time="2026-12-04 02:59:53Z" duration="7.360908" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1007" name="ElevatedRoutePlayModeTests" fullname="Meatgrinder.Tests.ElevatedRoutePlayModeTests" classname="Meatgrinder.Tests.ElevatedRoutePlayModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-04 02:59:46Z" end-time="2026-12-04 02:59:53Z" duration="7.358060" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1009" name="RuinsEastTempleStairsReachTheBridge" fullname="Meatgrinder.Tests.ElevatedRoutePlayModeTests.RuinsEastTempleStairsReachTheBridge" methodname="RuinsEastTempleStairsReachTheBridge" classname="Meatgrinder.Tests.ElevatedRoutePlayModeTests" runstate="Runnable" seed="485768360" result="Passed" start-time="2026-12-04 02:59:46Z" end-time="2026-12-04 02:59:47Z" duration="1.715660" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="RuinsWestTempleStairsReachTheBridge" fullname="Meatgrinder.Tests.ElevatedRoutePlayModeTests.RuinsWestTempleStairsReachTheBridge" methodname="RuinsWestTempleStairsReachTheBridge" classname="Meatgrinder.Tests.ElevatedRoutePlayModeTests" runstate="Runnable" seed="1862107033" result="Passed" start-time="2026-12-04 02:59:47Z" end-time="2026-12-04 02:59:49Z" duration="1.287192" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="VoidCrownStairsReachTheCrown" fullname="Meatgrinder.Tests.ElevatedRoutePlayModeTests.VoidCrownStairsReachTheCrown" methodname="VoidCrownStairsReachTheCrown" classname="Meatgrinder.Tests.ElevatedRoutePlayModeTests" runstate="Runnable" seed="1000911383" result="Passed" start-time="2026-12-04 02:59:49Z" end-time="2026-12-04 02:59:50Z" duration="1.413754" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="VoidEastStairsReachTheRaisedIsland" fullname="Meatgrinder.Tests.ElevatedRoutePlayModeTests.VoidEastStairsReachTheRaisedIsland" methodname="VoidEastStairsReachTheRaisedIsland" classname="Meatgrinder.Tests.ElevatedRoutePlayModeTests" runstate="Runnable" seed="213754497" result="Passed" start-time="2026-12-04 02:59:50Z" end-time="2026-12-04 02:59:52Z" duration="1.524641" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="VoidSatelliteStairsReachTheRaisedIsland" fullname="Meatgrinder.Tests.ElevatedRoutePlayModeTests.VoidSatelliteStairsReachTheRaisedIsland" methodname="VoidSatelliteStairsReachTheRaisedIsland" classname="Meatgrinder.Tests.ElevatedRoutePlayModeTests" runstate="Runnable" seed="2055409441" result="Passed" start-time="2026-12-04 02:59:52Z" end-time="2026-12-04 02:59:53Z" duration="1.397471" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/pc/AppData/LocalLow/DefaultCompany/grinder\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

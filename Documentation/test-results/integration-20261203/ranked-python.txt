@@ -1,0 +1,26 @@
+test_cannot_reuse_evidence_or_submit_cancelled_match (test_attestation_verifier.AttestationTests.test_cannot_reuse_evidence_or_submit_cancelled_match) ... ok
+test_fails_closed_without_trusted_key_and_on_tampering (test_attestation_verifier.AttestationTests.test_fails_closed_without_trusted_key_and_on_tampering) ... ok
+test_rejects_mismatched_assignment_rules_and_invalid_claims (test_attestation_verifier.AttestationTests.test_rejects_mismatched_assignment_rules_and_invalid_claims) ... ok
+test_verified_verdict_applies_once_and_retries_are_idempotent (test_attestation_verifier.AttestationTests.test_verified_verdict_applies_once_and_retries_are_idempotent) ... ok
+test_authenticated_queue_over_real_http_with_injected_test_adapters (test_local_http.HttpTests.test_authenticated_queue_over_real_http_with_injected_test_adapters) ... ok
+test_default_is_unavailable_and_rejects_identity (test_local_http.HttpTests.test_default_is_unavailable_and_rejects_identity) ... ok
+test_refuses_non_loopback_binding (test_local_http.HttpTests.test_refuses_non_loopback_binding) ... ok
+test_case_insensitive_duplicate_and_malformed_credentials_fail_closed (test_local_identity.LocalIdentityTests.test_case_insensitive_duplicate_and_malformed_credentials_fail_closed) ... ok
+test_http_auth_is_real_but_queue_remains_closed (test_local_identity.LocalIdentityTests.test_http_auth_is_real_but_queue_remains_closed) ... ok
+test_passwords_are_salted_and_tokens_are_only_stored_as_hashes (test_local_identity.LocalIdentityTests.test_passwords_are_salted_and_tokens_are_only_stored_as_hashes) ... ok
+test_persistent_identity_login_expiry_and_revocation (test_local_identity.LocalIdentityTests.test_persistent_identity_login_expiry_and_revocation) ... ok
+test_revoke_all_and_invalid_credentials (test_local_identity.LocalIdentityTests.test_revoke_all_and_invalid_credentials) ... ok
+test_denies_unconfigured_verifier_and_does_not_change_mmr (test_ranked.RankedTests.test_denies_unconfigured_verifier_and_does_not_change_mmr) ... ok
+test_invalid_rules_are_rejected (test_ranked.RankedTests.test_invalid_rules_are_rejected) ... ok
+test_queue_constraints_and_cancellation (test_ranked.RankedTests.test_queue_constraints_and_cancellation) ... ok
+test_region_size_and_time_window (test_ranked.RankedTests.test_region_size_and_time_window) ... ok
+test_result_is_atomic_and_idempotent_under_concurrent_retries (test_ranked.RankedTests.test_result_is_atomic_and_idempotent_under_concurrent_retries) ... ok
+test_reused_evidence_rolls_back_and_extreme_ratings_do_not_overflow (test_ranked.RankedTests.test_reused_evidence_rolls_back_and_extreme_ratings_do_not_overflow) ... ok
+test_season_carryover_snapshots_rules_and_preserves_prior_results (test_ranked.RankedTests.test_season_carryover_snapshots_rules_and_preserves_prior_results) ... ok
+test_season_close_awards_once_and_requires_resolved_matches (test_ranked.RankedTests.test_season_close_awards_once_and_requires_resolved_matches) ... ok
+test_wrong_roster_conflict_and_invalid_match (test_ranked.RankedTests.test_wrong_roster_conflict_and_invalid_match) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 6.891s
+
+OK

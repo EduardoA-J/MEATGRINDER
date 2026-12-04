@@ -170,16 +170,16 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
 | F10-07 | README de instalación y controles | PARTIALLY_IMPLEMENTED | P2 | MULTIPLAYER_PLAY_GUIDE documenta acceso, región/código, cupos, preparado, modelos y controles. Distribución/instalación en equipo limpio pendiente. |
 | F10-08 | Cierre por Definition of Done | NOT_STARTED | P2 | F10-01, F10-02, F10-06 |
 | R-01 | Fórmula de MMR y reglas congeladas | PARTIALLY_IMPLEMENTED | P4 | Fórmula Elo de equipo y valores configurables propuestos en Services/Ranked; falta aprobación y balance competitivo. |
-| R-02 | Identidad y backend de resultados | PARTIALLY_IMPLEMENTED | P4 | Persistencia local transaccional, historial y contrato de identidad/verificador; faltan identidad y autoridad independiente reales y despliegue. |
-| R-03 | Matchmaking y abandonos | PARTIALLY_IMPLEMENTED | P4 | Cola y emparejamiento local 2v2/4v4 con pruebas; transporte loopback cerrado por defecto. Falta flujo Unity, asignador y servicio confiable. |
-| R-04 | Temporadas, rangos y recompensas cosméticas | PARTIALLY_IMPLEMENTED | P4 | Temporadas, rangos e identificadores de recompensas cosméticas locales; falta aprobación, inventario y despliegue. |
+| R-02 | Identidad y backend de resultados | PARTIALLY_IMPLEMENTED | P4 | Identidad local, resultados transaccionales, dictámenes HMAC y CLI local de auditoría y administración; sin verificador independiente ni servicios de producción. |
+| R-03 | Matchmaking y abandonos | PARTIALLY_IMPLEMENTED | P4 | Cola 2v2/4v4, cliente Unity y transporte loopback cerrados por defecto; faltan asignador, flujo de partida y autoridad confiable para determinar abandonos. |
+| R-04 | Temporadas, rangos y recompensas cosméticas | PARTIALLY_IMPLEMENTED | P4 | Temporadas, rangos, arrastre configurable y recompensas locales; porcentaje provisional sin aprobar, inventario y despliegue pendientes. |
 | P-01 | Menú de pausa | VALIDATED | P3 | PlayMode cubre pausa local, bloqueo de input y tiempo, foco, puntero, navegación, continuar y retorno a Boot. |
 | P-02 | Bots de desconexión | NOT_STARTED | P4 | F3-11 |
-| P-03 | Barriles explosivos | NOT_STARTED | P4 | F2-08, F5-05 |
+| P-03 | Barriles explosivos | PARTIALLY_IMPLEMENTED | P4 | Prefab/perfiles y un barril por mapa; explosión/cadena/cobertura en suite conjunta 11/11. Réplica y destrucción comprobadas en sonda 4v4; presentación visual y balance pendientes. |
 | P-04 | Desmembramiento por piezas | NOT_STARTED | P4 | F8-06, F10-04 |
 | P-05 | Ametralladora, superescopeta y rayo | PARTIALLY_IMPLEMENTED | P3 | Tres armas, munición y entradas 3–5 integradas; pickups en M01–M04 y slots de red estables. Presentación provisional y prueba de combate real/red pendientes. |
 | P-06 | Asistencias | PARTIALLY_IMPLEMENTED | P3 | Daño efectivo confirmado y conteo host replicado en marcador/resultados; ventana y umbral provisionales. Prueba EditMode 18/18 y sonda host/tres clientes con contador replicado; falta combate real y balance. |
-| P-07 | Medidor de estilo | PARTIALLY_IMPLEMENTED | P3 | Medidor provisional de daño/variedad/bajas, decaimiento y rango configurables, local y replicado; prueba PlayMode y red pendientes. |
+| P-07 | Medidor de estilo | PARTIALLY_IMPLEMENTED | P3 | Medidor provisional de daño/variedad/bajas, decaimiento y rango configurables, local y replicado; PlayMode de combate/estilo 3/3. Réplica/HUD comprobados en sonda 4v4; balance y revisión visual pendientes. |
 
 ## Fichas
 
@@ -3004,102 +3004,51 @@ Estados reconciliados con el índice el 29 nov. Los criterios y notas fechadas s
 ### R-01 Fórmula de MMR y reglas congeladas
 
 - **ID:** R-01
-- **Fase:** Posterior
-- **Epic:** E11 Ranked
-- **Nombre:** Fórmula de MMR y reglas congeladas
-- **Descripción:** Documentar el algoritmo solo cuando la demo haya terminado y David abra ranked.
-- **Objetivo:** Evitar ranked prematuro.
-- **Justificación:** GDD 12. K-10.
-- **Dependencias:** F10-08, David
-- **Archivos o sistemas:** Documentation/DECISIONS.md
-- **Skills o plugins:** No build-live-game salvo aprobación explícita de backend
-- **Responsable:** Game Director
-- **Prioridad:** P3
-- **Complejidad:** L
-- **Riesgos:** Guardar MMR en PlayerPrefs.
-- **Criterios de aceptación:**
-  - La tarea no se implementa durante la demo.
-  - Si se abre, la fórmula vive en servidor y tiene versión.
-- **Pruebas:** Revisión de diseño. Sin código en la demo.
-- **Estado:** NOT_STARTED
-- **Subtareas:**
-  - R-01a Mantenerla fuera del sprint de demo.
-  - R-01b Especificar solo con aprobación.
+- **Alcance:** REQUIRED
+- **Sistema:** Ranked
+- **Estado:** PARTIALLY_IMPLEMENTED
+- **Prioridad:** P4
+- **Descripción:** Elo de equipo implementado en el servicio local con parámetros ajustables y snapshots de reglas por temporada. Valores propuestos, PENDIENTE aprobación y balance competitivo.
+- **Archivos:** Services/Ranked/ranked.py, rules.json; Documentation/DECISIONS.md.
+- **Criterios de aceptación:** Resultado decidido por autoridad independiente; ningún cliente escribe su MMR; fórmula versionada, aplicada una vez por resultado y congelada por temporada.
+- **Pruebas:** Suite Python local incluye transacciones, reintentos concurrentes y ausencia de modificación ante dictamen rechazado. Falta validar partidas competitivas completas y servicios desplegados.
 
 ### R-02 Identidad y backend de resultados
 
 - **ID:** R-02
-- **Fase:** Posterior
-- **Epic:** E11 Ranked
-- **Nombre:** Identidad y backend de resultados
-- **Descripción:** Persistencia de jugador, historial y resultados firmados por la autoridad.
-- **Objetivo:** GDD 12.4.
-- **Justificación:** Sin backend de confianza, ranked sigue fuera.
+- **Alcance:** REQUIRED
+- **Sistema:** Ranked
+- **Estado:** PARTIALLY_IMPLEMENTED
+- **Prioridad:** P4
 - **Dependencias:** R-01
-- **Archivos o sistemas:** Servicio externo todavía no elegido
-- **Skills o plugins:** build-live-game solo si se elige UGS por escrito
-- **Responsable:** Technical Architect
-- **Prioridad:** P3
-- **Complejidad:** XL
-- **Riesgos:** Elegir UGS por inercia de una skill.
-- **Criterios de aceptación:**
-  - El backend está nombrado por David.
-  - Un cliente no puede enviarse su propio MMR.
-- **Pruebas:** Prueba de manipulación descrita en el GDD, cuando exista el servicio.
-- **Estado:** NOT_STARTED
-- **Subtareas:**
-  - R-02a Elegir backend.
-  - R-02b Rechazar escrituras de cliente.
+- **Descripción:** Identidad local persistente, sesiones revocables y resultados/historial SQLite transaccionales. Adaptador opcional autentica dictámenes y vincula asignación/reglas/roster; el predeterminado rechaza todo.
+- **Archivos:** Services/Ranked/local_identity.py, ranked.py, attestation_verifier.py.
+- **Criterios de aceptación:** Autenticación persistente integrada en Unity, verificación independiente del gameplay, transporte y operación confiables; el host del jugador nunca valida MMR definitivo.
+- **Pruebas:** Suite Python local de identidad, HTTP, manipulación y persistencia. Falta productor/verificador de gameplay real, despliegue e integración completa de cuentas en el juego.
 
 ### R-03 Matchmaking y abandonos
 
 - **ID:** R-03
-- **Fase:** Posterior
-- **Epic:** E11 Ranked
-- **Nombre:** Matchmaking y abandonos
-- **Descripción:** Cola por MMR, límite de latencia y partidas inválidas por abandono.
-- **Objetivo:** GDD 12.4.
-- **Justificación:** La demo usa sala privada.
+- **Alcance:** REQUIRED
+- **Sistema:** Ranked
+- **Estado:** PARTIALLY_IMPLEMENTED
+- **Prioridad:** P4
 - **Dependencias:** R-02
-- **Archivos o sistemas:** Servicio de cola
-- **Skills o plugins:** No setup-multiplayer-services mientras la red de juego sea Fusion, salvo una decisión nueva
-- **Responsable:** Multiplayer Engineer
-- **Prioridad:** P3
-- **Complejidad:** XL
-- **Riesgos:** Mezclar el matchmaking de UGS con una sesión Fusion sin diseño.
-- **Criterios de aceptación:**
-  - La cola no entra en el botón Play de la demo.
-  - Un abandono marca la partida según la regla que se escriba entonces.
-- **Pruebas:** Fuera de la demo.
-- **Estado:** NOT_STARTED
-- **Subtareas:**
-  - R-03a Dejar Quick Match desactivado.
-  - R-03b Especificar la cola en su fase.
+- **Descripción:** Cola y asignación locales 2v2/4v4 por región, latencia declarada y ventana MMR; clientes Unity optativos de consulta/entrada/cancelación. Penalización propuesta configurable y decisión de abandono delegada al verificador.
+- **Criterios de aceptación:** Identidad verificada, latencia medida, asignador confiable, reconexión/abandono y errores integrados; cola cerrada mientras falten garantías.
+- **Pruebas:** Suite Python local y EditMode de clientes. Faltan sesión Fusion desde asignación y flujo competitivo completo con autoridad independiente; no se habilita admisión.
 
 ### R-04 Temporadas, rangos y recompensas cosméticas
 
 - **ID:** R-04
-- **Fase:** Posterior
-- **Epic:** E11 Ranked
-- **Nombre:** Temporadas, rangos y recompensas cosméticas
-- **Descripción:** Bronce a Infernal, reinicio parcial y recompensas sin ventaja de combate.
-- **Objetivo:** GDD 12.1 y 12.3.
-- **Justificación:** Pay-to-win está fuera.
+- **Alcance:** REQUIRED
+- **Sistema:** Ranked
+- **Estado:** PARTIALLY_IMPLEMENTED
+- **Prioridad:** P4
 - **Dependencias:** R-02
-- **Archivos o sistemas:** Datos de temporada
-- **Skills o plugins:** Ninguna
-- **Responsable:** Game Director
-- **Prioridad:** P3
-- **Complejidad:** L
-- **Riesgos:** Una recompensa que suba el daño.
-- **Criterios de aceptación:**
-  - Las recompensas no modifican WeaponDefinition ni MonsterDefinition.
-  - La temporada tiene duración configurable.
-- **Pruebas:** Revisión de datos. Sin implementación en la demo.
-- **Estado:** NOT_STARTED
-- **Subtareas:**
-  - R-04a Tabla de rangos ya escrita en el GDD.
-  - R-04b Prohibir ventaja de combate.
+- **Descripción:** Temporadas, clasificación por umbrales ajustables, pico de rango y derechos cosméticos persistentes sin ventaja de combate. Los valores propuestos y el arrastre entre temporadas requieren aprobación.
+- **Criterios de aceptación:** Rangos Bronce a Infernal, reinicio parcial según GDD 12.1/12.3, cierre idempotente, recompensas cosméticas integradas con inventario y ningún cambio a daño/perfiles.
+- **Pruebas:** Cierre/recompensas locales; falta inventario cosmético, operación de temporadas y validación integrada.
 
 ### P-01 Menú de pausa
 
@@ -3132,24 +3081,24 @@ Estados reconciliados con el índice el 29 nov. Los criterios y notas fechadas s
 - **Fase:** Propuesta
 - **Epic:** E12 Propuestas
 - **Nombre:** Bots de desconexión
-- **Descripción:** El GDD cita bots como alternativa y elige no implementarlos en la demo.
-- **Objetivo:** Mantener la regla simple de T-12.
+- **Descripción:** Sustitución de jugadores desconectados por bots; REQUIRED según la adenda de alcance.
+- **Objetivo:** Mantener la partida y el puesto durante una desconexión, con autoridad host y reglas explícitas.
 - **Justificación:** GDD 11.4.
 - **Dependencias:** F10-08
-- **Archivos o sistemas:** Ninguno en la demo
+- **Archivos o sistemas:** VersusSession, entrada autoritativa y navegación
 - **Skills o plugins:** Ninguna
 - **Responsable:** Game Director
 - **Prioridad:** P3
 - **Complejidad:** L
 - **Riesgos:** Un bot que juega mejor que una persona y altera el resultado.
 - **Criterios de aceptación:**
-  - La demo no contiene bots.
-  - Cualquier bot futuro no suma puntuación sin una regla nueva.
-- **Pruebas:** Inspección de que no hay agente automático.
+  - Un cliente desconectado puede ser sustituido por un bot autoritativo sin duplicar el puesto.
+  - Reconexión, puntuación y abandono deben respetar reglas configurables pendientes de aprobación.
+- **Pruebas:** Desconexión y reconexión con host/clientes reales; navegación y ausencia de estado duplicado.
 - **Estado:** NOT_STARTED
 - **Subtareas:**
-  - P-02a Confirmar ausencia.
-  - P-02b Dejar la tarea fuera del MVP.
+  - P-02a Implementar sustitución autoritativa y navegación.
+  - P-02b Integrar recuperación de puesto y validar puntuación/abandono.
 
 ### P-03 Barriles explosivos
 
@@ -3157,8 +3106,8 @@ Estados reconciliados con el índice el 29 nov. Los criterios y notas fechadas s
 - **Fase:** Propuesta
 - **Epic:** E12 Propuestas
 - **Nombre:** Barriles explosivos
-- **Descripción:** Daño de área de entorno, marcado como futuro en la sección 5.2.
-- **Objetivo:** No meterlos en M01 por ambientación.
+- **Descripción:** Daño de área de entorno, REQUIRED por la adenda; integración parcial en desarrollo.
+- **Objetivo:** Crear oportunidades tácticas intencionales sin amenazar los puntos de aparición.
 - **Justificación:** GDD 5.2.
 - **Dependencias:** F10-08
 - **Archivos o sistemas:** Ninguno
@@ -3168,13 +3117,13 @@ Estados reconciliados con el índice el 29 nov. Los criterios y notas fechadas s
 - **Complejidad:** M
 - **Riesgos:** Un barril que empuja al jugador sin regla de desplazamiento.
 - **Criterios de aceptación:**
-  - No hay barriles en la demo.
-  - Si se aprueban, el daño pasa por DamageResolver.
-- **Pruebas:** No se prueba en la demo.
-- **Estado:** NOT_STARTED
+  - Barriles colocados de forma intencional en los mapas y replicados por la autoridad.
+  - Todo daño pasa una sola vez por DamageResolver y respeta cobertura y atribución.
+- **Pruebas:** Explosión, cadena, cobertura, duplicados y réplica host/clientes.
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
-  - P-03a Mantenerlos fuera.
-  - P-03b Reusar el resolver si algún día entran.
+  - P-03a Integrar perfil, prefab y colocación en los mapas.
+  - P-03b Validar resolver único, cadenas y réplica.
 
 ### P-04 Desmembramiento por piezas
 
@@ -3183,7 +3132,7 @@ Estados reconciliados con el índice el 29 nov. Los criterios y notas fechadas s
 - **Epic:** E12 Propuestas
 - **Nombre:** Desmembramiento por piezas
 - **Descripción:** Expansión de gore, no simulación anatómica.
-- **Objetivo:** Reservar el coste.
+- **Objetivo:** Presentar desmembramiento con presupuesto acotado y opciones de accesibilidad.
 - **Justificación:** GDD 9.1.
 - **Dependencias:** F8-06, F10-04
 - **Archivos o sistemas:** VFX
@@ -3193,13 +3142,13 @@ Estados reconciliados con el índice el 29 nov. Los criterios y notas fechadas s
 - **Complejidad:** L
 - **Riesgos:** K-09.
 - **Criterios de aceptación:**
-  - La demo usa muerte animada o ragdoll simple, no piezas.
-  - Si se aprueba, tiene pool y no decide el daño.
-- **Pruebas:** No forma parte de F10-01.
+  - Las muertes previstas presentan piezas visuales sin alterar el resultado autoritativo.
+  - Pool y límite configurable; las piezas no deciden daño ni bloquean navegación.
+- **Pruebas:** Muerte local y replicada, accesibilidad, reutilización del pool y presupuesto.
 - **Estado:** NOT_STARTED
 - **Subtareas:**
-  - P-04a Fuera de la demo.
-  - P-04b Presupuesto propio si se reabre.
+  - P-04a Implementar piezas y presentación basada en muerte confirmada.
+  - P-04b Integrar límites, accesibilidad y pruebas de rendimiento.
 
 ### P-05 Ametralladora, superescopeta y rayo
 
@@ -3207,8 +3156,8 @@ Estados reconciliados con el índice el 29 nov. Los criterios y notas fechadas s
 - **Fase:** Propuesta
 - **Epic:** E12 Propuestas
 - **Nombre:** Ametralladora, superescopeta y rayo
-- **Descripción:** Arsenal futuro de la sección 6.
-- **Objetivo:** No adelantar armas.
+- **Descripción:** Arsenal ampliado REQUIRED de la sección 6.
+- **Objetivo:** Integrar las cinco armas en combate, recursos, presentación y red.
 - **Justificación:** T-07.
 - **Dependencias:** F10-08
 - **Archivos o sistemas:** WeaponDefinition
@@ -3216,15 +3165,15 @@ Estados reconciliados con el índice el 29 nov. Los criterios y notas fechadas s
 - **Responsable:** Game Director
 - **Prioridad:** P3
 - **Complejidad:** L
-- **Riesgos:** Una tercera arma que rompe el tiempo de la demo.
+- **Riesgos:** Letalidad excesiva, recursos desbalanceados o identidad de arma inconsistente en red.
 - **Criterios de aceptación:**
-  - La demo solo equipa escopeta y lanzacohetes.
-  - Un arma futura sería otro WeaponDefinition, sin otra clase de daño.
+  - Las cinco armas pueden recogerse y dispararse con slots estables locales y replicados.
+  - Definiciones ajustables, un solo resolver de daño y presentación propia de cada arma.
 - **Pruebas:** Inspección del catálogo de armas.
-- **Estado:** NOT_STARTED
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
-  - P-05a Catálogo de demo con dos armas.
-  - P-05b Nuevas fichas solo tras la demo.
+  - P-05a Integrar catálogo ampliado e input/pickups.
+  - P-05b Validar disparos reales, presentación, recursos y balance en host/clientes.
 
 ### P-06 Asistencias
 
@@ -3233,7 +3182,7 @@ Estados reconciliados con el índice el 29 nov. Los criterios y notas fechadas s
 - **Epic:** E12 Propuestas
 - **Nombre:** Asistencias
 - **Descripción:** El GDD las deja para una iteración posterior.
-- **Objetivo:** No complicar el feed.
+- **Objetivo:** Acreditar contribuciones confirmadas en marcador y resultados sin doble conteo.
 - **Justificación:** GDD 5.3 y 11.2.
 - **Dependencias:** F7-07
 - **Archivos o sistemas:** Scoreboard
@@ -3243,13 +3192,13 @@ Estados reconciliados con el índice el 29 nov. Los criterios y notas fechadas s
 - **Complejidad:** M
 - **Riesgos:** Doble conteo de una ayuda y una baja.
 - **Criterios de aceptación:**
-  - El feed de la demo no muestra asistencias.
-  - Si se añaden, no sustituyen a la baja.
+  - El marcador y los resultados acreditan contribuciones confirmadas.
+  - Una asistencia no sustituye a la baja y se acredita una sola vez.
 - **Pruebas:** Revisión del feed.
-- **Estado:** NOT_STARTED
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
-  - P-06a Fuera del feed inicial.
-  - P-06b Regla propia si se aprueba.
+  - P-06a Acreditar asistencia mediante daño efectivo confirmado y un único conteo por muerte.
+  - P-06b Mantener ventana y umbral configurables y pendientes de balance/aprobación.
 
 ### P-07 Medidor de estilo
 
@@ -3272,7 +3221,7 @@ Estados reconciliados con el índice el 29 nov. Los criterios y notas fechadas s
   - El medidor existe en el HUD de producto cuando la tarea se cierre.
   - No modifica el daño base ni la autoridad.
 - **Pruebas:** Revisión del HUD + partida de prueba.
-- **Estado:** NOT_STARTED
+- **Estado:** PARTIALLY_IMPLEMENTED
 - **Subtareas:**
   - P-07a Definir reglas de estilo sin tocar daño.
   - P-07b Integrar HUD y validar.
@@ -3390,4 +3339,3 @@ El índice es la fuente de estado. Las fichas históricas anteriores pueden cons
 - **Dependencias:** F6-01, F6-05
 - **Criterios de aceptación:** Aplica +100 hasta cap 200, espera 5 s y decae 5 HP/s hasta 100; no doble recogida.
 - **Pruebas:** EditMode + escena con pickup.
-

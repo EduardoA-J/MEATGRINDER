@@ -1,5 +1,11 @@
 # Auditoría de implementación de MEATGRINDER
 
+**Corrección 4v4 del 3 de diciembre:** se redujo el estado redundante de avatares sin cambiar Fusion; build sin errores y sonda host/siete clientes por M01–M04 pasó tras un fallo previo de asignación de snapshots. Barriles y estilo tienen evidencia de réplica/HUD; no se acredita revisión visual, balance humano ni rendimiento. Ver PROGRESS y resultados sanitizados.
+
+**Adenda de temporadas Ranked:** el servicio local ahora admite arrastre de MMR configurable con snapshot por temporada; 50 % es una propuesta pendiente de aprobación. La suite Python pasó 21/21, incluida la preservación del historial y máximo previos. R-04 sigue parcial; Ranked no está desplegado ni habilitado.
+
+**Adenda Ranked local, 3 de diciembre:** identidad persistente de desarrollo y recepción opcional de dictámenes autenticados añadidas; 20 pruebas Python pasan. El HMAC no acredita el gameplay ni sustituye a una autoridad independiente. Faltan integración de identidad en Unity, proveedor e infraestructura de producción, adjudicador y verificación independientes; la admisión sigue cerrada. R-02 y R-03 permanecen parciales. [Detalle](PROGRESS.md).
+
 **Actualización parcial del 3 de diciembre:** armas ampliadas, valores de combate provisionales, selección de spawn con cobertura, mejoras puntuales de mapas y núcleo Ranked local. Las pruebas y límites de esta pasada están en PROGRESS. Ranked no está operativo ni desplegado. El rediseño completo de mapas y las pruebas humanas y de red siguen pendientes. Los conteos de la tabla inferior son históricos del 29 de noviembre; consultar el índice del checklist para el estado actual.
 
 **Reconciliación y trabajo posterior a e7d3ae1 (29 nov):** AGENTS, índice/fichas y contexto ya reflejan Versus real. Se robustecen conexión/salida/carga con guardas de generación y se integra ambientación aditiva URP en las cuatro escenas. No se ejecutan nuevas partidas ni se añaden validaciones. Detalle: INDUSTRIAL_ATMOSPHERE y PROGRESS. Recuperación de puesto y migración siguen pendientes.

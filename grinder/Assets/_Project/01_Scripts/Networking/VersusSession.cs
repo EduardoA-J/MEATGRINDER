@@ -302,7 +302,7 @@ namespace Meatgrinder.Networking
         {
             if (runner == null || !runner.IsServer || busy) return;
             assistTracker.Clear();
-            for (int i = 0; i < match.DestroyedBarrels.Length; i++) match.DestroyedBarrels.Set(i, false);
+            match.DestroyedBarrelBits = 0;
             var roundRunner = runner;
             int generation = connectionGeneration;
             void EnsureCurrentSession()
@@ -400,7 +400,7 @@ namespace Meatgrinder.Networking
             foreach (var item in pickups) RegisterWeapon(item.Definition != null ? item.Definition.Weapon : null);
             gates = roots.SelectMany(root => root.GetComponentsInChildren<KeyGate>(true)).ToArray();
             routeKeys = roots.SelectMany(root => root.GetComponentsInChildren<RouteKey>(true)).ToArray();
-            if (pickups.Length > match.Pickups.Length || gates.Length > match.Gates.Length || routeKeys.Length > match.Keys.Length || barrels.Length > match.DestroyedBarrels.Length)
+            if (pickups.Length > match.Pickups.Length || gates.Length > match.Gates.Length || routeKeys.Length > match.Keys.Length || barrels.Length > 64)
                 throw new InvalidOperationException("El mapa excede la capacidad de réplica de ítems o puertas.");
             foreach (var item in pickups)
             {
@@ -457,10 +457,10 @@ namespace Meatgrinder.Networking
 
         void SyncEnvironment()
         {
-            for (int i = 0; i < barrels.Length && i < match.DestroyedBarrels.Length; i++)
+            for (int i = 0; i < barrels.Length && i < 64; i++)
             {
-                if (runner.IsServer) match.DestroyedBarrels.Set(i, barrels[i].Destroyed);
-                else if (match.DestroyedBarrels[i]) barrels[i].ShowDestroyedReplica();
+                if (runner.IsServer) match.SetBarrelDestroyed(i, barrels[i].Destroyed);
+                else if (match.IsBarrelDestroyed(i)) barrels[i].ShowDestroyedReplica();
             }
             for (int i = 0; i < routeKeys.Length && i < match.Keys.Length; i++)
             {
@@ -750,7 +750,6 @@ namespace Meatgrinder.Networking
 
         void EndMatch(int forfeitWinner = 0)
         {
-            match.FinalScoreboard = BuildScoreboard();
             match.ForfeitWinner = forfeitWinner;
             match.Phase = VersusPhase.Results;
             match.Deadline = TickTimer.None;
@@ -766,7 +765,6 @@ namespace Meatgrinder.Networking
             match.MatchKills.Clear();
             match.MatchDeaths.Clear();
             match.MatchAssists.Clear();
-            match.FinalScoreboard = "";
             match.KillFeed = "";
             foreach (var assignment in match.TeamByPlayer)
             {

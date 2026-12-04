@@ -86,7 +86,7 @@ class RankedService:
 
     @staticmethod
     def _validate_rules(rules):
-        fields = {"version", "initial_mmr", "k_factor", "rating_scale", "minimum_mmr", "maximum_mmr", "initial_window", "window_per_minute", "maximum_window", "maximum_latency_ms", "abandon_penalty", "reconnect_grace_seconds", "ranks"}
+        fields = {"version", "initial_mmr", "carryover_percent", "k_factor", "rating_scale", "minimum_mmr", "maximum_mmr", "initial_window", "window_per_minute", "maximum_window", "maximum_latency_ms", "abandon_penalty", "reconnect_grace_seconds", "ranks"}
         if not isinstance(rules, dict) or set(rules) != fields or not isinstance(rules['version'], str) or not rules['version']:
             raise RankedError("Invalid rules fields")
         numbers = fields - {"version", "ranks"}
@@ -94,7 +94,7 @@ class RankedService:
             raise RankedError("Invalid rules values")
         if not (rules['minimum_mmr'] <= rules['initial_mmr'] <= rules['maximum_mmr'] and
                 rules['minimum_mmr'] < rules['maximum_mmr'] and rules['rating_scale'] > 0 and
-                rules['k_factor'] > 0 and rules['initial_window'] <= rules['maximum_window']):
+                rules['k_factor'] > 0 and rules['initial_window'] <= rules['maximum_window'] and rules['carryover_percent'] <= 100):
             raise RankedError("Inconsistent rules")
         ranks = rules['ranks']
         if not isinstance(ranks, list) or not ranks:
@@ -131,8 +131,9 @@ class RankedService:
         with self.connection() as db:
             db.execute("BEGIN IMMEDIATE")
             try:
-                if db.execute("SELECT 1 FROM seasons WHERE starts < ? AND ends > ?", (ends, starts)).fetchone():
-                    raise RankedError("Overlapping season")
+                latest = db.execute("SELECT MAX(ends) AS ends FROM seasons").fetchone()['ends']
+                if latest is not None and starts < latest:
+                    raise RankedError("Seasons must be chronological and non-overlapping")
                 db.execute("INSERT INTO seasons VALUES(?,?,?,?,?)", (season, starts, ends, self.rules['version'], rules))
                 self._audit(db, "season_created", actor, {"season": season})
                 db.commit()
@@ -152,11 +153,19 @@ class RankedService:
                 if not row:
                     raise RankedError("Season is not active")
                 rules = json.loads(row['rules_json'])
+                previous = db.execute("SELECT id FROM seasons WHERE ends<=? AND id<>? ORDER BY ends DESC LIMIT 1", (row['starts'], season)).fetchone()
+                if previous and not db.execute("SELECT 1 FROM season_closures WHERE season=?", (previous['id'],)).fetchone():
+                    raise RankedError("Previous season has not closed")
                 if latency_ms > rules['maximum_latency_ms']:
                     raise RankedError("Latency exceeds region limit")
                 if db.execute("SELECT 1 FROM roster r JOIN matches m ON m.id=r.match_id WHERE r.player=? AND m.status='assigned'", (principal.subject,)).fetchone():
                     raise RankedError("Player already has an assigned match")
-                db.execute("INSERT OR IGNORE INTO players VALUES(?,?,?,?)", (season, principal.subject, rules['initial_mmr'], rules['initial_mmr']))
+                previous_player = db.execute("SELECT mmr FROM players WHERE season=? AND player=?", (previous['id'], principal.subject)).fetchone() if previous else None
+                initial = rules['initial_mmr']
+                if previous_player:
+                    initial += round((previous_player['mmr'] - initial) * rules['carryover_percent'] / 100)
+                initial = min(rules['maximum_mmr'], max(rules['minimum_mmr'], initial))
+                db.execute("INSERT OR IGNORE INTO players VALUES(?,?,?,?)", (season, principal.subject, initial, initial))
                 try:
                     db.execute("INSERT INTO queue VALUES(?,?,?,?,?,?)", (season, principal.subject, region, size, latency_ms, now))
                 except sqlite3.IntegrityError as error:

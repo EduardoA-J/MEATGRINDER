@@ -41,8 +41,8 @@ namespace Meatgrinder.Presentation
             }
         }
         void Start() => session = FindFirstObjectByType<LocalGameSession>();
-        void OnEnable() { if (spawner != null) spawner.Spawned += Spawned; if (feedback != null) feedback.PresentedAt += Impact; }
-        void OnDisable() { if (spawner != null) spawner.Spawned -= Spawned; if (feedback != null) feedback.PresentedAt -= Impact; }
+        void OnEnable() { ExplosiveBarrel.PresentationRequested += Explosion; if (spawner != null) spawner.Spawned += Spawned; if (feedback != null) feedback.PresentedAt += Impact; }
+        void OnDisable() { ExplosiveBarrel.PresentationRequested -= Explosion; if (spawner != null) spawner.Spawned -= Spawned; if (feedback != null) feedback.PresentedAt -= Impact; }
         void Spawned(RocketProjectile projectile) => projectile.Exploded += Explosion;
         void Explosion(Vector3 point)
         {

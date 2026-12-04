@@ -32,11 +32,17 @@ namespace Meatgrinder.Networking
         [Networked] public int ScoreA { get; set; }
         [Networked] public int ScoreB { get; set; }
         [Networked] public int ForfeitWinner { get; set; }
-        [Networked, Capacity(1024)] public string FinalScoreboard { get; set; }
         [Networked, Capacity(512)] public string KillFeed { get; set; }
         [Networked] public TickTimer Deadline { get; set; }
         [Networked, Capacity(128)] public NetworkArray<NetworkBool> Pickups => default;
-        [Networked, Capacity(64)] public NetworkArray<NetworkBool> DestroyedBarrels => default;
+        [Networked] public ulong DestroyedBarrelBits { get; set; }
+        public bool IsBarrelDestroyed(int index) => index >= 0 && index < 64 && (DestroyedBarrelBits & (1UL << index)) != 0;
+        public void SetBarrelDestroyed(int index, bool destroyed)
+        {
+            if (index < 0 || index >= 64) return;
+            ulong bit = 1UL << index;
+            DestroyedBarrelBits = destroyed ? DestroyedBarrelBits | bit : DestroyedBarrelBits & ~bit;
+        }
         [Networked, Capacity(32)] public NetworkArray<NetworkBool> Gates => default;
         [Networked, Capacity(32)] public NetworkArray<NetworkBool> Keys => default;
         [Networked] public int Team { get; set; }

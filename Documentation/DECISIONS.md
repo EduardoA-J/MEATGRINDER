@@ -2,7 +2,9 @@
 
 ## Iteración de combate y propuesta Ranked — 3 de diciembre de 2026
 
-El usuario solicita reducir la letalidad sin perder velocidad y avanzar Ranked en paralelo. Se prueban valores configurables provisionales: escopeta 8 × 5, explosión máxima del cohete 55, melee de demonio ligero 18 y pesado 36. La salud y armadura aprobadas no cambian. Estos valores requieren playtest y no son balance definitivo. Las armas nuevas y reglas de Ranked usan valores propuestos pendientes de aprobación. El jugador host no constituye autoridad confiable para resultados Ranked; el servicio se mantiene cerrado sin identidad y verificador independientes. Ver [reglas locales](../Services/Ranked/README.md).
+El usuario solicita reducir la letalidad sin perder velocidad y avanzar Ranked en paralelo. Se prueban valores configurables provisionales: escopeta 8 × 5, explosión máxima del cohete 55, melee de demonio ligero 18 y pesado 36. La salud y armadura aprobadas no cambian. Estos valores requieren playtest y no son balance definitivo. Las armas nuevas y reglas de Ranked usan valores propuestos pendientes de aprobación. El arrastre entre temporadas propone conservar un 50 % de la diferencia respecto al MMR inicial, configurable en el snapshot; no es un valor numérico fijado por el GDD. El jugador host no constituye autoridad confiable para resultados Ranked; el servicio se mantiene cerrado sin identidad y verificador independientes. Ver [reglas locales](../Services/Ranked/README.md).
+
+Propuesta de barriles PENDIENTE: 30 de vida, explosión máxima 45, radio 3 m y daño periférico al 20 %, sin impulso; perfiles `BarrelHealth`/`BarrelBlast`. Colocación inicial: al menos 8 m de spawns y 4 m de pickups. Hace falta balance humano y aprobación; no son cifras definitivas del GDD.
 
 ## Menú principal — ajuste posterior a 707ff34
 

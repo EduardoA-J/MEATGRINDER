@@ -34,6 +34,22 @@ namespace Meatgrinder.Tests
                 p => p.x >= 34.5f && p.y >= 10f, "M04 east island stairs");
         }
 
+        [UnityTest]
+        public IEnumerator VoidSatelliteStairsReachTheRaisedIsland()
+        {
+            yield return Load("M04_TheLongestVoid");
+            yield return Walk(new Vector3(15f, 6.05f, 36f), Quaternion.Euler(0f, 90f, 0f),
+                p => p.x >= 22.5f && p.y >= 10f, "M04 satellite stairs");
+        }
+
+        [UnityTest]
+        public IEnumerator VoidCrownStairsReachTheCrown()
+        {
+            yield return Load("M04_TheLongestVoid");
+            yield return Walk(new Vector3(-1.3f, 6.05f, 31f), Quaternion.identity,
+                p => p.z >= 38.5f && p.y >= 10.3f, "M04 crown stairs");
+        }
+
         static IEnumerator Load(string sceneName)
         {
             AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);

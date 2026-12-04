@@ -14,6 +14,63 @@ namespace Meatgrinder.Tests
         readonly List<Object> trash = new List<Object>();
 
         [UnityTest]
+        public IEnumerator BarrelExplosionIsAuthoritativeBlockedByWallsAndAppliedOnce()
+        {
+            var barrel = CreateBarrel(new Vector3(900f, 400f, 0f));
+            var target = CreateHealth(new Vector3(901.6f, 400f, 0f), 100f, 920, 2);
+            var covered = CreateHealth(new Vector3(900f, 400f, -2f), 100f, 921, 2);
+            Box(new Vector3(900f, 400.5f, -1f), new Vector3(2f, 3f, .25f));
+            yield return null;
+            Physics.SyncTransforms();
+            var health = barrel.GetComponent<HealthComponent>();
+            var resolver = new DamageResolver();
+            int explosions = 0;
+            barrel.Exploded += () => explosions++;
+            var untrusted = new DamageInfo(100, 1, health, 100f, DamageType.Hitscan, Vector3.zero, 1, false, true, "shotgun");
+            Assert.IsFalse(resolver.Apply(untrusted));
+            Assert.IsFalse(barrel.Destroyed);
+            var shot = new DamageInfo(100, 1, health, 100f, DamageType.Hitscan, Vector3.zero, 2, true, true, "shotgun");
+            Assert.IsTrue(resolver.Apply(shot));
+            Assert.IsTrue(barrel.Destroyed);
+            Assert.Less(target.Current, 100f);
+            Assert.AreEqual(100f, covered.Current, .001f);
+            float remaining = target.Current;
+            Assert.IsFalse(resolver.Apply(shot));
+            Assert.AreEqual(remaining, target.Current, .001f);
+            Assert.AreEqual(1, explosions);
+        }
+
+        [UnityTest]
+        public IEnumerator BarrelChainExplodesEachBarrelOnce()
+        {
+            var first = CreateBarrel(new Vector3(920f, 400f, 0f));
+            var second = CreateBarrel(new Vector3(921.1f, 400f, 0f));
+            yield return null;
+            Physics.SyncTransforms();
+            int explosions = 0;
+            first.Exploded += () => explosions++;
+            second.Exploded += () => explosions++;
+            var resolver = new DamageResolver();
+            Assert.IsTrue(resolver.Apply(new DamageInfo(100, 1, first.GetComponent<HealthComponent>(), 100f,
+                DamageType.Hitscan, Vector3.zero, 5, true, true, "shotgun")));
+            Assert.IsTrue(first.Destroyed);
+            Assert.IsTrue(second.Destroyed);
+            Assert.AreEqual(2, explosions);
+        }
+
+        ExplosiveBarrel CreateBarrel(Vector3 position)
+        {
+            var root = new GameObject("Test barrel");
+            trash.Add(root);
+            root.transform.position = position;
+            var body = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            body.transform.SetParent(root.transform, false);
+            body.transform.localPosition = Vector3.up * .5f;
+            body.transform.localScale = new Vector3(.7f, .5f, .7f);
+            return root.AddComponent<ExplosiveBarrel>();
+        }
+
+        [UnityTest]
         public IEnumerator StyleUsesConfirmedCombatDecaysAndResetsOnDeath()
         {
             var attacker = CreateHealth(new Vector3(700f, 296f, 0f), 100f, 71, 1);

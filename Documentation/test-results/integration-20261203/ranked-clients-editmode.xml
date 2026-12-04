@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-04 02:56:33Z" end-time="2026-12-04 02:56:33Z" duration="0,0666984">
+  <test-suite type="TestSuite" id="1000" name="grinder" fullname="grinder" runstate="Runnable" testcasecount="50" result="Passed" start-time="2026-12-04 02:56:33Z" end-time="2026-12-04 02:56:33Z" duration="0.066698" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1059" name="Meatgrinder.Tests.EditMode.dll" fullname="F:/MAPAUNI/MEATGRINDER/grinder/Library/ScriptAssemblies/Meatgrinder.Tests.EditMode.dll" runstate="Runnable" testcasecount="50" result="Passed" start-time="2026-12-04 02:56:33Z" end-time="2026-12-04 02:56:33Z" duration="0.057519" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="3056" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1060" name="Meatgrinder" fullname="Meatgrinder" runstate="Runnable" testcasecount="50" result="Passed" start-time="2026-12-04 02:56:33Z" end-time="2026-12-04 02:56:33Z" duration="0.055963" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1061" name="Tests" fullname="Meatgrinder.Tests" runstate="Runnable" testcasecount="50" result="Passed" start-time="2026-12-04 02:56:33Z" end-time="2026-12-04 02:56:33Z" duration="0.054697" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1055" name="RankedAvailabilityTests" fullname="Meatgrinder.Tests.RankedAvailabilityTests" classname="Meatgrinder.Tests.RankedAvailabilityTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-04 02:56:33Z" end-time="2026-12-04 02:56:33Z" duration="0.049346" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1056" name="RankedRemainsUnavailableUntilRealIntegration" fullname="Meatgrinder.Tests.RankedAvailabilityTests.RankedRemainsUnavailableUntilRealIntegration" methodname="RankedRemainsUnavailableUntilRealIntegration" classname="Meatgrinder.Tests.RankedAvailabilityTests" runstate="Runnable" seed="1693414700" result="Passed" start-time="2026-12-04 02:56:33Z" end-time="2026-12-04 02:56:33Z" duration="0.033588" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1057" name="RankedQueueClientTests" fullname="Meatgrinder.Tests.RankedQueueClientTests" classname="Meatgrinder.Tests.RankedQueueClientTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-04 02:56:33Z" end-time="2026-12-04 02:56:33Z" duration="0.003053" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1058" name="AdmissionIsClosedAndIdentityIsRequired" fullname="Meatgrinder.Tests.RankedQueueClientTests.AdmissionIsClosedAndIdentityIsRequired" methodname="AdmissionIsClosedAndIdentityIsRequired" classname="Meatgrinder.Tests.RankedQueueClientTests" runstate="Runnable" seed="525476597" result="Passed" start-time="2026-12-04 02:56:33Z" end-time="2026-12-04 02:56:33Z" duration="0.002000" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/pc/AppData/LocalLow/DefaultCompany/grinder\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -11,6 +11,7 @@ namespace Meatgrinder.Weapons
         static ulong nextExplosion = 1;
         public bool Destroyed { get; private set; }
         public event System.Action Exploded;
+        public static event System.Action<Vector3> PresentationRequested;
 
         void Awake()
         {
@@ -57,6 +58,7 @@ namespace Meatgrinder.Weapons
             Destroyed = true;
             foreach (var item in GetComponentsInChildren<Renderer>()) item.enabled = false;
             foreach (var item in GetComponentsInChildren<Collider>()) item.enabled = false;
+            PresentationRequested?.Invoke(transform.position + Vector3.up * .5f);
         }
     }
 }
