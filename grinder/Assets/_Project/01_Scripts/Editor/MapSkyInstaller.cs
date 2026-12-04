@@ -47,6 +47,7 @@ namespace Meatgrinder.Editor
                 material.shader = shader;
                 material.SetTexture("_MainTex", texture);
                 material.SetFloat("_Exposure", 1f);
+                material.SetFloat("_FlipVertical", Maps[i] == 2 ? 1f : 0f);
                 material.SetFloat("_Rotation", Orientations[i]);
                 material.SetFloat("_RotationSpeed", 1000f);
                 material.SetFloat("_Distortion", .003f);
@@ -73,28 +74,30 @@ namespace Meatgrinder.Editor
         static ParticleSystem InstallRain(Transform parent)
         {
             var existing = parent.Find("Rain");
-            if (existing != null) return existing.GetComponent<ParticleSystem>();
-            var rainObject = new GameObject("Rain", typeof(ParticleSystem));
+            var rainObject = existing != null ? existing.gameObject : new GameObject("Rain", typeof(ParticleSystem));
             rainObject.transform.SetParent(parent, false);
             var rain = rainObject.GetComponent<ParticleSystem>();
             var main = rain.main;
             main.loop = true;
-            main.startLifetime = 2.1f;
+            main.startLifetime = 3.2f;
+            main.prewarm = true;
             main.startSpeed = 25f;
-            main.startSize = .035f;
-            main.maxParticles = 2500;
+            main.startSize = .012f;
+            main.maxParticles = 20000;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
             main.startColor = new Color(.64f, .76f, .85f, .62f);
             var emission = rain.emission;
-            emission.rateOverTime = 650f;
+            emission.rateOverTime = 5500f;
             var shape = rain.shape;
             shape.shapeType = ParticleSystemShapeType.Box;
-            shape.scale = new Vector3(38f, .2f, 38f);
+            // The emitter faces down: local XY spans world XZ.
+            shape.scale = new Vector3(600f, 560f, .2f);
+            rainObject.transform.position = new Vector3(0f, 60f, 0f);
             rainObject.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
             var renderer = rain.GetComponent<ParticleSystemRenderer>();
             renderer.renderMode = ParticleSystemRenderMode.Stretch;
-            renderer.lengthScale = 5f;
-            renderer.velocityScale = .06f;
+            renderer.lengthScale = 3f;
+            renderer.velocityScale = .008f;
             var rainShader = Shader.Find("Universal Render Pipeline/Particles/Unlit");
             if (rainShader != null)
             {

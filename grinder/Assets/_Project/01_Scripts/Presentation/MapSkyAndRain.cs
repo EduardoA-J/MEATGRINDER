@@ -45,18 +45,5 @@ namespace Meatgrinder.Presentation
                 camera.clearFlags = CameraClearFlags.Skybox;
         }
 
-        void LateUpdate()
-        {
-            if (rain == null) return;
-            Camera[] cameras = Camera.allCameras;
-            for (int i = 0; i < cameras.Length; i++)
-            {
-                var camera = cameras[i];
-                if (camera.cameraType != CameraType.Game || !camera.enabled) continue;
-                Vector3 point = camera.transform.position;
-                rain.transform.position = new Vector3(point.x, point.y + 18f, point.z);
-                return;
-            }
-        }
     }
 }
