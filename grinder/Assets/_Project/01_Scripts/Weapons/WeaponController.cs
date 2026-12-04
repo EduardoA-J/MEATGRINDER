@@ -272,6 +272,19 @@ namespace Meatgrinder.Weapons
             return false;
         }
 
+        public bool Cycle(int direction)
+        {
+            Initialize();
+            if (!equipped || slots.Length < 2 || direction == 0) return false;
+            int step = direction > 0 ? 1 : -1;
+            for (int offset = 1; offset < slots.Length; offset++)
+            {
+                int candidate = (activeIndex + step * offset + slots.Length * 2) % slots.Length;
+                if (loadout[candidate] != null) return Select(candidate);
+            }
+            return false;
+        }
+
         public bool HasWeapon(WeaponDefinition weapon) { Initialize(); return weapon != null && IndexOf(weapon) >= 0; }
 
         public bool AddAmmo(WeaponDefinition weapon, int amount)

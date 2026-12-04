@@ -1,5 +1,7 @@
 # Checklist maestro — juego completo
 
+Actualización 3 dic 2026: cielos HDRI de M02–M04 y lluvia cosmética de M02 integrados en escenas por instalador Unity; revisión visual/rendimiento pendiente. M01 carece de HDRI entregado. Cambio de arma por rueda integrado en entrada local y Versus, pendiente de prueba host/cliente. Créditos del menú: Eduardo. Ninguno de estos cambios se considera VALIDATED por la importación batch.
+
 Fecha de redefinición: 9 de noviembre de 2026. Auditoría vigente: 24 de noviembre de 2026; adendas de UI/media y multijugador: 29 de noviembre.
 Fuente: `MEATGRINDER_GDD_TDD.docx`. Alcance: [GDD_SCOPE_ADDENDUM.md](GDD_SCOPE_ADDENDUM.md). Requisitos: [GDD_REQUIREMENTS.md](GDD_REQUIREMENTS.md). Decisiones: [DECISIONS.md](DECISIONS.md). Plan: [FULL_GAME_DEVELOPMENT_PLAN.md](FULL_GAME_DEVELOPMENT_PLAN.md). Estado código: [IMPLEMENTATION_STATUS_AUDIT.md](IMPLEMENTATION_STATUS_AUDIT.md).
 

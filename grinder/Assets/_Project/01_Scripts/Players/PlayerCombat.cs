@@ -83,6 +83,9 @@ namespace Meatgrinder.Players
                 weapons.SelectWeapon(WeaponController.WeaponForSlot(slot));
             }
 
+            int cycle = input.ConsumeWeaponCycle();
+            if (slot == 0 && cycle != 0) weapons.Cycle(cycle);
+
             if (input.ConsumeReload())
             {
                 weapons.TryBeginReload();

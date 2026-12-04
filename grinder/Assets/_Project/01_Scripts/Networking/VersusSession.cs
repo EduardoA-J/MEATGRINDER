@@ -235,6 +235,9 @@ namespace Meatgrinder.Networking
                     Latch(VersusButton.MachineGun, keyboard?.digit3Key.wasPressedThisFrame == true);
                     Latch(VersusButton.SuperShotgun, keyboard?.digit4Key.wasPressedThisFrame == true);
                     Latch(VersusButton.LightningGun, keyboard?.digit5Key.wasPressedThisFrame == true);
+                    float scroll = Mouse.current?.scroll.ReadValue().y ?? 0f;
+                    Latch(VersusButton.PreviousWeapon, scroll > 0f);
+                    Latch(VersusButton.NextWeapon, scroll < 0f);
                 }
             }
             else viewedPlayer = null;

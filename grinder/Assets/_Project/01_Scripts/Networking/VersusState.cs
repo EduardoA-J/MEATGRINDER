@@ -11,7 +11,7 @@ namespace Meatgrinder.Networking
     public enum VersusMode { Campaign, Continuous, Private }
     public enum VersusPhase { Lobby, Loading, Playing, Results }
     public enum VersusTeam { Marines, Demons, Unassigned }
-    public enum VersusButton { Jump, Sprint, Crouch, Attack, Reload, Melee, Shotgun, Rocket, MachineGun, SuperShotgun, LightningGun, AttackHeld }
+    public enum VersusButton { Jump, Sprint, Crouch, Attack, Reload, Melee, Shotgun, Rocket, MachineGun, SuperShotgun, LightningGun, AttackHeld, NextWeapon, PreviousWeapon }
 
     public struct VersusInput : INetworkInput
     {
@@ -395,7 +395,8 @@ namespace Meatgrinder.Networking
                     HasStateAuthority && !Monster && b.IsSet(VersusButton.Reload), HasStateAuthority && (b.IsSet(VersusButton.Melee) || (Monster && b.IsSet(VersusButton.Attack))),
                     Monster ? 0 : b.IsSet(VersusButton.Shotgun) ? 1 : b.IsSet(VersusButton.Rocket) ? 2 :
                     b.IsSet(VersusButton.MachineGun) ? 3 : b.IsSet(VersusButton.SuperShotgun) ? 4 : b.IsSet(VersusButton.LightningGun) ? 5 : 0,
-                    !Monster && b.IsSet(VersusButton.AttackHeld));
+                    !Monster && b.IsSet(VersusButton.AttackHeld),
+                    Monster ? 0 : b.IsSet(VersusButton.NextWeapon) ? 1 : b.IsSet(VersusButton.PreviousWeapon) ? -1 : 0);
             }
             else input.SetExternalInput(Vector2.zero, false, false, false, false, false, false, 0);
 

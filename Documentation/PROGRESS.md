@@ -1,5 +1,9 @@
 # Progreso
 
+## Cielos HDRI, lluvia, selección de armas y créditos — 3 de diciembre de 2026
+
+M02–M04 tienen materiales HDRI numerados conectados a sus escenas, orientación configurable, distorsión procedural y velocidad de rotación 1000 (equivale a 1°/s en el shader). M02 incluye lluvia cosmética que sigue la cámara. No se recibió HDRI para M01. Unity ejecutó el instalador batch y guardó las tres escenas sin errores C# registrados; falta revisión visual y de rendimiento en juego. La rueda cambia entre armas poseídas en práctica local y Versus; los números conservan slots estables. Los créditos del menú principal dicen Eduardo. Falta probar el cambio de armas con host y cliente reales; no se marca validado. Los valores visuales distintos de 1000 son provisionales y ajustables.
+
 ## Distribución de recursos M01 — 3 de diciembre de 2026
 
 Se movieron Supply_Rocket al corredor oeste y Supply_Rockets al este, sobre los pisos existentes, para disputar ambos flancos en lugar de concentrarlos junto al spawn humano A. Se conservaron IDs y resto de escena. Revisión de geometría serializada; sin nuevas pruebas por instrucción del usuario. Recolección, recorrido y balance de estas posiciones siguen pendientes; no constituye rediseño completo.

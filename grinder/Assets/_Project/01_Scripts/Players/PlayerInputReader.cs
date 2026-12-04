@@ -27,6 +27,7 @@ namespace Meatgrinder.Players
         bool reloadLatched;
         bool meleeLatched;
         int slotLatched;
+        int wheelLatched;
 
         public bool ExternalInput { get; set; }
         Vector2 externalMove;
@@ -39,7 +40,7 @@ namespace Meatgrinder.Players
         public bool SprintHeld => ExternalInput ? externalSprint : sprintAction != null && sprintAction.IsPressed();
         public bool CrouchHeld => ExternalInput ? externalCrouch : crouchAction != null && crouchAction.IsPressed();
 
-        public void SetExternalInput(Vector2 move, bool jump, bool sprint, bool crouch, bool attack, bool reload, bool melee, int slot, bool attackHeld = false)
+        public void SetExternalInput(Vector2 move, bool jump, bool sprint, bool crouch, bool attack, bool reload, bool melee, int slot, bool attackHeld = false, int weaponCycle = 0)
         {
             externalMove = move;
             externalJump = jump;
@@ -50,6 +51,7 @@ namespace Meatgrinder.Players
             reloadLatched |= reload;
             meleeLatched |= melee;
             if (slot > 0) slotLatched = slot;
+            if (weaponCycle != 0) wheelLatched = weaponCycle;
         }
 
         public bool ConsumeAttack()
@@ -63,6 +65,13 @@ namespace Meatgrinder.Players
         {
             bool value = reloadLatched;
             reloadLatched = false;
+            return value;
+        }
+
+        public int ConsumeWeaponCycle()
+        {
+            int value = wheelLatched;
+            wheelLatched = 0;
             return value;
         }
 
@@ -91,7 +100,7 @@ namespace Meatgrinder.Players
         {
             playerMap?.Disable();
             attackLatched = reloadLatched = meleeLatched = false;
-            slotLatched = 0;
+            slotLatched = wheelLatched = 0;
             lookDelta = Vector2.zero;
         }
 
@@ -100,6 +109,8 @@ namespace Meatgrinder.Players
             if (ExternalInput) return;
             Poll();
             Latch();
+            float scroll = Mouse.current?.scroll.ReadValue().y ?? 0f;
+            if (scroll != 0f) wheelLatched = scroll > 0f ? -1 : 1;
         }
 
         void Latch()

@@ -124,7 +124,7 @@ namespace Meatgrinder.Presentation
             resultText = GameUi.Text(results, "SessionResults", "", new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(900, 290), 26, GameUi.Paper, role: UiFontRole.System);
             Add(results, "Replay", "VOLVER A JUGAR", 4, session.Restart);
             Add(results, "MainMenu", "MENÚ PRINCIPAL", 5, session.ReturnToMenu);
-            GameUi.Text(credits, "CreditsText", "MEATGRINDER\nDirección y diseño: David\n\nImplementación y recursos procedurales propios.\nModelos aportados en el proyecto.\n\nReferencias de diseño: Quake, DOOM, ULTRAKILL y Left 4 Dead.\nConsulta de SourceEngineMovementUnity, Salvation’s Descent y doom.\nNo se han incorporado sus scripts ni sus recursos comerciales.", new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(1300, 330), 24, GameUi.Paper);
+            GameUi.Text(credits, "CreditsText", "MEATGRINDER\nDirección y diseño: Eduardo\n\nImplementación y recursos procedurales propios.\nModelos aportados en el proyecto.\n\nReferencias de diseño: Quake, DOOM, ULTRAKILL y Left 4 Dead.\nConsulta de SourceEngineMovementUnity, Salvation’s Descent y doom.\nNo se han incorporado sus scripts ni sus recursos comerciales.", new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(1300, 330), 24, GameUi.Paper);
             Add(credits, "Back", "VOLVER", 5, Back);
             volume = Slider("VOLUMEN", 0, 0, 1, session.Volume);
             sensitivity = Slider("SENSIBILIDAD", 1, .2f, 3, session.Sensitivity);
