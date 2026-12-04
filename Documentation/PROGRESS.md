@@ -1,5 +1,26 @@
 # Progreso
 
+## Combate, mapas, HUD y Ranked — 3 de diciembre de 2026
+
+Trabajo solicitado en paralelo. El usuario autoriza posteriormente guardar este avance mediante commit y push antes de continuar. El balance provisional reduce escopeta a 8 × 5, explosión máxima de cohete a 55, melee ligero a 18 y pesado a 36; salud y armadura conservan sus reglas. Se añadieron ametralladora, superescopeta y rayo con munición, input 3–5 y slots de red estables; los pickups están en los cuatro mapas. Sus parámetros y presentación son provisionales y faltan pruebas de partida y balance. El HUD online oculta explícitamente paneles del cuerpo en host y clientes; la sonda comprueba propiedad y valores locales.
+
+La build Windows de verificación se generó con 0 errores. La sonda Private 2v2 pasó en cuatro procesos: host y tres clientes confirmaron identidad local, salud/armadura en HUD, roster y cambio de demonio al reaparecer, además de resultados controlados. Es prueba automatizada en un solo equipo, sin captura visual ni combate real de armas nuevas. Los cambios posteriores de asistencias, si se incorporan, no quedan cubiertos por esa build.
+
+La sonda Campaign 4v4 también pasó en ocho procesos, recorriendo M01–M04, intercambio de roles y puntuación; [resúmenes sin credenciales](test-results/integration-20261203/versus-campaign-20261203-summary.txt). Se implementaron asistencias por daño efectivo confirmado, con 8 s / 20 de umbral provisionales, marcador y resultados; EditMode de combate **18/18**, [XML](test-results/integration-20261203/assists-editmode.xml). La primera build y las sondas 2v2/4v4 son previas a asistencias. Una segunda build con asistencias compiló sin errores y la sonda 2v2 pasó en host y tres clientes, incluyendo daño previo y contador replicado; [resumen](test-results/integration-20261203/versus-assists-summary.txt).
+
+Mapas: selección de spawn con preferencia por cobertura y distancia; dos pantallas de cobertura en M03 y cinco pickups recolocados en M03/M04. Cada mapa añade tres pickups de armas. La escena M02 conservó los cambios locales previos según comparación antes/después de la instalación. PlayMode **6/6**, incluyendo rayos entre marcadores originales, suelo y presencia de armas; no acredita rutas completas, spawn-kill dinámico, balance, rendimiento ni un rediseño final. [XML](test-results/maps-spatial-final-20261203.xml). EditMode de assets y disponibilidad Ranked **4/4**; [XML](test-results/integration-20261203/editmode.xml).
+
+Se comprobaron recorridos físicos reales hasta el puente de M03 y la isla este de M04; se corrigieron tres escaleras que quedaban bajo sus plataformas. Las tres rutas repetidas pasaron **3/3**: [XML](test-results/elevated-routes-final-20261203.xml). No acredita el resto de rutas. Se implementó medidor de estilo con valores provisionales; su prueba se está trasladando de EditMode a PlayMode para comprobar el ciclo de vida.
+
+Ranked: núcleo local SQLite con cola 2v2/4v4, MMR, resultados atómicos e idempotentes, temporadas, recompensas cosméticas y auditoría; 11 pruebas Python pasaron. El transporte de desarrollo es solo loopback y deniega admisión por defecto. La UI informa indisponibilidad. Sin identidad y verificador independientes reales, asignación de sesión, infraestructura, integración completa ni despliegue, Ranked no es operativo y no se habilita. [Contrato, parámetros y límites](../Services/Ranked/README.md).
+
+
+Checkpoint solicitado: el medidor de estilo y el cliente de cola requieren las nuevas pruebas pendientes; el adaptador de atestaciones y los barriles están en implementación, sin validar ni completar su integración. Los barriles aún carecen de prefab y perfil de salud instalados. Este checkpoint no los acredita como terminados. Se conservan fuera del commit los cambios locales preexistentes de M02 y sus recursos.
+
+## Línea base de mapas — 3 de diciembre de 2026
+
+Por solicitud de completar y probar M01–M04, se ejecutó `MapLayoutPlayModeTests` en Unity 6000.5.6f1 sobre el árbol de trabajo, incluidos los cambios locales preexistentes de M02: **4/4 PASS**. [Resultado XML](test-results/maps-20261203/playmode.xml). Los casos comprueban cargas, geometría representativa, una línea de visión entre spawns y un trayecto corto por mapa; no validan rutas completas, todos los spawns, spawn-kill, balance ni rendimiento. No cambia el estado de los mapas en el checklist. Se documentan las [fronteras de integración de Ranked](RANKED_INTEGRATION_BOUNDARIES.md); el servicio y la validación siguen pendientes.
+
 El usuario autoriza el commit local de los ajustes de menú y fondo posteriores a 707ff34. No se solicita push ni nuevas pruebas.
 
 ## Corrección de proporciones de menuM

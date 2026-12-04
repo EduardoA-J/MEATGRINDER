@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58e34523a96a74e4d8d4dcdf0487a476, type: 3}
+  m_Name: LightningGun
+  m_EditorClassIdentifier: Meatgrinder.Weapons::Meatgrinder.Weapons.WeaponDefinition
+  weaponId: lightning_gun
+  displayName: Rayo energetico
+  delivery: 0
+  damage: 7
+  pelletCount: 1
+  spreadDegrees: 0
+  maxRange: 36
+  falloffStart: 6
+  falloffEnd: 28
+  minimumDamageScale: 0.3
+  fireInterval: 0.12
+  magazineSize: 50
+  startingLoaded: 50
+  startingReserve: 150
+  ammoPerShot: 1
+  reloadDuration: 1.8
+  projectileSpeed: 24
+  projectileRadius: 0.18
+  projectileLifetime: 4
+  blastRadius: 4
+  blastDamage: 80
+  blastEdgeScale: 0.2
+  recoilPitch: 0.3
+  drawDuration: 0.18
+  projectilePrefab: {fileID: 0}
+  shotSound: {fileID: 8300000, guid: 8370694f6151ba941aa8b03be3b1ecb6, type: 3}
+  impactVfx: {fileID: 0}
+  selfDamageScale: 0.25
+  blastImpulse: 10
+  automatic: 1

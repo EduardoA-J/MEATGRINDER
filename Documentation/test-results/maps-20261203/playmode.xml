@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 22:49:25Z" end-time="2026-12-03 22:49:36Z" duration="10,902442">
+  <test-suite type="TestSuite" id="1041" name="grinder" fullname="grinder" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-03 22:49:25Z" end-time="2026-12-03 22:49:36Z" duration="10.902442" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1035" name="Meatgrinder.Tests.PlayMode.dll" fullname="F:/MAPAUNI/MEATGRINDER/grinder/Library/ScriptAssemblies/Meatgrinder.Tests.PlayMode.dll" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-03 22:49:25Z" end-time="2026-12-03 22:49:36Z" duration="10.891857" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="10880" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1036" name="Meatgrinder" fullname="Meatgrinder" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-03 22:49:25Z" end-time="2026-12-03 22:49:36Z" duration="10.890701" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1037" name="Tests" fullname="Meatgrinder.Tests" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-03 22:49:25Z" end-time="2026-12-03 22:49:36Z" duration="10.889964" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1006" name="MapLayoutPlayModeTests" fullname="Meatgrinder.Tests.MapLayoutPlayModeTests" classname="Meatgrinder.Tests.MapLayoutPlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-03 22:49:25Z" end-time="2026-12-03 22:49:36Z" duration="10.887510" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1008" name="CastleFloorHoldsThePlayer" fullname="Meatgrinder.Tests.MapLayoutPlayModeTests.CastleFloorHoldsThePlayer" methodname="CastleFloorHoldsThePlayer" classname="Meatgrinder.Tests.MapLayoutPlayModeTests" runstate="Runnable" seed="164500912" result="Passed" start-time="2026-12-03 22:49:25Z" end-time="2026-12-03 22:49:31Z" duration="5.869757" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="RuinsFloorHoldsThePlayer" fullname="Meatgrinder.Tests.MapLayoutPlayModeTests.RuinsFloorHoldsThePlayer" methodname="RuinsFloorHoldsThePlayer" classname="Meatgrinder.Tests.MapLayoutPlayModeTests" runstate="Runnable" seed="1966660414" result="Passed" start-time="2026-12-03 22:49:31Z" end-time="2026-12-03 22:49:33Z" duration="1.733169" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="SlaughterhouseKeepsTheRampAndTheFloor" fullname="Meatgrinder.Tests.MapLayoutPlayModeTests.SlaughterhouseKeepsTheRampAndTheFloor" methodname="SlaughterhouseKeepsTheRampAndTheFloor" classname="Meatgrinder.Tests.MapLayoutPlayModeTests" runstate="Runnable" seed="527453456" result="Passed" start-time="2026-12-03 22:49:33Z" end-time="2026-12-03 22:49:35Z" duration="1.800547" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="VoidHasNoGroundPlaneAndHoldsTheCore" fullname="Meatgrinder.Tests.MapLayoutPlayModeTests.VoidHasNoGroundPlaneAndHoldsTheCore" methodname="VoidHasNoGroundPlaneAndHoldsTheCore" classname="Meatgrinder.Tests.MapLayoutPlayModeTests" runstate="Runnable" seed="515830367" result="Passed" start-time="2026-12-03 22:49:35Z" end-time="2026-12-03 22:49:36Z" duration="1.463554" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/pc/AppData/LocalLow/DefaultCompany/grinder\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

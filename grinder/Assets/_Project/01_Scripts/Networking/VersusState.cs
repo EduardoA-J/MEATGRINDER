@@ -11,7 +11,7 @@ namespace Meatgrinder.Networking
     public enum VersusMode { Campaign, Continuous, Private }
     public enum VersusPhase { Lobby, Loading, Playing, Results }
     public enum VersusTeam { Marines, Demons, Unassigned }
-    public enum VersusButton { Jump, Sprint, Crouch, Attack, Reload, Melee, Shotgun, Rocket }
+    public enum VersusButton { Jump, Sprint, Crouch, Attack, Reload, Melee, Shotgun, Rocket, MachineGun, SuperShotgun, LightningGun, AttackHeld }
 
     public struct VersusInput : INetworkInput
     {
@@ -36,6 +36,7 @@ namespace Meatgrinder.Networking
         [Networked, Capacity(512)] public string KillFeed { get; set; }
         [Networked] public TickTimer Deadline { get; set; }
         [Networked, Capacity(128)] public NetworkArray<NetworkBool> Pickups => default;
+        [Networked, Capacity(64)] public NetworkArray<NetworkBool> DestroyedBarrels => default;
         [Networked, Capacity(32)] public NetworkArray<NetworkBool> Gates => default;
         [Networked, Capacity(32)] public NetworkArray<NetworkBool> Keys => default;
         [Networked] public int Team { get; set; }
@@ -52,6 +53,7 @@ namespace Meatgrinder.Networking
         [Networked, Capacity(8)] public NetworkDictionary<PlayerRef, VersusTeam> MatchRoster => default;
         [Networked, Capacity(8)] public NetworkDictionary<PlayerRef, int> MatchKills => default;
         [Networked, Capacity(8)] public NetworkDictionary<PlayerRef, int> MatchDeaths => default;
+        [Networked, Capacity(8)] public NetworkDictionary<PlayerRef, int> MatchAssists => default;
         [Networked] public int MarineIndex { get; set; }
         [Networked] public float Swing { get; set; }
         [Networked] public int Kills { get; set; }
@@ -75,6 +77,8 @@ namespace Meatgrinder.Networking
         [Networked] public int Loaded { get; set; }
         [Networked] public int Reserve { get; set; }
         [Networked] public int WeaponSlot { get; set; }
+        [Networked] public float StyleValue { get; set; }
+        [Networked] public int StyleRank { get; set; }
         [Networked] public NetworkBool Reloading { get; set; }
         [Networked] public float ReloadProgress { get; set; }
         [Networked] public NetworkBool Protected { get; set; }
@@ -93,6 +97,7 @@ namespace Meatgrinder.Networking
         PlayerInputReader input;
         PlayerLook look;
         WeaponController weapons;
+        StyleMeter style;
         PlayerMelee melee;
         GameObject silhouette;
         MonsterKind renderedKind;
@@ -164,6 +169,7 @@ namespace Meatgrinder.Networking
             look = body.GetComponent<PlayerLook>();
             Vitality = body.GetComponent<HealthComponent>();
             weapons = body.GetComponent<WeaponController>();
+            style = body.GetComponent<StyleMeter>();
             melee = body.GetComponent<PlayerMelee>();
             life = body.GetComponent<PlayerLife>();
             powers = body.GetComponent<PowerUpManager>();
@@ -175,7 +181,7 @@ namespace Meatgrinder.Networking
             Vitality.Damaged += _ => DamageSerial++;
             melee.Swung += () => MeleeSerial++;
             var feedback = body.GetComponent<PlayerImpactFeedback>();
-            feedback.Recoiled += _ => { ShotSerial++; RPC_RemoteShot(weapons.ActiveDefinition != null ? weapons.ActiveIndex + 1 : 0); };
+            feedback.Recoiled += _ => { ShotSerial++; RPC_RemoteShot(weapons.ActiveDefinition != null ? WeaponController.SlotForWeapon(weapons.ActiveDefinition.WeaponId) : 0); };
             feedback.Presented += hit => { if (hit) HitSerial++; };
             feedback.PresentedAt += (point, hit) => RPC_Impact(point, hit);
             Position = body.transform.position;
@@ -381,7 +387,9 @@ namespace Meatgrinder.Networking
                 input.SetExternalInput(Vector2.ClampMagnitude(command.Move, 1), b.IsSet(VersusButton.Jump),
                     b.IsSet(VersusButton.Sprint), b.IsSet(VersusButton.Crouch), !Monster && b.IsSet(VersusButton.Attack),
                     HasStateAuthority && !Monster && b.IsSet(VersusButton.Reload), HasStateAuthority && (b.IsSet(VersusButton.Melee) || (Monster && b.IsSet(VersusButton.Attack))),
-                    Monster ? 0 : b.IsSet(VersusButton.Shotgun) ? 1 : b.IsSet(VersusButton.Rocket) ? 2 : 0);
+                    Monster ? 0 : b.IsSet(VersusButton.Shotgun) ? 1 : b.IsSet(VersusButton.Rocket) ? 2 :
+                    b.IsSet(VersusButton.MachineGun) ? 3 : b.IsSet(VersusButton.SuperShotgun) ? 4 : b.IsSet(VersusButton.LightningGun) ? 5 : 0,
+                    !Monster && b.IsSet(VersusButton.AttackHeld));
             }
             else input.SetExternalInput(Vector2.zero, false, false, false, false, false, false, 0);
 
@@ -399,7 +407,9 @@ namespace Meatgrinder.Networking
             Swing = melee.IsSwinging ? melee.SwingProgress : 0;
             Loaded = weapons.Loaded;
             Reserve = weapons.Reserve;
-            WeaponSlot = weapons.ActiveDefinition != null ? weapons.ActiveIndex + 1 : 0;
+            WeaponSlot = weapons.ActiveDefinition != null ? WeaponController.SlotForWeapon(weapons.ActiveDefinition.WeaponId) : 0;
+            StyleValue = style != null ? style.Value : 0f;
+            StyleRank = style != null ? style.RankIndex : 0;
             Reloading = weapons.IsReloading;
             ReloadProgress = weapons.IsReloading && weapons.ActiveDefinition != null ? 1 - weapons.ReloadRemaining / Mathf.Max(.01f, weapons.ActiveDefinition.ReloadDuration) : 0;
             Protected = Vitality.IsSpawnProtected;

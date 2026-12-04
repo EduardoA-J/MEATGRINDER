@@ -19,6 +19,8 @@ namespace Meatgrinder.Presentation
         bool configuring, selectingInitial;
         UnityEngine.UI.Text setupText;
         UnityEngine.UI.Text resultText, errorText;
+        UnityEngine.UI.Text rankedStatus;
+        RankedAvailabilityClient rankedAvailability;
         UnityEngine.UI.Slider volume, sensitivity, fov;
         UnityEngine.UI.Button motionButton, flashesButton;
         AudioSource source;
@@ -53,11 +55,13 @@ namespace Meatgrinder.Presentation
             source = gameObject.AddComponent<AudioSource>();
             source.playOnAwake = false;
             source.ignoreListenerPause = true;
+            rankedAvailability = gameObject.AddComponent<RankedAvailabilityClient>();
             Build();
         }
-        void OnEnable() { if (session != null) session.Changed += Refresh; }
+        void OnEnable() { if (session != null) session.Changed += Refresh; if (rankedAvailability != null) rankedAvailability.StatusChanged += UpdateRankedStatus; }
         void Start() => Refresh();
-        void OnDisable() { if (session != null) session.Changed -= Refresh; }
+        void OnDisable() { if (session != null) session.Changed -= Refresh; if (rankedAvailability != null) rankedAvailability.StatusChanged -= UpdateRankedStatus; }
+        void UpdateRankedStatus(string value) { if (rankedStatus != null) rankedStatus.text = value; }
         void Update()
         {
             if (activePage == null || pageProgress >= 1) return;
@@ -98,6 +102,7 @@ namespace Meatgrinder.Presentation
             Add(main, "Options", "OPCIONES", 3, OpenOptions);
             Add(main, "Credits", "CRÉDITOS", 4, () => Show(credits));
             Add(main, "Quit", "SALIR", 5, session.Quit);
+            rankedStatus = GameUi.Text(main, "RankedStatus", rankedAvailability.Status, new Vector2(0, 1), new Vector2(0, 1), new Vector2(560, -140), new Vector2(650, 45), 18, GameUi.Muted, role: UiFontRole.System);
             for (int i = 0; session.Maps != null && i < session.Maps.Length; i++)
             {
                 var map = session.Maps[i];

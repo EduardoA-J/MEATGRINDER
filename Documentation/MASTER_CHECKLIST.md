@@ -121,7 +121,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
 | F5-05 | Layout de ítems y armas (M01) | INTEGRATED | P2 | Armas/munición/poderes y tuning válidos; MapDefinition. Balance espacial pendiente |
 | F5-06 | Puertas de recorrido | INTEGRATED | P2 | Llaves/puertas con autoridad host y réplica; validación nueva de contención/transiciones pendiente |
 | F5-07 | Carga del siguiente estado | INTEGRATED | P2 | Barra de Unity en M01→M02 comprobada en PlayMode. Flujo M01→M04 y salida a resultados locales. Puntuación acumulada Versus integrada el 29 nov, sin validación nueva. |
-| F5-08 | Pruebas de spawn-kill y de bloqueo | NOT_STARTED | P2 | F5-03, F5-04, F1-09 |
+| F5-08 | Pruebas de spawn-kill y de bloqueo | PARTIALLY_IMPLEMENTED | P2 | Selección autoritativa prioriza cobertura y distancia; pruebas sintéticas y rayos entre marcadores originales pasan. Faltan spawn-kill dinámico, rutas y partidas. |
 | F5-09 | M02 Castle of the Damned (GDD: Iron Cathedral) | PARTIALLY_IMPLEMENTED | P3 | Recinto ~540 m, torre gigante por cuadrante, torreón, atalayas y ruinas. T-27. Humo de suelo. Carga en Host Mode integrada. Acabado, balance y validación nueva pendientes |
 | F5-10 | M03 Ruins of the Forgotten (GDD: The Pit) | PARTIALLY_IMPLEMENTED | P3 | Plaza, templo y terrazas. T-27. Humo de suelo. No VALIDATED |
 | F5-11 | M04 The Longest Void (GDD: Blood Foundry) | PARTIALLY_IMPLEMENTED | P3 | Islas a varias alturas. T-27. Sin suelo continuo. No VALIDATED |
@@ -140,7 +140,7 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
 | F7-01 | Menú principal | PARTIALLY_IMPLEMENTED | P1 | Práctica y Multijugador desde Boot; Main sin panel de fondo y Multijugador debajo de Crear partida local. Panel online conservado; fondo menuM.jpg aportado por el usuario, proporción original 1376×768 sin reescalado NPOT ni recoloreado, y estilo compartido. Validación y servicios pendientes. |
 | F7-02 | Crear y unirse | INTEGRATED | P1 | Práctica y creación/unión por código Fusion; errores y cierre en panel compartido. Flujo nuevo 2v2/4v4 pendiente de prueba. |
 | F7-03 | Selección de equipo y de monstruo | INTEGRATED | P2 | Equipos 2v2/4v4, preparado, cuatro Marines con identidad única por equipo y ligero/pesado. Previsualización y rigs iniciales sin validación de partida. |
-| F7-04 | HUD de salud, armadura y munición | INTEGRATED | P1 | VitalsPanel compartido local/online, arma/munición/recarga uGUI y estado replicado. Nueva presentación del 29 nov sin validar. |
+| F7-04 | HUD de salud, armadura y munición | INTEGRATED | P1 | HUD compartido y valores locales comprobados en sondas 2v2 y 4v4 (un equipo); falta revisión visual y pruebas físicas. |
 | F7-05 | Retícula | INTEGRATED | P1 | F1-02 |
 | F7-06 | Indicador de potenciador | INTEGRATED | P1 | Seis símbolos, timers y barras por efecto; pruebas y capturas reales |
 | F7-07 | Marcador y feed | PARTIALLY_IMPLEMENTED | P2 | Marcador con Tab, feed confirmado y estadísticas entre mapas añadidos el 29 nov. Sin prueba nueva de red; asistencias pendientes. |
@@ -163,23 +163,23 @@ El índice fija los estados vigentes. Las fichas inferiores conservan criterios 
 | F9-06 | Validación 4v4 | PARTIALLY_IMPLEMENTED | P4 | Ocho procesos completaron Campaign M01–M04 con intercambio de roles. Pendientes equipos físicos separados, balance y perfiles de rendimiento. |
 | F10-01 | Matriz funcional | PARTIALLY_IMPLEMENTED | P2 | Matriz en la auditoría y pruebas locales. Versus, recogida simultánea y conexión de producto pendientes. |
 | F10-02 | Matriz de red | PARTIALLY_IMPLEMENTED | P2 | Prueba repetible de producto para dos procesos, Direct y relay con simulación. Evidencia y límites en NETWORK_VALIDATION.md. |
-| F10-03 | Balance | NOT_STARTED | P3 | F4-08, F5-08, F6-03 |
+| F10-03 | Balance | PARTIALLY_IMPLEMENTED | P3 | Ajuste provisional de daño y prueba de assets/daño; faltan mediciones y playtests con jugadores. |
 | F10-04 | Rendimiento | NOT_STARTED | P4 | F0-10, F8-06, F3-13 |
 | F10-05 | Build de Windows | VALIDATED | P2 | Windows Standalone x64 Development generado con Unity 6000.5.6f1. 0 errores. Log de compilación en PROGRESS. |
 | F10-06 | Arranque fuera del Editor | PARTIALLY_IMPLEMENTED | P2 | Ejecutable actual: smoke local PASS desde Startup hasta volver a Boot. Faltan una máquina sin Editor y sesiones de red. |
 | F10-07 | README de instalación y controles | PARTIALLY_IMPLEMENTED | P2 | MULTIPLAYER_PLAY_GUIDE documenta acceso, región/código, cupos, preparado, modelos y controles. Distribución/instalación en equipo limpio pendiente. |
 | F10-08 | Cierre por Definition of Done | NOT_STARTED | P2 | F10-01, F10-02, F10-06 |
-| R-01 | Fórmula de MMR y reglas congeladas | NOT_STARTED | P4 | Núcleo jugable + David |
-| R-02 | Identidad y backend de resultados | NOT_STARTED | P4 | R-01 |
-| R-03 | Matchmaking y abandonos | NOT_STARTED | P4 | R-02 |
-| R-04 | Temporadas, rangos y recompensas cosméticas | NOT_STARTED | P4 | R-02 |
+| R-01 | Fórmula de MMR y reglas congeladas | PARTIALLY_IMPLEMENTED | P4 | Fórmula Elo de equipo y valores configurables propuestos en Services/Ranked; falta aprobación y balance competitivo. |
+| R-02 | Identidad y backend de resultados | PARTIALLY_IMPLEMENTED | P4 | Persistencia local transaccional, historial y contrato de identidad/verificador; faltan identidad y autoridad independiente reales y despliegue. |
+| R-03 | Matchmaking y abandonos | PARTIALLY_IMPLEMENTED | P4 | Cola y emparejamiento local 2v2/4v4 con pruebas; transporte loopback cerrado por defecto. Falta flujo Unity, asignador y servicio confiable. |
+| R-04 | Temporadas, rangos y recompensas cosméticas | PARTIALLY_IMPLEMENTED | P4 | Temporadas, rangos e identificadores de recompensas cosméticas locales; falta aprobación, inventario y despliegue. |
 | P-01 | Menú de pausa | VALIDATED | P3 | PlayMode cubre pausa local, bloqueo de input y tiempo, foco, puntero, navegación, continuar y retorno a Boot. |
 | P-02 | Bots de desconexión | NOT_STARTED | P4 | F3-11 |
 | P-03 | Barriles explosivos | NOT_STARTED | P4 | F2-08, F5-05 |
 | P-04 | Desmembramiento por piezas | NOT_STARTED | P4 | F8-06, F10-04 |
-| P-05 | Ametralladora, superescopeta y rayo | NOT_STARTED | P3 | F2-06, F2-08 |
-| P-06 | Asistencias | NOT_STARTED | P3 | F7-07 |
-| P-07 | Medidor de estilo | NOT_STARTED | P3 | Combate integrado |
+| P-05 | Ametralladora, superescopeta y rayo | PARTIALLY_IMPLEMENTED | P3 | Tres armas, munición y entradas 3–5 integradas; pickups en M01–M04 y slots de red estables. Presentación provisional y prueba de combate real/red pendientes. |
+| P-06 | Asistencias | PARTIALLY_IMPLEMENTED | P3 | Daño efectivo confirmado y conteo host replicado en marcador/resultados; ventana y umbral provisionales. Prueba EditMode 18/18 y sonda host/tres clientes con contador replicado; falta combate real y balance. |
+| P-07 | Medidor de estilo | PARTIALLY_IMPLEMENTED | P3 | Medidor provisional de daño/variedad/bajas, decaimiento y rango configurables, local y replicado; prueba PlayMode y red pendientes. |
 
 ## Fichas
 

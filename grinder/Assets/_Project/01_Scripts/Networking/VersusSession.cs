@@ -22,6 +22,7 @@ namespace Meatgrinder.Networking
     {
         static readonly NetworkPrefabRef StatePrefab = NetworkPrefabRef.Parse("c137af85b708448ba1e36c1c617c10b2");
         readonly Dictionary<PlayerRef, int> seats = new();
+        readonly AssistTracker assistTracker = new();
         LocalGameSession local;
         NetworkRunner runner;
         VersusState match, viewedPlayer;
@@ -31,6 +32,7 @@ namespace Meatgrinder.Networking
         Transform bodyFactory;
         LocalSpawnPoints[] spawns;
         PickupController[] pickups = Array.Empty<PickupController>();
+        ExplosiveBarrel[] barrels = Array.Empty<ExplosiveBarrel>();
         KeyGate[] gates = Array.Empty<KeyGate>();
         RouteKey[] routeKeys = Array.Empty<RouteKey>();
         Camera menuCamera;
@@ -230,6 +232,9 @@ namespace Meatgrinder.Networking
                     Latch(VersusButton.Melee, keyboard?.vKey.wasPressedThisFrame == true);
                     Latch(VersusButton.Shotgun, keyboard?.digit1Key.wasPressedThisFrame == true);
                     Latch(VersusButton.Rocket, keyboard?.digit2Key.wasPressedThisFrame == true);
+                    Latch(VersusButton.MachineGun, keyboard?.digit3Key.wasPressedThisFrame == true);
+                    Latch(VersusButton.SuperShotgun, keyboard?.digit4Key.wasPressedThisFrame == true);
+                    Latch(VersusButton.LightningGun, keyboard?.digit5Key.wasPressedThisFrame == true);
                 }
             }
             else viewedPlayer = null;
@@ -287,6 +292,7 @@ namespace Meatgrinder.Networking
                 if (keys.spaceKey.isPressed) command.Buttons.Set(VersusButton.Jump, true);
                 command.Buttons.Set(VersusButton.Sprint, keys.leftShiftKey.isPressed);
                 command.Buttons.Set(VersusButton.Crouch, keys.leftCtrlKey.isPressed);
+                command.Buttons.Set(VersusButton.AttackHeld, Mouse.current?.leftButton.isPressed == true);
             }
             buffered = default;
             input.Set(command);
@@ -295,6 +301,8 @@ namespace Meatgrinder.Networking
         async Task LoadRound(int index)
         {
             if (runner == null || !runner.IsServer || busy) return;
+            assistTracker.Clear();
+            for (int i = 0; i < match.DestroyedBarrels.Length; i++) match.DestroyedBarrels.Set(i, false);
             var roundRunner = runner;
             int generation = connectionGeneration;
             void EnsureCurrentSession()
@@ -379,17 +387,20 @@ namespace Meatgrinder.Networking
             {
                 theme = template.GetComponent<CombatHud>().Theme;
                 var inventory = template.GetComponent<WeaponController>();
-                weaponDefinitions = new[] { inventory.DefinitionAt(0), inventory.DefinitionAt(1) };
+                weaponDefinitions = new WeaponDefinition[5];
+                for (int i = 0; i < inventory.SlotCount; i++) RegisterWeapon(inventory.DefinitionAt(i));
                 var effects = template.GetComponent<CombatEffects>();
                 if (worldEffects != null && effects != null) worldEffects.Configure(effects.SparkMaterial, effects.ExplosionSound);
             }
             foreach (var body in bodies) body.gameObject.SetActive(false);
             foreach (var target in roots.SelectMany(root => root.GetComponentsInChildren<HealthComponent>(true)))
-                if (target.GetComponent<PlayerLife>() == null) target.gameObject.SetActive(false);
+                if (target.GetComponent<PlayerLife>() == null && target.GetComponent<ExplosiveBarrel>() == null) target.gameObject.SetActive(false);
             pickups = roots.SelectMany(root => root.GetComponentsInChildren<PickupController>(true)).ToArray();
+            barrels = roots.SelectMany(root => root.GetComponentsInChildren<ExplosiveBarrel>(true)).ToArray();
+            foreach (var item in pickups) RegisterWeapon(item.Definition != null ? item.Definition.Weapon : null);
             gates = roots.SelectMany(root => root.GetComponentsInChildren<KeyGate>(true)).ToArray();
             routeKeys = roots.SelectMany(root => root.GetComponentsInChildren<RouteKey>(true)).ToArray();
-            if (pickups.Length > match.Pickups.Length || gates.Length > match.Gates.Length || routeKeys.Length > match.Keys.Length)
+            if (pickups.Length > match.Pickups.Length || gates.Length > match.Gates.Length || routeKeys.Length > match.Keys.Length || barrels.Length > match.DestroyedBarrels.Length)
                 throw new InvalidOperationException("El mapa excede la capacidad de réplica de ítems o puertas.");
             foreach (var item in pickups)
             {
@@ -417,6 +428,13 @@ namespace Meatgrinder.Networking
             }
         }
 
+        void RegisterWeapon(WeaponDefinition definition)
+        {
+            if (definition == null || weaponDefinitions == null) return;
+            int slot = WeaponController.SlotForWeapon(definition.WeaponId);
+            if (slot > 0 && slot <= weaponDefinitions.Length) weaponDefinitions[slot - 1] = definition;
+        }
+
         static Transform[] ExpandSpawnPoints(Transform group, Transform[] markers)
         {
             var points = new List<Transform>(markers);
@@ -439,6 +457,11 @@ namespace Meatgrinder.Networking
 
         void SyncEnvironment()
         {
+            for (int i = 0; i < barrels.Length && i < match.DestroyedBarrels.Length; i++)
+            {
+                if (runner.IsServer) match.DestroyedBarrels.Set(i, barrels[i].Destroyed);
+                else if (match.DestroyedBarrels[i]) barrels[i].ShowDestroyedReplica();
+            }
             for (int i = 0; i < routeKeys.Length && i < match.Keys.Length; i++)
             {
                 if (runner.IsServer) match.Keys.Set(i, routeKeys[i].gameObject.activeSelf);
@@ -467,8 +490,7 @@ namespace Meatgrinder.Networking
             var kind = role == 1 ? ChoiceFor(player) : MonsterKind.None;
             var definition = MonsterDefinition.Get(kind);
             var movement = definition != null ? definition.Movement : template.GetComponent<Meatgrinder.Movement.PlayerMovement>().Tuning;
-            var point = spawns[role].Points.FirstOrDefault(candidate =>
-                LocalSpawnPoints.IsClear(candidate.position, null, movement.Height, movement.Radius));
+            var point = spawns[role].ChooseInitial(null, team + 1, movement.Height, movement.Radius);
             if (point == null) throw new InvalidOperationException("No hay una aparición despejada para el equipo " + team);
             var body = CreateBody(point.position, point.rotation);
             SceneManager.MoveGameObjectToScene(body, arena);
@@ -483,6 +505,7 @@ namespace Meatgrinder.Networking
             definition?.Apply(body);
             var resolver = body.GetComponent<DamageResolverHost>().Resolver;
             resolver.FriendlyFire = friendlyFire;
+            resolver.Confirmed += RecordAssistDamage;
             resolver.Killed += AwardKill;
             foreach (var camera in body.GetComponentsInChildren<Camera>(true)) camera.enabled = false;
             foreach (var listener in body.GetComponentsInChildren<AudioListener>(true)) listener.enabled = false;
@@ -570,6 +593,11 @@ namespace Meatgrinder.Networking
 
         static void HideBodyPresentation(GameObject body)
         {
+            // Authoritative host bodies and predicted client bodies must never render
+            // their local/debug HUDs on top of the shared online presentation.
+            foreach (var hud in body.GetComponentsInChildren<CombatHud>(true)) hud.enabled = false;
+            foreach (var readout in body.GetComponentsInChildren<CombatReadout>(true)) readout.enabled = false;
+            foreach (var readout in body.GetComponentsInChildren<MovementProbeReadout>(true)) readout.enabled = false;
             foreach (var canvas in body.GetComponentsInChildren<Canvas>(true)) canvas.enabled = false;
             foreach (var renderer in body.GetComponentsInChildren<Renderer>(true)) renderer.enabled = false;
             foreach (var audio in body.GetComponentsInChildren<AudioSource>(true)) audio.Stop();
@@ -632,9 +660,32 @@ namespace Meatgrinder.Networking
             }
         }
 
+        void RecordAssistDamage(DamageInfo hit, float applied)
+        {
+            if (runner == null || !runner.IsServer || match == null || match.Phase != VersusPhase.Playing ||
+                (hit.Target is HealthComponent target && target.GetComponent<IConfirmedDeathReaction>() != null) ||
+                hit.Type == DamageType.Void || hit.AttackerId == hit.Target.StableId || hit.AttackerTeam == hit.Target.TeamId) return;
+            assistTracker.Record(hit.Target.StableId, hit.AttackerId, applied, Time.time, rules.AssistWindowSeconds);
+        }
+
         void AwardKill(DamageInfo hit)
         {
             if (match.Phase != VersusPhase.Playing) return;
+            if (hit.Target is HealthComponent environmental && environmental.GetComponent<IConfirmedDeathReaction>() != null) return;
+            var assists = assistTracker.Consume(hit.Target.StableId, hit.AttackerId, Time.time,
+                rules.AssistWindowSeconds, rules.AssistMinimumDamage);
+            if (hit.AttackerId > 0 && hit.AttackerId != hit.Target.StableId && hit.Type != DamageType.Void &&
+                hit.AttackerTeam != 0 && hit.AttackerTeam != hit.Target.TeamId)
+            {
+                foreach (var owner in seats.Keys)
+                {
+                    if (!runner.TryGetPlayerObject(owner, out var stateObject) || stateObject == null) continue;
+                    var state = stateObject.GetComponent<VersusState>();
+                    if (state == null || state.Vitality == null || !assists.Contains(state.Vitality.StableId)) continue;
+                    int total = match.MatchAssists.TryGet(owner, out var count) ? count : 0;
+                    match.MatchAssists.Set(owner, total + 1);
+                }
+            }
             string attackerName = "VACÍO", victimName = "JUGADOR";
             foreach (var owner in seats.Keys)
             {
@@ -714,6 +765,7 @@ namespace Meatgrinder.Networking
             match.MatchRoster.Clear();
             match.MatchKills.Clear();
             match.MatchDeaths.Clear();
+            match.MatchAssists.Clear();
             match.FinalScoreboard = "";
             match.KillFeed = "";
             foreach (var assignment in match.TeamByPlayer)
@@ -721,6 +773,7 @@ namespace Meatgrinder.Networking
                 match.MatchRoster.Set(assignment.Key, assignment.Value);
                 match.MatchKills.Set(assignment.Key, 0);
                 match.MatchDeaths.Set(assignment.Key, 0);
+                match.MatchAssists.Set(assignment.Key, 0);
             }
             match.Half = match.ScoreA = match.ScoreB = 0;
             match.ForfeitWinner = roundsPlayed = 0;

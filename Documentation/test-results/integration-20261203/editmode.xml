@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 23:20:15Z" end-time="2026-12-03 23:20:15Z" duration="0,4191928">
+  <test-suite type="TestSuite" id="1000" name="grinder" fullname="grinder" runstate="Runnable" testcasecount="47" result="Passed" start-time="2026-12-03 23:20:15Z" end-time="2026-12-03 23:20:15Z" duration="0.419193" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1055" name="Meatgrinder.Tests.EditMode.dll" fullname="F:/MAPAUNI/MEATGRINDER/grinder/Library/ScriptAssemblies/Meatgrinder.Tests.EditMode.dll" runstate="Runnable" testcasecount="47" result="Passed" start-time="2026-12-03 23:20:15Z" end-time="2026-12-03 23:20:15Z" duration="0.409573" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21500" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1056" name="Meatgrinder" fullname="Meatgrinder" runstate="Runnable" testcasecount="47" result="Passed" start-time="2026-12-03 23:20:15Z" end-time="2026-12-03 23:20:15Z" duration="0.407892" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1057" name="Tests" fullname="Meatgrinder.Tests" runstate="Runnable" testcasecount="47" result="Passed" start-time="2026-12-03 23:20:15Z" end-time="2026-12-03 23:20:15Z" duration="0.406506" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1049" name="ProductAssetsEditModeTests" fullname="Meatgrinder.Tests.ProductAssetsEditModeTests" classname="Meatgrinder.Tests.ProductAssetsEditModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 23:20:15Z" end-time="2026-12-03 23:20:15Z" duration="0.076052" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1050" name="AdditionalWeaponsUseIndependentInventoryAndStableSlots" fullname="Meatgrinder.Tests.ProductAssetsEditModeTests.AdditionalWeaponsUseIndependentInventoryAndStableSlots" methodname="AdditionalWeaponsUseIndependentInventoryAndStableSlots" classname="Meatgrinder.Tests.ProductAssetsEditModeTests" runstate="Runnable" seed="1652983750" result="Passed" start-time="2026-12-03 23:20:15Z" end-time="2026-12-03 23:20:15Z" duration="0.027609" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Combat] Shot machine_gun loaded 39
+]]></output>
+            </test-case>
+            <test-case id="1051" name="BaselineWeaponsLeaveAnUnarmoredPlayerTimeToRespond" fullname="Meatgrinder.Tests.ProductAssetsEditModeTests.BaselineWeaponsLeaveAnUnarmoredPlayerTimeToRespond" methodname="BaselineWeaponsLeaveAnUnarmoredPlayerTimeToRespond" classname="Meatgrinder.Tests.ProductAssetsEditModeTests" runstate="Runnable" seed="1071605874" result="Passed" start-time="2026-12-03 23:20:15Z" end-time="2026-12-03 23:20:15Z" duration="0.013679" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1052" name="ProductPrefabHasTuningIconsAmmoAndProjectileAssets" fullname="Meatgrinder.Tests.ProductAssetsEditModeTests.ProductPrefabHasTuningIconsAmmoAndProjectileAssets" methodname="ProductPrefabHasTuningIconsAmmoAndProjectileAssets" classname="Meatgrinder.Tests.ProductAssetsEditModeTests" runstate="Runnable" seed="1397055798" result="Passed" start-time="2026-12-03 23:20:15Z" end-time="2026-12-03 23:20:15Z" duration="0.017410" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1053" name="RankedAvailabilityTests" fullname="Meatgrinder.Tests.RankedAvailabilityTests" classname="Meatgrinder.Tests.RankedAvailabilityTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 23:20:15Z" end-time="2026-12-03 23:20:15Z" duration="0.327126" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1054" name="RankedRemainsUnavailableUntilRealIntegration" fullname="Meatgrinder.Tests.RankedAvailabilityTests.RankedRemainsUnavailableUntilRealIntegration" methodname="RankedRemainsUnavailableUntilRealIntegration" classname="Meatgrinder.Tests.RankedAvailabilityTests" runstate="Runnable" seed="623735051" result="Passed" start-time="2026-12-03 23:20:15Z" end-time="2026-12-03 23:20:15Z" duration="0.326083" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/pc/AppData/LocalLow/DefaultCompany/grinder\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

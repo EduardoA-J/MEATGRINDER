@@ -13,6 +13,33 @@ namespace Meatgrinder.Tests
     {
         readonly List<Object> trash = new List<Object>();
 
+        [UnityTest]
+        public IEnumerator StyleUsesConfirmedCombatDecaysAndResetsOnDeath()
+        {
+            var attacker = CreateHealth(new Vector3(700f, 296f, 0f), 100f, 71, 1);
+            var target = CreateHealth(new Vector3(700f, 297f, 0f), 100f, 72, 2);
+            var host = attacker.gameObject.AddComponent<DamageResolverHost>();
+            var style = attacker.gameObject.AddComponent<StyleMeter>();
+            yield return null;
+            var hit = new DamageInfo(71, 1, target, 20f, DamageType.Hitscan, Vector3.zero, 1, true, true, "shotgun");
+            Assert.IsTrue(host.Resolver.Apply(hit));
+            float first = style.Value;
+            Assert.Greater(first, 0);
+            Assert.IsFalse(host.Resolver.Apply(hit));
+            Assert.AreEqual(first, style.Value, .001f);
+            Assert.IsFalse(host.Resolver.Apply(new DamageInfo(71, 1, target, 10f, DamageType.Hitscan, Vector3.zero, 2, false, true, "rocket")));
+            Assert.AreEqual(first, style.Value, .001f);
+            Assert.IsTrue(host.Resolver.Apply(new DamageInfo(71, 1, target, 30f, DamageType.Explosion, Vector3.zero, 3, true, true, "rocket")));
+            Assert.Greater(style.Value - first, 30f);
+            Assert.AreEqual("C", style.Rank);
+            Assert.AreEqual(50f, target.Current, .001f);
+            float beforeDecay = style.Value;
+            style.Tick(5f);
+            Assert.Less(style.Value, beforeDecay);
+            attacker.ReceiveConfirmed(100f);
+            Assert.AreEqual(0f, style.Value, .001f);
+        }
+
         [TearDown]
         public void Cleanup()
         {

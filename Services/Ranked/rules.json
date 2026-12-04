@@ -1,0 +1,22 @@
+{
+  "version": "proposal-2026-12-03",
+  "initial_mmr": 1000,
+  "k_factor": 32,
+  "rating_scale": 400,
+  "minimum_mmr": 0,
+  "maximum_mmr": 100000,
+  "initial_window": 100,
+  "window_per_minute": 50,
+  "maximum_window": 400,
+  "maximum_latency_ms": 100,
+  "abandon_penalty": 25,
+  "reconnect_grace_seconds": 120,
+  "ranks": [
+    {"name": "Bronze", "minimum": 0},
+    {"name": "Silver", "minimum": 800},
+    {"name": "Gold", "minimum": 1100},
+    {"name": "Platinum", "minimum": 1400},
+    {"name": "Diamond", "minimum": 1700},
+    {"name": "Infernal", "minimum": 2000}
+  ]
+}

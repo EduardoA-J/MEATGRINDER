@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="18" result="Passed" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0,1337851">
+  <test-suite type="TestSuite" id="1000" name="grinder" fullname="grinder" runstate="Runnable" testcasecount="49" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.133785" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1057" name="Meatgrinder.Tests.EditMode.dll" fullname="F:/MAPAUNI/MEATGRINDER/grinder/Library/ScriptAssemblies/Meatgrinder.Tests.EditMode.dll" runstate="Runnable" testcasecount="49" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.121068" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="10484" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1058" name="Meatgrinder" fullname="Meatgrinder" runstate="Runnable" testcasecount="49" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.119780" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1059" name="Tests" fullname="Meatgrinder.Tests" runstate="Runnable" testcasecount="49" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.118993" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1002" name="CombatEditModeTests" fullname="Meatgrinder.Tests.CombatEditModeTests" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.115949" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1003" name="AssistsUseOnlyConfirmedRecentDamageAndClearAfterDeath" fullname="Meatgrinder.Tests.CombatEditModeTests.AssistsUseOnlyConfirmedRecentDamageAndClearAfterDeath" methodname="AssistsUseOnlyConfirmedRecentDamageAndClearAfterDeath" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="1176238288" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.042201" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="CadenceReloadAndEmptyMagazineFollowTheAsset" fullname="Meatgrinder.Tests.CombatEditModeTests.CadenceReloadAndEmptyMagazineFollowTheAsset" methodname="CadenceReloadAndEmptyMagazineFollowTheAsset" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="955572708" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.006957" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Combat] Shot weapon loaded 1
+]]></output>
+            </test-case>
+            <test-case id="1004" name="ConfirmedDamageReportsEffectiveHealthAndArmorLost" fullname="Meatgrinder.Tests.CombatEditModeTests.ConfirmedDamageReportsEffectiveHealthAndArmorLost" methodname="ConfirmedDamageReportsEffectiveHealthAndArmorLost" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="2028199379" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.002241" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="DamageTypesCoverTheFourChannels" fullname="Meatgrinder.Tests.CombatEditModeTests.DamageTypesCoverTheFourChannels" methodname="DamageTypesCoverTheFourChannels" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="1170021551" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.002539" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="DefinitionExposesTheWeaponCatalog" fullname="Meatgrinder.Tests.CombatEditModeTests.DefinitionExposesTheWeaponCatalog" methodname="DefinitionExposesTheWeaponCatalog" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="1669318003" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.005047" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="DrawBlocksTheShotAndLeavesTheOtherMagazine" fullname="Meatgrinder.Tests.CombatEditModeTests.DrawBlocksTheShotAndLeavesTheOtherMagazine" methodname="DrawBlocksTheShotAndLeavesTheOtherMagazine" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="497913374" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.001604" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Combat] Shot weapon loaded 3
+]]></output>
+            </test-case>
+            <test-case id="1015" name="EmptyWeaponDoesNotDamageTheTarget" fullname="Meatgrinder.Tests.CombatEditModeTests.EmptyWeaponDoesNotDamageTheTarget" methodname="EmptyWeaponDoesNotDamageTheTarget" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="1535045250" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.002377" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="FriendlyFireBlocksTheSameTeam" fullname="Meatgrinder.Tests.CombatEditModeTests.FriendlyFireBlocksTheSameTeam" methodname="FriendlyFireBlocksTheSameTeam" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="1416468077" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.000470" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="MissingAuthorityDoesNotChangeHealth" fullname="Meatgrinder.Tests.CombatEditModeTests.MissingAuthorityDoesNotChangeHealth" methodname="MissingAuthorityDoesNotChangeHealth" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="1595024416" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.000368" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="PartialDamageStopsAtZeroAndRaisesOneDeath" fullname="Meatgrinder.Tests.CombatEditModeTests.PartialDamageStopsAtZeroAndRaisesOneDeath" methodname="PartialDamageStopsAtZeroAndRaisesOneDeath" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="1725475345" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.000773" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="ProjectileAdvancesAtTheAssetSpeedAndStopsOnAWall" fullname="Meatgrinder.Tests.CombatEditModeTests.ProjectileAdvancesAtTheAssetSpeedAndStopsOnAWall" methodname="ProjectileAdvancesAtTheAssetSpeedAndStopsOnAWall" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="322915239" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.009253" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="SameConfirmationDoesNotApplyTwice" fullname="Meatgrinder.Tests.CombatEditModeTests.SameConfirmationDoesNotApplyTwice" methodname="SameConfirmationDoesNotApplyTwice" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="751216955" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.000533" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="ShooterIsExcludedFromTheBlast" fullname="Meatgrinder.Tests.CombatEditModeTests.ShooterIsExcludedFromTheBlast" methodname="ShooterIsExcludedFromTheBlast" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="150344396" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.001792" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="SpreadLeavesTheCenterAndFalloffDropsWithDistance" fullname="Meatgrinder.Tests.CombatEditModeTests.SpreadLeavesTheCenterAndFalloffDropsWithDistance" methodname="SpreadLeavesTheCenterAndFalloffDropsWithDistance" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="1957921909" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.003609" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="SwitchingBackDoesNotSpendAnotherRound" fullname="Meatgrinder.Tests.CombatEditModeTests.SwitchingBackDoesNotSpendAnotherRound" methodname="SwitchingBackDoesNotSpendAnotherRound" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="806805865" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.001313" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Combat] Shot weapon loaded 3
+]]></output>
+            </test-case>
+            <test-case id="1014" name="ViewmodelKickDoesNotChangeTheRay" fullname="Meatgrinder.Tests.CombatEditModeTests.ViewmodelKickDoesNotChangeTheRay" methodname="ViewmodelKickDoesNotChangeTheRay" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="1465090429" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.005311" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="WallStopsTheShotgun" fullname="Meatgrinder.Tests.CombatEditModeTests.WallStopsTheShotgun" methodname="WallStopsTheShotgun" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="273207577" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.000754" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="ZeroRecoilLeavesTheCamera" fullname="Meatgrinder.Tests.CombatEditModeTests.ZeroRecoilLeavesTheCamera" methodname="ZeroRecoilLeavesTheCamera" classname="Meatgrinder.Tests.CombatEditModeTests" runstate="Runnable" seed="543783977" result="Passed" start-time="2026-12-03 23:24:39Z" end-time="2026-12-03 23:24:39Z" duration="0.002366" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/pc/AppData/LocalLow/DefaultCompany/grinder\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

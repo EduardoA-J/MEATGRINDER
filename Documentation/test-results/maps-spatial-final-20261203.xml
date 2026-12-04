@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Passed" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 23:19:25Z" end-time="2026-12-03 23:19:34Z" duration="8,447281">
+  <test-suite type="TestSuite" id="1045" name="grinder" fullname="grinder" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-03 23:19:25Z" end-time="2026-12-03 23:19:34Z" duration="8.447281" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1039" name="Meatgrinder.Tests.PlayMode.dll" fullname="F:/MAPAUNI/MEATGRINDER/grinder/Library/ScriptAssemblies/Meatgrinder.Tests.PlayMode.dll" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-03 23:19:25Z" end-time="2026-12-03 23:19:34Z" duration="8.434440" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="4848" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1040" name="Meatgrinder" fullname="Meatgrinder" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-03 23:19:25Z" end-time="2026-12-03 23:19:34Z" duration="8.432798" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1041" name="Tests" fullname="Meatgrinder.Tests" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-03 23:19:25Z" end-time="2026-12-03 23:19:34Z" duration="8.431307" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1006" name="MapLayoutPlayModeTests" fullname="Meatgrinder.Tests.MapLayoutPlayModeTests" classname="Meatgrinder.Tests.MapLayoutPlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-03 23:19:25Z" end-time="2026-12-03 23:19:31Z" duration="6.054305" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1008" name="CastleFloorHoldsThePlayer" fullname="Meatgrinder.Tests.MapLayoutPlayModeTests.CastleFloorHoldsThePlayer" methodname="CastleFloorHoldsThePlayer" classname="Meatgrinder.Tests.MapLayoutPlayModeTests" runstate="Runnable" seed="826646303" result="Passed" start-time="2026-12-03 23:19:25Z" end-time="2026-12-03 23:19:27Z" duration="2.294805" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="RuinsFloorHoldsThePlayer" fullname="Meatgrinder.Tests.MapLayoutPlayModeTests.RuinsFloorHoldsThePlayer" methodname="RuinsFloorHoldsThePlayer" classname="Meatgrinder.Tests.MapLayoutPlayModeTests" runstate="Runnable" seed="71839054" result="Passed" start-time="2026-12-03 23:19:27Z" end-time="2026-12-03 23:19:29Z" duration="1.298371" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="SlaughterhouseKeepsTheRampAndTheFloor" fullname="Meatgrinder.Tests.MapLayoutPlayModeTests.SlaughterhouseKeepsTheRampAndTheFloor" methodname="SlaughterhouseKeepsTheRampAndTheFloor" classname="Meatgrinder.Tests.MapLayoutPlayModeTests" runstate="Runnable" seed="1026582983" result="Passed" start-time="2026-12-03 23:19:29Z" end-time="2026-12-03 23:19:30Z" duration="1.246874" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="VoidHasNoGroundPlaneAndHoldsTheCore" fullname="Meatgrinder.Tests.MapLayoutPlayModeTests.VoidHasNoGroundPlaneAndHoldsTheCore" methodname="VoidHasNoGroundPlaneAndHoldsTheCore" classname="Meatgrinder.Tests.MapLayoutPlayModeTests" runstate="Runnable" seed="1733289576" result="Passed" start-time="2026-12-03 23:19:30Z" end-time="2026-12-03 23:19:31Z" duration="1.195228" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1011" name="MapSpatialAuditPlayModeTests" fullname="Meatgrinder.Tests.MapSpatialAuditPlayModeTests" classname="Meatgrinder.Tests.MapSpatialAuditPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 23:19:31Z" end-time="2026-12-03 23:19:34Z" duration="2.363569" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1012" name="ReportSpawnSightlinesAndPickupSupportInAllMaps" fullname="Meatgrinder.Tests.MapSpatialAuditPlayModeTests.ReportSpawnSightlinesAndPickupSupportInAllMaps" methodname="ReportSpawnSightlinesAndPickupSupportInAllMaps" classname="Meatgrinder.Tests.MapSpatialAuditPlayModeTests" runstate="Runnable" seed="1955402098" result="Passed" start-time="2026-12-03 23:19:31Z" end-time="2026-12-03 23:19:34Z" duration="2.361901" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Map audit] M01_TheSlaughterhouse
+  sight Spawn_Human_A -> Spawn_Monster_A: covered
+  sight Spawn_Human_A -> Spawn_Monster_B: covered
+  sight Spawn_Human_B -> Spawn_Monster_A: covered
+  sight Spawn_Human_B -> Spawn_Monster_B: covered
+  pickup Pickup_Armor_Catwalk @ (0.00, 6.45, 74.00): support 0,55m PB_CraneDeck
+  pickup Pickup_Berserk_West @ (-74.00, -0.75, 14.00): support 0,55m PB_WestPit
+  pickup Pickup_Haste_Dock @ (0.00, 0.45, -28.00): support 0,55m PB_SouthDock
+  pickup Pickup_Health_West @ (-54.00, 0.45, 2.00): support 0,55m PB_WestHall
+  pickup Pickup_Invulnerability_Cold @ (58.00, 0.45, 28.00): support 0,55m PB_EastCold
+  pickup Pickup_Megahealth_Kill @ (-20.00, 0.45, 60.00): support 0,55m PB_KillFloor
+  pickup Pickup_Quad_Arena @ (2.00, 0.45, 64.00): support 0,44m Cube
+  pickup Pickup_Regeneration_Hall @ (-52.00, 0.45, 28.00): support 0,55m PB_WestHall
+  pickup Pickup_Rockets_East @ (62.00, 0.45, 8.00): support 0,55m PB_EastCold
+  pickup Supply_LightningGun @ (0.00, 6.45, 70.00): support 0,55m PB_CraneDeck
+  pickup Supply_MachineGun @ (-50.00, 0.45, 2.00): support 0,55m PB_WestHall
+  pickup Supply_Rocket @ (-11.00, 0.50, -36.00): support 0,60m PB_SouthDock
+  pickup Supply_Rockets @ (-9.00, 0.50, -36.00): support 0,60m PB_SouthDock
+  pickup Supply_Shells_0 @ (-18.00, 0.50, -38.00): support 0,60m PB_SouthDock
+  pickup Supply_Shells_1 @ (20.00, 0.50, -40.00): support 0,60m PB_SouthDock
+  pickup Supply_Shotgun_0 @ (-14.00, 0.50, -38.00): support 0,60m PB_SouthDock
+  pickup Supply_Shotgun_1 @ (24.00, 0.50, -40.00): support 0,60m PB_SouthDock
+  pickup Supply_SuperShotgun @ (58.00, 0.45, 8.00): support 0,55m PB_EastCold
+[Map audit] M02_CastleOfTheDamned
+  sight Spawn_Human_A -> Spawn_Monster_A: covered
+  sight Spawn_Human_A -> Spawn_Monster_B: covered
+  sight Spawn_Human_B -> Spawn_Monster_A: covered
+  sight Spawn_Human_B -> Spawn_Monster_B: covered
+  pickup Pickup_Armor_Bridge @ (0.00, 12.45, 150.00): support 0,55m PB_Battlement
+  pickup Pickup_Berserk_Hall @ (0.00, 0.45, 92.00): support 0,55m PB_GreatHall
+  pickup Pickup_Haste_Barbican @ (2.00, 0.45, -190.00): support 0,55m PB_SouthBarbican
+  pickup Pickup_Health_South @ (0.00, 0.45, -62.00): support 0,55m PB_Bailey
+  pickup Pickup_Invulnerability_Chapel @ (46.00, 1.25, 8.00): support 0,75m PB_Chapel
+  pickup Pickup_Megahealth_Hall @ (0.00, 1.05, 78.00): support 1,15m PB_GreatHall
+  pickup Pickup_Quad_Court @ (10.00, 0.45, -6.00): support 0,55m PB_Bailey
+  pickup Pickup_Regeneration_Crypt @ (2.00, -1.85, -108.00): support 0,65m PB_Crypt
+  pickup Pickup_Rockets_Yard @ (46.00, 1.05, 10.00): support 0,55m PB_Chapel
+  pickup Supply_LightningGun @ (-4.00, 12.45, 150.00): support 0,55m PB_Battlement
+  pickup Supply_MachineGun @ (-4.00, 0.45, -62.00): support 0,55m PB_Bailey
+  pickup Supply_Rocket @ (-43.00, 0.50, -26.00): support 0,60m PB_Bailey
+  pickup Supply_Rockets @ (-41.00, 0.50, -26.00): support 0,60m PB_Bailey
+  pickup Supply_Shells_0 @ (-50.00, 0.50, -28.00): support 0,60m PB_Bailey
+  pickup Supply_Shells_1 @ (50.00, 0.50, -26.00): support 0,60m PB_Bailey
+  pickup Supply_Shotgun_0 @ (-46.00, 0.50, -28.00): support 0,60m PB_Bailey
+  pickup Supply_Shotgun_1 @ (54.00, 0.50, -26.00): support 0,60m PB_Bailey
+  pickup Supply_SuperShotgun @ (50.00, 1.05, 10.00): support 0,55m PB_Chapel
+[Map audit] M03_RuinsOfTheForgotten
+  sight Spawn_Human_A -> Spawn_Monster_A: covered
+  sight Spawn_Human_A -> Spawn_Monster_B: covered
+  sight Spawn_Human_B -> Spawn_Monster_A: covered
+  sight Spawn_Human_B -> Spawn_Monster_B: covered
+  pickup Pickup_Armor_Temple @ (0.00, 4.05, 74.00): support 0,55m PB_TempleFloor
+  pickup Pickup_Berserk_West @ (-36.00, 2.85, 8.00): support 0,55m PB_WestTerrace
+  pickup Pickup_Haste_Bridge @ (-10.00, 7.65, 70.00): support 0,55m PB_SkyBridge
+  pickup Pickup_Health_Bowl @ (0.00, -1.35, 1.00): support 0,55m PB_Bowl
+  pickup Pickup_Invulnerability_Terrace @ (36.00, 3.75, -13.00): support 0,55m PB_EastTerrace
+  pickup Pickup_Megahealth_Temple @ (0.00, 4.05, 62.00): support 0,55m PB_TempleFloor
+  pickup Pickup_Quad_Bridge @ (0.00, 7.65, 70.00): support 0,39m GratingDeck
+  pickup Pickup_Regeneration_Bowl @ (-5.00, -1.35, 5.00): support 0,55m PB_Bowl
+  pickup Pickup_Rockets_East @ (40.00, 3.75, 0.00): support 0,55m PB_EastTerrace
+  pickup Supply_LightningGun @ (-6.00, 7.65, 70.00): support 0,55m PB_SkyBridge
+  pickup Supply_MachineGun @ (-32.00, 2.85, 8.00): support 0,55m PB_WestTerrace
+  pickup Supply_Rocket @ (-31.00, 2.90, 24.00): support 0,60m PB_WestTerrace
+  pickup Supply_Rockets @ (-29.00, 2.90, 24.00): support 0,60m PB_WestTerrace
+  pickup Supply_Shells_0 @ (-38.00, 2.90, 22.00): support 0,60m PB_WestTerrace
+  pickup Supply_Shells_1 @ (38.00, 3.80, -2.00): support 0,60m PB_EastTerrace
+  pickup Supply_Shotgun_0 @ (-34.00, 2.90, 22.00): support 0,60m PB_WestTerrace
+  pickup Supply_Shotgun_1 @ (42.00, 3.80, -2.00): support 0,60m PB_EastTerrace
+  pickup Supply_SuperShotgun @ (36.00, 3.75, 0.00): support 0,55m PB_EastTerrace
+[Map audit] M04_TheLongestVoid
+  sight Spawn_Human_A -> Spawn_Monster_A: covered
+  sight Spawn_Human_A -> Spawn_Monster_B: covered
+  sight Spawn_Human_B -> Spawn_Monster_A: covered
+  sight Spawn_Human_B -> Spawn_Monster_B: covered
+  pickup Pickup_Armor_High @ (0.00, 11.00, 42.00): support 0,60m PB_Crown
+  pickup Pickup_Berserk_West @ (-40.00, 3.50, -2.00): support 0,60m PB_WestIsle
+  pickup Pickup_Haste_East @ (38.00, 10.70, 2.00): support 0,60m PB_EastIsle
+  pickup Pickup_Health_Core @ (-7.00, 6.50, 2.00): support 0,60m PB_Core
+  pickup Pickup_Invulnerability_Core @ (0.00, 6.50, 10.00): support 0,60m PB_Core
+  pickup Pickup_Megahealth_High @ (28.00, 10.70, 34.00): support 0,60m PB_Satellite
+  pickup Pickup_Quad_East @ (44.00, 10.70, 2.00): support 0,60m PB_EastIsle
+  pickup Pickup_Regeneration_West @ (-38.00, 3.50, -2.00): support 0,60m PB_WestIsle
+  pickup Pickup_Rockets_South @ (6.00, 6.50, -38.00): support 0,60m PB_SouthIsle
+  pickup Supply_LightningGun @ (42.00, 10.70, 6.00): support 0,60m PB_EastIsle
+  pickup Supply_MachineGun @ (-36.00, 3.50, -2.00): support 0,60m PB_WestIsle
+  pickup Supply_Rocket @ (0.00, 6.50, -2.00): support 0,60m PB_Core
+  pickup Supply_Rockets @ (2.00, 6.50, -2.00): support 0,60m PB_Core
+  pickup Supply_Shells_0 @ (-7.00, 6.50, -4.00): support 0,60m PB_Core
+  pickup Supply_Shells_1 @ (4.00, 6.50, 7.00): support 0,60m PB_Core
+  pickup Supply_Shotgun_0 @ (-3.00, 6.50, -4.00): support 0,60m PB_Core
+  pickup Supply_Shotgun_1 @ (8.00, 6.50, 7.00): support 0,60m PB_Core
+  pickup Supply_SuperShotgun @ (6.00, 6.50, -34.00): support 0,60m PB_SouthIsle
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1035" name="SpawnSafetyPlayModeTests" fullname="Meatgrinder.Tests.SpawnSafetyPlayModeTests" classname="Meatgrinder.Tests.SpawnSafetyPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 23:19:34Z" end-time="2026-12-03 23:19:34Z" duration="0.007577" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1036" name="SpawnPrefersCoverThenDistanceFromLiveOpponents" fullname="Meatgrinder.Tests.SpawnSafetyPlayModeTests.SpawnPrefersCoverThenDistanceFromLiveOpponents" methodname="SpawnPrefersCoverThenDistanceFromLiveOpponents" classname="Meatgrinder.Tests.SpawnSafetyPlayModeTests" runstate="Runnable" seed="1065288565" result="Passed" start-time="2026-12-03 23:19:34Z" end-time="2026-12-03 23:19:34Z" duration="0.005978" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/pc/AppData/LocalLow/DefaultCompany/grinder\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

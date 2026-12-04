@@ -378,6 +378,10 @@ namespace Meatgrinder.Editor
         public static void BuildMultiplayerWindows() => BuildWindows("Builds/MultiplayerProduct",
             Path.GetFullPath(Path.Combine(Application.dataPath, "../../Documentation/build-results/multiplayer-windows.txt")));
 
+        // Keep verification builds separate from the existing product build and report.
+        public static void BuildMultiplayerVerification() => BuildWindows("Builds/MultiplayerVerification",
+            Path.GetFullPath(Path.Combine(Application.dataPath, "../Logs/multiplayer-verification-build.txt")));
+
         static void BuildWindows(string folder, string reportPath)
         {
             Directory.CreateDirectory(folder);

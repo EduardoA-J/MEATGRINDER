@@ -10,6 +10,7 @@ using Meatgrinder.Combat;
 using Meatgrinder.Core;
 using Meatgrinder.Pickups;
 using Meatgrinder.Players;
+using Meatgrinder.Presentation;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -118,6 +119,7 @@ namespace Meatgrinder.Networking
                 StartMatch();
             }
             await WaitProbe(() => match != null && match.Phase == VersusPhase.Playing && viewedPlayer != null, "inicio de partida de monstruos");
+            await VerifyLocalHud();
             await WaitProbe(() => GetProbeAvatars().Length == roster, "réplica del roster completo");
             var avatars = GetProbeAvatars();
             if (avatars.Count(avatar => avatar.Monster) != roster / 2 ||
@@ -144,15 +146,25 @@ namespace Meatgrinder.Networking
                         throw new InvalidOperationException("Perfil, hitbox, melee, modelo o restricción de arma incorrectos");
                 }
                 var target = switched;
-                var attacker = viewedPlayer.Vitality;
+                var humans = avatars.Where(avatar => !avatar.Monster).OrderBy(avatar => avatar.Object.InputAuthority.PlayerId).ToArray();
+                var attacker = humans[0].Vitality;
+                var assister = humans[1];
                 await WaitProbe(() => ChoiceFor(target.Object.InputAuthority) == newKind, "nueva elección en juego");
                 await WaitProbe(() => !target.Vitality.IsSpawnProtected, "protección de aparición");
+                if (!assister.Vitality.GetComponent<DamageResolverHost>().Resolver.Apply(new DamageInfo(assister.Vitality.StableId,
+                        assister.Vitality.TeamId, target.Vitality, 25, DamageType.Melee, target.Position, 9100, true, true, "assist-probe")))
+                    throw new InvalidOperationException("No se confirmó el daño previo de asistencia");
                 if (!attacker.GetComponent<DamageResolverHost>().Resolver.Apply(new DamageInfo(attacker.StableId,
                         attacker.TeamId, target.Vitality, 1000, DamageType.Melee, target.Position, 9101, true, true, "roster-probe")))
                     throw new InvalidOperationException("No se confirmó la baja rival");
             }
+            var assisterRef = avatars.Where(avatar => !avatar.Monster).OrderBy(avatar => avatar.Object.InputAuthority.PlayerId)
+                .Select(avatar => avatar.Object.InputAuthority).Skip(1).First();
+            await WaitProbe(() => match.MatchAssists.TryGet(assisterRef, out var count) && count == 1,
+                "asistencia confirmada y replicada");
             await WaitProbe(() => switched.Archetype == newKind && switched.Health == MonsterDefinition.Get(newKind).Health.MaxHealth,
                 "cambio de clase al reaparecer");
+            await VerifyLocalHud();
             await AcknowledgeProbe(host, 1, roster);
             Debug.Log("[VersusProbe] Monster selection changed on respawn");
             if (host && match.Mode == VersusMode.Private) match.Deadline = TickTimer.CreateFromSeconds(runner, 2f);
@@ -206,6 +218,24 @@ namespace Meatgrinder.Networking
             }
             await WaitProbe(() => probeAcknowledgements.Count(entry => entry.Value >= step) == roster - 1,
                 "confirmaciones de los clientes para el paso " + step);
+        }
+
+        async Task VerifyLocalHud()
+        {
+            await WaitProbe(() => viewedPlayer != null && viewedPlayer.Object != null &&
+                viewedPlayer.Object.InputAuthority == runner.LocalPlayer && vitalsCanvas.enabled &&
+                combatVitals.HealthReadout == $"{Mathf.CeilToInt(viewedPlayer.Health)} <size=19>/ {viewedPlayer.MaxHealth:0}</size>" &&
+                combatVitals.ArmorReadout == $"{Mathf.CeilToInt(viewedPlayer.Armor)} <size=19>/ {viewedPlayer.MaxArmor:0}</size>" &&
+                matchReadout.text.Contains(viewedPlayer.Monster ? "DEMONIOS" : "MARINES") &&
+                !string.IsNullOrEmpty(inventoryReadout.text),
+                "HUD del jugador local y valores replicados");
+            if (viewedPlayer.Body != null &&
+                (viewedPlayer.Body.GetComponentsInChildren<Canvas>(true).Any(canvas => canvas.enabled) ||
+                 viewedPlayer.Body.GetComponentsInChildren<CombatHud>(true).Any(hud => hud.enabled) ||
+                 viewedPlayer.Body.GetComponentsInChildren<CombatReadout>(true).Any(readout => readout.enabled) ||
+                 viewedPlayer.Body.GetComponentsInChildren<MovementProbeReadout>(true).Any(readout => readout.enabled)))
+                throw new InvalidOperationException("Un HUD del cuerpo se superpone al HUD online");
+            Debug.Log("[VersusProbe] Local player ownership and shared HUD values confirmed");
         }
 
         void ReceiveProbeAck(NetworkRunner current, PlayerRef player, ReliableKey key, ReadOnlySpan<byte> data)

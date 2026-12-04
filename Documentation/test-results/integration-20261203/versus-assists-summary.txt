@@ -1,0 +1,32 @@
+client-1.log
+[VersusProbe] Connected client
+[VersusProbe] Lobby players: 4
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Validated balanced roster and both archetypes: 4
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Monster selection changed on respawn
+[VersusProbe] PASS client
+client-2.log
+[VersusProbe] Connected client
+[VersusProbe] Lobby players: 4
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Validated balanced roster and both archetypes: 4
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Monster selection changed on respawn
+[VersusProbe] PASS client
+client-3.log
+[VersusProbe] Connected client
+[VersusProbe] Lobby players: 4
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Validated balanced roster and both archetypes: 4
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Monster selection changed on respawn
+[VersusProbe] PASS client
+host.log
+[VersusProbe] Connected host
+[VersusProbe] Lobby players: 4
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Validated balanced roster and both archetypes: 4
+[VersusProbe] Local player ownership and shared HUD values confirmed
+[VersusProbe] Monster selection changed on respawn
+[VersusProbe] PASS host

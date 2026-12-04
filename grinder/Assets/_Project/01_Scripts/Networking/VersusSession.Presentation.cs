@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Text;
 using Fusion;
+using Meatgrinder.Combat;
 using Meatgrinder.Pickups;
 using Meatgrinder.Players;
 using Meatgrinder.Presentation;
@@ -13,7 +14,7 @@ namespace Meatgrinder.Networking
     public sealed partial class VersusSession
     {
         UnityEngine.UI.Text matchReadout, inventoryReadout, powerReadout, lifeReadout, scoreboard, pickupReadout;
-        UnityEngine.UI.Text killFeed;
+        UnityEngine.UI.Text killFeed, styleReadout;
         UnityEngine.UI.Image confirmedHit, damageFlash, voidShade;
         AudioSource confirmedAudio;
         PresentationTheme theme;
@@ -50,6 +51,8 @@ namespace Meatgrinder.Networking
                 new Vector2(390, 290), 19, GameUi.Paper, TextAnchor.UpperRight, UiFontRole.System);
             killFeed = GameUi.Text(root, "KillFeed", "", Vector2.up, Vector2.up, new Vector2(30, -110),
                 new Vector2(500, 160), 18, GameUi.Paper, TextAnchor.UpperLeft, UiFontRole.System);
+            styleReadout = GameUi.Text(root, "Style", "", Vector2.up, Vector2.up, new Vector2(30, -280),
+                new Vector2(300, 42), 22, GameUi.Accent, TextAnchor.MiddleLeft, UiFontRole.System);
             lifeReadout = GameUi.Text(root, "LifeState", "", new Vector2(.5f, .5f), new Vector2(.5f, .5f),
                 new Vector2(0, -90), new Vector2(900, 150), 30, GameUi.Paper, TextAnchor.MiddleCenter, UiFontRole.System);
             pickupReadout = GameUi.Text(root, "Pickup", "", new Vector2(.5f, .5f), new Vector2(.5f, .5f),
@@ -93,13 +96,14 @@ namespace Meatgrinder.Networking
 
         string BuildScoreboard()
         {
-            var board = new StringBuilder("EQUIPO   JUGADOR          BAJAS   MUERTES\n");
+            var board = new StringBuilder("EQUIPO   JUGADOR          BAJAS   ASIST.   MUERTES\n");
             if (runner == null) return board.ToString();
             foreach (var assignment in match.MatchRoster.OrderBy(entry => (int)entry.Value).ThenBy(entry => entry.Key.PlayerId))
             {
                 var player = assignment.Key;
                 board.Append(assignment.Value == VersusTeam.Marines ? "A        " : "B        ").Append("P").Append(player.PlayerId)
                     .Append("                ").Append(match.MatchKills.TryGet(player, out var kills) ? kills : 0)
+                    .Append("       ").Append(match.MatchAssists.TryGet(player, out var assists) ? assists : 0)
                     .Append("       ").Append(match.MatchDeaths.TryGet(player, out var deaths) ? deaths : 0).AppendLine();
             }
             return board.ToString();
@@ -127,6 +131,7 @@ namespace Meatgrinder.Networking
             }
             if (viewedPlayer == null) return;
             var player = viewedPlayer;
+            styleReadout.text = player.StyleValue > 0 ? $"ESTILO  {StyleMeter.RankLabel(player.StyleRank)}  /  {player.StyleValue:0}" : "";
             killFeed.text = match.KillFeed;
             if (ownerWeaponRig == null && player.Body != null && view != null)
             {

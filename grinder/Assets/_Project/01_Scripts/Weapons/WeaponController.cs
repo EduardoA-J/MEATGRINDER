@@ -36,6 +36,27 @@ namespace Meatgrinder.Weapons
         public int SlotCount => ready ? slots.Length : 0;
         public WeaponDefinition DefinitionAt(int index) => loadout != null && index >= 0 && index < loadout.Length ? loadout[index] : null;
 
+        // Stable across players regardless of the order in which pickups were collected.
+        public static int SlotForWeapon(string id) => id switch
+        {
+            "shotgun" => 1,
+            "rocket_launcher" => 2,
+            "machine_gun" => 3,
+            "super_shotgun" => 4,
+            "lightning_gun" => 5,
+            _ => 0
+        };
+
+        public static string WeaponForSlot(int slot) => slot switch
+        {
+            1 => "shotgun",
+            2 => "rocket_launcher",
+            3 => "machine_gun",
+            4 => "super_shotgun",
+            5 => "lightning_gun",
+            _ => string.Empty
+        };
+
         void Awake()
         {
             Initialize();

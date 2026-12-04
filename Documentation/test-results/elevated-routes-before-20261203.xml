@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Failed(Child)" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-04 01:20:47Z" end-time="2026-12-04 01:20:57Z" duration="9,7984898">
+  <test-suite type="TestSuite" id="1048" name="grinder" fullname="grinder" runstate="Runnable" testcasecount="30" result="Failed" site="Child" start-time="2026-12-04 01:20:47Z" end-time="2026-12-04 01:20:57Z" duration="9.798490" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1042" name="Meatgrinder.Tests.PlayMode.dll" fullname="F:/MAPAUNI/MEATGRINDER/grinder/Library/ScriptAssemblies/Meatgrinder.Tests.PlayMode.dll" runstate="Runnable" testcasecount="30" result="Failed" site="Child" start-time="2026-12-04 01:20:47Z" end-time="2026-12-04 01:20:57Z" duration="9.788467" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="8572" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1043" name="Meatgrinder" fullname="Meatgrinder" runstate="Runnable" testcasecount="30" result="Failed" site="Child" start-time="2026-12-04 01:20:47Z" end-time="2026-12-04 01:20:57Z" duration="9.787552" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1044" name="Tests" fullname="Meatgrinder.Tests" runstate="Runnable" testcasecount="30" result="Failed" site="Child" start-time="2026-12-04 01:20:47Z" end-time="2026-12-04 01:20:57Z" duration="9.786928" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1004" name="ElevatedRoutePlayModeTests" fullname="Meatgrinder.Tests.ElevatedRoutePlayModeTests" classname="Meatgrinder.Tests.ElevatedRoutePlayModeTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-04 01:20:47Z" end-time="2026-12-04 01:20:57Z" duration="9.784427" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1005" name="RuinsBothTempleStairsReachTheBridge" fullname="Meatgrinder.Tests.ElevatedRoutePlayModeTests.RuinsBothTempleStairsReachTheBridge" methodname="RuinsBothTempleStairsReachTheBridge" classname="Meatgrinder.Tests.ElevatedRoutePlayModeTests" runstate="Runnable" seed="1308207993" result="Failed" start-time="2026-12-04 01:20:47Z" end-time="2026-12-04 01:20:52Z" duration="5.338071" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  M03 west bridge stairs did not reach the destination; final position (-8.00, 6.37, 67.52)
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at Meatgrinder.Tests.ElevatedRoutePlayModeTests+<Walk>d__3.MoveNext () [0x00179] in F:\MAPAUNI\MEATGRINDER\grinder\Assets\_Project\Tests\PlayMode\ElevatedRoutePlayModeTests.cs:63
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1006" name="VoidEastStairsReachTheRaisedIsland" fullname="Meatgrinder.Tests.ElevatedRoutePlayModeTests.VoidEastStairsReachTheRaisedIsland" methodname="VoidEastStairsReachTheRaisedIsland" classname="Meatgrinder.Tests.ElevatedRoutePlayModeTests" runstate="Runnable" seed="293669967" result="Failed" start-time="2026-12-04 01:20:52Z" end-time="2026-12-04 01:20:57Z" duration="4.430229" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  M04 east island stairs did not reach the destination; final position (28.00, -148.15, 33.59)
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at Meatgrinder.Tests.ElevatedRoutePlayModeTests+<Walk>d__3.MoveNext () [0x00179] in F:\MAPAUNI\MEATGRINDER\grinder\Assets\_Project\Tests\PlayMode\ElevatedRoutePlayModeTests.cs:63
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@1405238725ab\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[Saving results to: C:/Users/pc/AppData/LocalLow/DefaultCompany/grinder\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

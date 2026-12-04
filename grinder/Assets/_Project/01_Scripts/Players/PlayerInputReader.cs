@@ -17,6 +17,7 @@ namespace Meatgrinder.Players
         InputAction reloadAction;
         InputAction slot1Action;
         InputAction slot2Action;
+        InputAction slot3Action, slot4Action, slot5Action;
         InputAction meleeAction;
         InputAction sprintAction;
         InputAction crouchAction;
@@ -30,18 +31,21 @@ namespace Meatgrinder.Players
         public bool ExternalInput { get; set; }
         Vector2 externalMove;
         bool externalJump, externalSprint, externalCrouch;
+        bool externalAttackHeld;
+        public bool AttackHeld => ExternalInput ? externalAttackHeld : attackAction != null && attackAction.IsPressed();
         public Vector2 Move => ExternalInput ? externalMove : moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
         public bool JumpHeld => ExternalInput ? externalJump : jumpAction != null && jumpAction.IsPressed();
         public Vector2 LookDelta => lookDelta;
         public bool SprintHeld => ExternalInput ? externalSprint : sprintAction != null && sprintAction.IsPressed();
         public bool CrouchHeld => ExternalInput ? externalCrouch : crouchAction != null && crouchAction.IsPressed();
 
-        public void SetExternalInput(Vector2 move, bool jump, bool sprint, bool crouch, bool attack, bool reload, bool melee, int slot)
+        public void SetExternalInput(Vector2 move, bool jump, bool sprint, bool crouch, bool attack, bool reload, bool melee, int slot, bool attackHeld = false)
         {
             externalMove = move;
             externalJump = jump;
             externalSprint = sprint;
             externalCrouch = crouch;
+            externalAttackHeld = attackHeld;
             attackLatched |= attack;
             reloadLatched |= reload;
             meleeLatched |= melee;
@@ -119,6 +123,9 @@ namespace Meatgrinder.Players
             {
                 slotLatched = 2;
             }
+            if (slot3Action != null && slot3Action.WasPressedThisFrame()) slotLatched = 3;
+            if (slot4Action != null && slot4Action.WasPressedThisFrame()) slotLatched = 4;
+            if (slot5Action != null && slot5Action.WasPressedThisFrame()) slotLatched = 5;
 
             if (meleeAction != null && meleeAction.WasPressedThisFrame())
             {
@@ -160,6 +167,9 @@ namespace Meatgrinder.Players
             reloadAction = playerMap.FindAction("Reload");
             slot1Action = playerMap.FindAction("WeaponSlot1");
             slot2Action = playerMap.FindAction("WeaponSlot2");
+            slot3Action = playerMap.FindAction("WeaponSlot3");
+            slot4Action = playerMap.FindAction("WeaponSlot4");
+            slot5Action = playerMap.FindAction("WeaponSlot5");
             meleeAction = playerMap.FindAction("Melee", false);
             sprintAction = playerMap.FindAction("Sprint", false);
             crouchAction = playerMap.FindAction("Crouch", false);

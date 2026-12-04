@@ -14,6 +14,10 @@ namespace Meatgrinder.Networking
         public GameObject MarineVisualPrefab;
         [Tooltip("Host-validated hitscan rewind limit. PENDIENTE: latency/balance playtest.")]
         [Range(0, .3f)] public float MaxHitscanRewindSeconds = .2f;
+        [Tooltip("PENDIENTE: contribution window for assists, seconds before a confirmed kill.")]
+        [Min(0)] public float AssistWindowSeconds = 8f;
+        [Tooltip("PENDIENTE: minimum effective health and armor damage in the assist window.")]
+        [Min(0)] public float AssistMinimumDamage = 20f;
         [Tooltip("Clean prefab source; avoids cloning runtime HUD/audio from an awakened scene player.")]
         public GameObject CombatantPrefab;
         [Tooltip("Room codes are scoped to a Photon region. PENDIENTE: deployment region review.")]

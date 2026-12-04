@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b66f1dfb79f1434eb214404b72e439a5, type: 3}
+  m_Name: StyleTuning
+  m_EditorClassIdentifier: Meatgrinder.Combat::Meatgrinder.Combat.StyleTuning
+  PointsPerDamage: 1
+  KillBonus: 25
+  VarietyBonus: 15
+  VarietyCooldown: 2
+  DecayDelay: 3
+  DecayPerSecond: 10
+  Maximum: 300
+  RankC: 0.2
+  RankB: 0.4
+  RankA: 0.6
+  RankS: 0.8

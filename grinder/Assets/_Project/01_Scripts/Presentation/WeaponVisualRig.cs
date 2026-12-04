@@ -38,7 +38,8 @@ namespace Meatgrinder.Presentation
             string id = NetworkPresentation ? NetworkWeaponId : weapons.ActiveDefinition != null ? weapons.ActiveDefinition.WeaponId : "melee";
             bool meleeActive = id == "melee" || (NetworkPresentation ? NetworkSwing > 0 : strikes != null && strikes.IsSwinging);
             bool alive = NetworkPresentation ? NetworkAlive : health == null || health.IsAlive;
-            if (shotgun != null) shotgun.gameObject.SetActive(alive && !meleeActive && id == "shotgun");
+            // Existing weapon geometry is a temporary visual for the new firearms until their own rigs exist.
+            if (shotgun != null) shotgun.gameObject.SetActive(alive && !meleeActive && id != "rocket_launcher");
             if (rocket != null) rocket.gameObject.SetActive(alive && !meleeActive && id == "rocket_launcher");
             if (melee != null)
             {

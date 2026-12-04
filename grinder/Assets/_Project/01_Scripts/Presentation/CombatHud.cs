@@ -15,7 +15,8 @@ namespace Meatgrinder.Presentation
         [SerializeField] private PowerUpManager powerUps;
         [SerializeField] private PresentationTheme theme;
         [SerializeField] private float crosshairScale = 1;
-        UnityEngine.UI.Text weaponText, ammoText, statusText, deathText, pickupText;
+        UnityEngine.UI.Text weaponText, ammoText, statusText, deathText, pickupText, styleText;
+        StyleMeter style;
         UnityEngine.UI.Image damageOverlay, fallOverlay, reloadFill;
         VitalsPanel vitals;
         RectTransform crosshair, deathPanel;
@@ -69,6 +70,8 @@ namespace Meatgrinder.Presentation
         }
         void Update()
         {
+            if (style == null) style = GetComponent<StyleMeter>();
+            if (styleText != null) styleText.text = style != null && style.Value > 0 ? $"ESTILO  {style.Rank}  /  {style.Value:0}" : "";
             if (session != null) canvas.enabled = session.Phase == LocalSessionPhase.Playing;
             damageFlash = Mathf.MoveTowards(damageFlash, 0, Time.deltaTime * 2);
             float low = health != null && health.IsAlive && health.Current <= 25 ? .08f + .025f * Mathf.Sin(Time.time * 3) : 0;
@@ -149,6 +152,7 @@ namespace Meatgrinder.Presentation
                 mark.localRotation = Quaternion.Euler(0, 0, angle + 45); hitMarks[i] = GameUi.Image(mark, GameUi.Accent); hitMarks[i].enabled = false;
             }
             statusText = GameUi.Text(canvas.transform, "State", "", new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -28), new Vector2(700, 32), 21, GameUi.Paper, TextAnchor.MiddleCenter, UiFontRole.System);
+            styleText = GameUi.Text(canvas.transform, "Style", "", Vector2.up, Vector2.up, new Vector2(28, -80), new Vector2(270, 42), 22, GameUi.Accent, TextAnchor.MiddleLeft, UiFontRole.System);
             pickupText = GameUi.Text(canvas.transform, "PickupMessage", "", new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(0, -95), new Vector2(600, 32), 22, GameUi.Accent, TextAnchor.MiddleCenter, UiFontRole.Industrial);
             AddOutline(statusText);
             AddOutline(pickupText);
@@ -186,6 +190,7 @@ namespace Meatgrinder.Presentation
         readonly UnityEngine.UI.Image healthFill, armorFill;
         Vector4 lastValues = new Vector4(-1, -1, -1, -1);
         public string HealthReadout => healthText.text;
+        public string ArmorReadout => armorText.text;
 
         public VitalsPanel(Transform parent, Vector2 position)
         {

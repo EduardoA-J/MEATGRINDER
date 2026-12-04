@@ -32,7 +32,7 @@ MonoBehaviour:
   projectileRadius: 0.18
   projectileLifetime: 5
   blastRadius: 4
-  blastDamage: 120
+  blastDamage: 55
   blastEdgeScale: 0.2
   recoilPitch: 2
   drawDuration: 0.25

@@ -28,6 +28,7 @@ namespace Meatgrinder.Players
 
         void Awake()
         {
+            if (GetComponent<StyleMeter>() == null) gameObject.AddComponent<StyleMeter>();
             if (projectiles == null)
             {
                 projectiles = GetComponent<LocalProjectileSpawner>();
@@ -79,7 +80,7 @@ namespace Meatgrinder.Players
             int slot = input.ConsumeWeaponSlot();
             if (slot > 0)
             {
-                weapons.SelectWeapon(slot == 1 ? "shotgun" : "rocket_launcher");
+                weapons.SelectWeapon(WeaponController.WeaponForSlot(slot));
             }
 
             if (input.ConsumeReload())
@@ -87,7 +88,9 @@ namespace Meatgrinder.Players
                 weapons.TryBeginReload();
             }
 
-            if (input.ConsumeAttack() == false || look == null || look.View == null)
+            bool pressed = input.ConsumeAttack();
+            bool automaticHeld = weapons.ActiveDefinition != null && weapons.ActiveDefinition.Automatic && input.AttackHeld;
+            if ((!pressed && !automaticHeld) || look == null || look.View == null)
             {
                 return;
             }

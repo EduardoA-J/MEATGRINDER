@@ -1,5 +1,9 @@
 # Decisiones
 
+## Iteración de combate y propuesta Ranked — 3 de diciembre de 2026
+
+El usuario solicita reducir la letalidad sin perder velocidad y avanzar Ranked en paralelo. Se prueban valores configurables provisionales: escopeta 8 × 5, explosión máxima del cohete 55, melee de demonio ligero 18 y pesado 36. La salud y armadura aprobadas no cambian. Estos valores requieren playtest y no son balance definitivo. Las armas nuevas y reglas de Ranked usan valores propuestos pendientes de aprobación. El jugador host no constituye autoridad confiable para resultados Ranked; el servicio se mantiene cerrado sin identidad y verificador independientes. Ver [reglas locales](../Services/Ranked/README.md).
+
 ## Menú principal — ajuste posterior a 707ff34
 
 El usuario solicita quitar el panel gris detrás de los botones solo en el menú principal y colocar Multijugador debajo de Crear partida local. El panel gris de multijugador se conserva al entrar en esa pantalla. No cambiar los fondos ni las demás páginas.

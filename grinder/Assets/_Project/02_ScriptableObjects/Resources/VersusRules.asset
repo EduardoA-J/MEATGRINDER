@@ -18,5 +18,7 @@ MonoBehaviour:
   SceneTimeoutSeconds: 45
   MarineVisualPrefab: {fileID: 0}
   MaxHitscanRewindSeconds: 0.2
+  AssistWindowSeconds: 8
+  AssistMinimumDamage: 20
   CombatantPrefab: {fileID: 3782031967440905134, guid: f63ce81574814274e914af4df85d2d40, type: 3}
   DefaultRegion: cae

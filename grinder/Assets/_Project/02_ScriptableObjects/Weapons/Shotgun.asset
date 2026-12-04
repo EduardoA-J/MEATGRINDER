@@ -15,7 +15,7 @@ MonoBehaviour:
   weaponId: shotgun
   displayName: Escopeta
   delivery: 0
-  damage: 12
+  damage: 5
   pelletCount: 8
   spreadDegrees: 5
   maxRange: 36

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c0af01a11b4e4b4a97403fe98e461df, type: 3}
   m_Name: DemonLightMelee
   m_EditorClassIdentifier: Meatgrinder.Players::Meatgrinder.Players.MeleeTuning
-  damage: 26
+  damage: 18
   range: 2
   radius: 0.4
   cooldown: 0.44

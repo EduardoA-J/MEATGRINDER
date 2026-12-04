@@ -32,6 +32,7 @@ namespace Meatgrinder.Weapons
         [SerializeField] private GameObject projectilePrefab;
         [SerializeField] private AudioClip shotSound;
         [SerializeField] private GameObject impactVfx;
+        [SerializeField] private bool automatic; // PENDIENTE: cadence and sustained fire need playtesting.
 
         [SerializeField, Range(0f, 1f)] private float selfDamageScale = 0.25f;
         [SerializeField, Min(0f)] private float blastImpulse = 10f;
@@ -39,6 +40,7 @@ namespace Meatgrinder.Weapons
         public float BlastImpulse => Mathf.Max(0f, blastImpulse);
 
         public string WeaponId => weaponId;
+        public bool Automatic => automatic;
         public string DisplayName => displayName;
         public WeaponDelivery Delivery => delivery;
         public float Damage => damage;

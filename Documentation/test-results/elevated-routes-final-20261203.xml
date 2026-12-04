@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-04 01:24:15Z" end-time="2026-12-04 01:24:19Z" duration="4,6382505">
+  <test-suite type="TestSuite" id="1049" name="grinder" fullname="grinder" runstate="Runnable" testcasecount="31" result="Passed" start-time="2026-12-04 01:24:15Z" end-time="2026-12-04 01:24:19Z" duration="4.638251" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1043" name="Meatgrinder.Tests.PlayMode.dll" fullname="F:/MAPAUNI/MEATGRINDER/grinder/Library/ScriptAssemblies/Meatgrinder.Tests.PlayMode.dll" runstate="Runnable" testcasecount="31" result="Passed" start-time="2026-12-04 01:24:15Z" end-time="2026-12-04 01:24:19Z" duration="4.627702" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="7704" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1044" name="Meatgrinder" fullname="Meatgrinder" runstate="Runnable" testcasecount="31" result="Passed" start-time="2026-12-04 01:24:15Z" end-time="2026-12-04 01:24:19Z" duration="4.626538" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1045" name="Tests" fullname="Meatgrinder.Tests" runstate="Runnable" testcasecount="31" result="Passed" start-time="2026-12-04 01:24:15Z" end-time="2026-12-04 01:24:19Z" duration="4.625659" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1004" name="ElevatedRoutePlayModeTests" fullname="Meatgrinder.Tests.ElevatedRoutePlayModeTests" classname="Meatgrinder.Tests.ElevatedRoutePlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-04 01:24:15Z" end-time="2026-12-04 01:24:19Z" duration="4.622362" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1006" name="RuinsEastTempleStairsReachTheBridge" fullname="Meatgrinder.Tests.ElevatedRoutePlayModeTests.RuinsEastTempleStairsReachTheBridge" methodname="RuinsEastTempleStairsReachTheBridge" classname="Meatgrinder.Tests.ElevatedRoutePlayModeTests" runstate="Runnable" seed="550814590" result="Passed" start-time="2026-12-04 01:24:15Z" end-time="2026-12-04 01:24:17Z" duration="1.794966" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="RuinsWestTempleStairsReachTheBridge" fullname="Meatgrinder.Tests.ElevatedRoutePlayModeTests.RuinsWestTempleStairsReachTheBridge" methodname="RuinsWestTempleStairsReachTheBridge" classname="Meatgrinder.Tests.ElevatedRoutePlayModeTests" runstate="Runnable" seed="1718838425" result="Passed" start-time="2026-12-04 01:24:17Z" end-time="2026-12-04 01:24:18Z" duration="1.288027" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="VoidEastStairsReachTheRaisedIsland" fullname="Meatgrinder.Tests.ElevatedRoutePlayModeTests.VoidEastStairsReachTheRaisedIsland" methodname="VoidEastStairsReachTheRaisedIsland" classname="Meatgrinder.Tests.ElevatedRoutePlayModeTests" runstate="Runnable" seed="216531803" result="Passed" start-time="2026-12-04 01:24:18Z" end-time="2026-12-04 01:24:19Z" duration="1.521066" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/pc/AppData/LocalLow/DefaultCompany/grinder\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

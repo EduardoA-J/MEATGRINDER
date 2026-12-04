@@ -28,6 +28,39 @@ namespace Meatgrinder.Tests
         }
 
         [Test]
+        public void AssistsUseOnlyConfirmedRecentDamageAndClearAfterDeath()
+        {
+            HealthComponent target = CreateHealth(new Vector3(500f, 399f, 0f), 100f, 91, 2);
+            var tracker = new AssistTracker();
+            var resolver = new DamageResolver();
+            float now = 0f;
+            resolver.Confirmed += (hit, amount) => tracker.Record(hit.Target.StableId, hit.AttackerId, amount, now, 8f);
+            Assert.IsTrue(resolver.Apply(Hit(10, 1, target, 15f, 1, true)));
+            Assert.IsFalse(resolver.Apply(Hit(10, 1, target, 15f, 1, true)), "A duplicate confirmation cannot count twice.");
+            Assert.IsFalse(resolver.Apply(Hit(11, 1, target, 50f, 2, false)), "Untrusted damage cannot contribute.");
+            now = 9f;
+            Assert.IsTrue(resolver.Apply(Hit(10, 1, target, 19f, 3, true)));
+            Assert.IsTrue(resolver.Apply(Hit(12, 1, target, 21f, 4, true)));
+            Assert.IsTrue(resolver.Apply(Hit(13, 1, target, 45f, 5, true)));
+            Assert.IsFalse(target.IsAlive);
+            var assists = tracker.Consume(target.StableId, 13, now, 8f, 20f);
+            CollectionAssert.AreEquivalent(new[] { 12 }, assists);
+            Assert.IsEmpty(tracker.Consume(target.StableId, 13, now, 8f, 20f), "A life can be credited only once.");
+        }
+
+        [Test]
+        public void ConfirmedDamageReportsEffectiveHealthAndArmorLost()
+        {
+            HealthComponent target = CreateHealth(new Vector3(500f, 398f, 0f), 100f, 92, 2);
+            target.AddArmor(25f);
+            var resolver = new DamageResolver();
+            float applied = 0f;
+            resolver.Confirmed += (_, amount) => applied = amount;
+            Assert.IsTrue(resolver.Apply(Hit(10, 1, target, 200f, 1, true)));
+            Assert.AreEqual(125f, applied, 0.001f, "Overkill must not count as actual contribution.");
+        }
+
+        [Test]
         public void SameConfirmationDoesNotApplyTwice()
         {
             HealthComponent health = CreateHealth(new Vector3(500f, 400f, 0f), 100f, 4, 2);
